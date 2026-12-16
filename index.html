@@ -30,7 +30,9 @@ button{font:inherit;cursor:pointer}
 header{position:sticky;top:0;z-index:50;background:rgba(245,248,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:28px;height:76px}
 .logo img{height:46px;width:auto}
-.nav nav{display:flex;gap:26px;font-weight:500;color:var(--ink-soft)}
+.nav nav{display:flex;gap:clamp(16px,1.8vw,26px);font-weight:500;color:var(--ink-soft);white-space:nowrap}
+.nav .call,.nav .btn{white-space:nowrap}
+.logo{flex:none}
 .nav nav a:hover,.nav nav a.on{color:var(--brand)}
 .nav nav a.on{font-weight:600}
 .nav .right{margin-left:auto;display:flex;align-items:center;gap:20px}
@@ -130,6 +132,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 100px;color:var(--ink-sof
 .float .z{background:#0068FF;font-size:.85rem}
 .float .p{background:var(--brand)}
 
+@media (max-width:1360px){.nav .call{display:none}}
+@media (max-width:1180px){.nav nav a:first-child{display:none}}
 @media (max-width:1100px){.nav nav{display:none}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){
   .nav{height:64px}.logo img{height:36px}.nav .call{display:none}.nav .btn{padding:10px 14px;font-size:.92rem}
