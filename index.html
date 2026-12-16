@@ -272,6 +272,19 @@ g.innerHTML=S.map(([d,n,grp,c,desc,ft])=>`<article class="card" data-g="${grp}">
 document.getElementById('f').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  document.querySelectorAll('#f button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  g.querySelectorAll('.card').forEach(c=>c.style.display=(b.dataset.g==='all'||c.dataset.g===b.dataset.g)?'':'none')};
+// rê chuột vào thẻ: màn hình điện thoại tự cuộn xuống như đang lướt xem; rời chuột: cuộn về đầu trang
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(hover: hover)').matches){
+ const run=(c,down)=>{const f=c.querySelector('iframe');let w;try{w=f.contentWindow;w.document.documentElement.style.scrollBehavior='auto'}catch(e){return}
+  cancelAnimationFrame(c._raf);const d=w.document.documentElement,max=d.scrollHeight-w.innerHeight;if(max<=0)return;
+  const from=w.scrollY,to=down?max:0,dist=Math.abs(to-from);if(!dist)return;
+  const dur=down?Math.min(22000,Math.max(5000,dist*2.2)):Math.min(900,300+dist*.05),t0=performance.now();
+  const ease=down?(x=>x<.06?x*x/.12:x-.03):(x=>1-Math.pow(1-x,3)); // xuống: đều tay sau khi bắt đầu nhẹ; lên: nhanh rồi chậm lại
+  const step=t=>{const x=Math.min(1,(t-t0)/dur);w.scrollTo(0,from+(to-from)*Math.min(1,ease(x)/(down?.97:1)));if(x<1)c._raf=requestAnimationFrame(step)};
+  c._raf=requestAnimationFrame(step)};
+ g.querySelectorAll('.card').forEach(c=>{const st=c.querySelector('.stage');
+  st.addEventListener('mouseenter',()=>{clearTimeout(c._t);c._t=setTimeout(()=>run(c,true),250)});
+  st.addEventListener('mouseleave',()=>{clearTimeout(c._t);run(c,false)})});
+}
 </script>
 </body>
 </html>

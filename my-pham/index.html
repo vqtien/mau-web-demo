@@ -165,7 +165,7 @@ footer li{list-style:none;padding:3px 0}
   .flash{padding:28px 22px;border-radius:28px}
   section{padding:56px 0}
   .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:70;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
-  .mobile-nav a,.mobile-nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;font-size:.75rem;gap:2px;min-width:60px}
+  .mobile-nav a,.mobile-nav button{background:none;border:0;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;font-size:.75rem;gap:2px;min-width:60px}
   .mobile-nav span{font-size:1.25rem}
   footer{padding-bottom:90px}
 }
@@ -289,7 +289,7 @@ footer li{list-style:none;padding:3px 0}
   <a href="#"><span>🏠</span>Trang chủ</a>
   <a href="#san-pham"><span>🧴</span>Sản phẩm</a>
   <a href="#quiz"><span>✨</span>Test da</a>
-  <button onclick="openCart()"><span>🛍️</span>Giỏ (<b id="cn2">0</b>)</button>
+  <button onclick="openCart()"><span>🛍️</span><i style="font-style:normal">Giỏ (<b id="cn2">0</b>)</i></button>
 </nav>
 
 <div class="overlay" onclick="closeCart()"></div>

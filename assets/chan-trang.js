@@ -8,6 +8,57 @@
     zalo: '<path fill="currentColor" d="M12 3C6.8 3 2.7 6.6 2.7 11c0 2.4 1.2 4.6 3.2 6.1L5 21l4.2-2.2c.9.2 1.8.3 2.8.3 5.2 0 9.3-3.6 9.3-8.1S17.2 3 12 3Z"/><text x="12" y="13.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.2" font-weight="700" fill="#111">Zalo</text>',
     shopee: '<path fill="currentColor" d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 12.3c-.6-.5-1.3-.7-2-.7-1 0-1.7.5-1.7 1.2 0 1.6 3.6.9 3.6 2.7 0 .8-.8 1.4-1.9 1.4-.8 0-1.6-.3-2.2-.8" fill="none" stroke="#111" stroke-width="1.3" stroke-linecap="round"/>'
   };
+  // thanh công cụ mẫu (ẩn khi mẫu đang nằm trong khung xem trước hoặc khung thiết bị)
+  if (window.self === window.top) {
+    const ic = {
+      back: '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+      pc: '<rect x="2.5" y="4" width="19" height="12.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      tab: '<rect x="4" y="2.5" width="16" height="19" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="18.3" r="1" fill="currentColor"/>',
+      dt: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 5.3h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+    };
+    const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
+    const bar = document.createElement('div');
+    bar.className = 'mau-bar';
+    bar.setAttribute('role', 'toolbar');
+    bar.setAttribute('aria-label', 'Công cụ xem mẫu');
+    bar.innerHTML = `<a href="../" aria-label="Quay về danh sách mẫu website">${svg('back')}Mẫu khác</a><span class="sep"></span>` +
+      `<button type="button" data-dev="pc" aria-pressed="true" title="Xem trên máy tính">${svg('pc')}Máy tính</button>` +
+      `<button type="button" data-dev="tab" aria-pressed="false" title="Xem trên máy tính bảng">${svg('tab')}Máy tính bảng</button>` +
+      `<button type="button" data-dev="dt" aria-pressed="false" title="Xem trên điện thoại">${svg('dt')}Điện thoại</button>`;
+    document.body.appendChild(bar);
+    const DEV = { tab: [820, 1180, 'Máy tính bảng · 820 × 1180'], dt: [390, 844, 'Điện thoại · 390 × 844'] };
+    let khung, frame, dev = 'pc';
+    const fit = () => {
+      if (!khung || dev === 'pc') return;
+      // giữ đúng chiều rộng thiết bị (cỡ chữ thật), chỉ thu nhỏ khi cửa sổ hẹp hơn máy;
+      // màn hình thấp thì cắt bớt chiều cao khung, trang bên trong vẫn cuộn được
+      const [w, h] = DEV[dev], pad = dev === 'tab' ? 36 : 28;
+      const k = Math.min(1, (innerWidth - 48) / (w + pad));
+      frame.style.height = Math.min(h, Math.max(360, (innerHeight - 110) / k - pad)) + 'px';
+      khung.firstElementChild.style.transform = `scale(${k})`;
+    };
+    const set = d => {
+      dev = d;
+      bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.dev === d));
+      if (d === 'pc') { khung && khung.classList.remove('on'); document.body.classList.remove('mau-xem'); return; }
+      if (!khung) {
+        khung = document.createElement('div');
+        khung.className = 'mau-khung';
+        khung.innerHTML = '<div class="mau-dev"><iframe title="Xem mẫu trên thiết bị"></iframe></div><div class="mau-cap"></div>';
+        document.body.appendChild(khung);
+        frame = khung.querySelector('iframe');
+        frame.src = location.pathname + location.search;
+      }
+      const [w, h, cap] = DEV[d];
+      frame.style.width = w + 'px';
+      khung.firstElementChild.className = 'mau-dev' + (d === 'tab' ? ' tab' : '');
+      khung.querySelector('.mau-cap').textContent = cap + ' · bấm "Máy tính" để quay lại';
+      khung.classList.add('on'); document.body.classList.add('mau-xem'); fit();
+    };
+    bar.addEventListener('click', e => { const b = e.target.closest('[data-dev]'); if (b) set(b.dataset.dev); });
+    addEventListener('resize', fit);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && dev !== 'pc' && !document.querySelector('dialog[open]')) set('pc'); });
+  }
   document.querySelectorAll('[data-mxh]').forEach(a => {
     const k = a.dataset.mxh;
     a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k] || ''}</svg>`;

@@ -55,3 +55,7 @@ rsync -a --delete --exclude .git --exclude README.md --exclude .DS_Store "/Users
 ## Biểu tượng tab (favicon)
 
 Mỗi mẫu dùng `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,...">`. Phần SVG phải mã hóa hết bằng `encodeURIComponent` (cả dấu `"` và `#`), nếu không trình duyệt hiện biểu tượng quả địa cầu.
+
+## Thanh công cụ mẫu
+
+`assets/chan-trang.js` tự gắn thanh ở góc dưới trái mỗi mẫu: nút **Mẫu khác** (về danh sách) và nút xem giao diện **Máy tính / Máy tính bảng (820×1180) / Điện thoại (390×844)**. Khung giữ đúng chiều rộng thiết bị (cỡ chữ thật), màn hình thấp thì khung ngắn lại chứ không thu nhỏ chữ. Thanh tự ẩn khi mẫu nằm trong khung (xem trước ở trang tổng hợp, khung thiết bị). Trên màn hình dưới 900px chỉ còn nút Mẫu khác.
