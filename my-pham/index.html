@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumi Skin – Mỹ phẩm chính hãng, chọn đúng cho làn da của bạn</title>
+<meta name="description" content="Lumi Skin: mỹ phẩm chính hãng, tư vấn theo loại da, giao nhanh 2h nội thành, đổi trả 30 ngày.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#DCE7DF;--sage-2:#B9CFBF;--ink:#1D2A23;--paper:#FBFCFA;--apricot:#F29F58;--berry:#B23A5B;--line:#D6E0D9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:16.5px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+:focus-visible{outline:3px solid var(--apricot);outline-offset:3px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em}
+
+.topbar{background:var(--ink);color:#fff;font-size:.88rem;text-align:center;padding:8px 12px}
+.topbar b{color:var(--apricot)}
+header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:66px}
+.logo{font-weight:800;font-size:1.6rem;letter-spacing:-.04em}
+.logo i{font-style:normal;color:var(--apricot)}
+.nav nav{display:flex;gap:22px;margin-left:24px}
+.nav nav a:hover{text-decoration:underline}
+.search{flex:1;max-width:320px;margin-left:auto;display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 14px}
+.search input{border:0;background:none;padding:10px 6px;font:inherit;width:100%;outline:none}
+.cart-btn{position:relative;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 18px;display:flex;gap:8px;align-items:center}
+.cart-btn .n{background:var(--apricot);color:var(--ink);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-weight:800;font-size:.8rem}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:560px}
+.hero-l{background:var(--sage);padding:64px 6% 56px max(4%,calc((100vw - 1200px)/2));display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(2.6rem,6vw,5.2rem);font-weight:800}
+.hero p{font-size:1.15rem;max-width:30em;margin:20px 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;border:2px solid var(--ink);font-weight:600;background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-r{position:relative;overflow:hidden}
+.hero-r img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:24px;bottom:24px;background:#fff;border-radius:20px;padding:16px 20px;display:flex;gap:14px;align-items:center;max-width:300px}
+.badge img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.badge small{display:block;opacity:.7}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.perks div{padding:22px 4%;border-right:1px solid var(--line);font-size:.95rem}
+.perks div:last-child{border:0}
+.perks b{display:block;font-size:1.05rem}
+
+section{padding:80px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px;flex-wrap:wrap}
+.sh h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:800}
+.sh p{max-width:32em;opacity:.8}
+
+/* quiz — signature */
+.quiz{background:var(--ink);color:#fff;border-radius:36px;padding:48px;display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+.quiz h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:800}
+.quiz .q{font-size:1.25rem;font-weight:600;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.2);border-radius:16px;padding:16px 18px}
+.opt:hover{border-color:var(--apricot)}
+.progress{height:6px;background:rgba(255,255,255,.15);border-radius:6px;margin-bottom:22px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--apricot);transition:width .3s}
+.result h3{font-size:2rem;color:var(--apricot)}
+.result ul{margin:14px 0 22px 18px}
+.result .btn{background:var(--apricot);border-color:var(--apricot);color:var(--ink)}
+
+/* products */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:8px 16px}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{display:flex;flex-direction:column;min-width:0}
+.card .im{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--sage)}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .im img{transform:scale(1.04)}
+.tag{position:absolute;top:12px;left:12px;background:var(--berry);color:#fff;font-size:.8rem;font-weight:600;border-radius:999px;padding:4px 10px}
+.card h3{font-size:1.08rem;font-weight:600;margin:12px 0 4px;letter-spacing:0}
+.card .br{font-size:.85rem;opacity:.6}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
+.price b{font-size:1.15rem}
+.price s{opacity:.5;font-size:.88rem;margin-left:6px}
+.add{width:42px;height:42px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:1.4rem;line-height:1}
+.add:active{transform:scale(.9)}
+.rate{font-size:.85rem;color:#a06a00}
+
+/* flash sale */
+.flash{background:var(--apricot);border-radius:36px;padding:40px 48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.flash h2{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:800}
+.count{display:flex;gap:10px}
+.count div{background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;text-align:center;min-width:72px}
+.count b{display:block;font-size:2rem;line-height:1}
+.count span{font-size:.8rem;opacity:.7}
+
+/* routine */
+.routine{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--ink);border-radius:28px;overflow:hidden}
+.routine div{padding:28px;border-right:1.5px solid var(--ink)}
+.routine div:last-child{border:0}
+.routine .st{font-size:3rem;font-weight:800;color:var(--sage-2);line-height:1}
+.routine h3{font-size:1.3rem;margin:8px 0}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev{background:var(--sage);border-radius:24px;padding:28px}
+.rev p{font-size:1.1rem;margin:10px 0 18px}
+.rev .who{display:flex;gap:12px;align-items:center;font-size:.92rem}
+.rev .av{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700}
+
+.news{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.news input{flex:1;min-width:220px;padding:14px 18px;border-radius:999px;border:1.5px solid var(--ink);font:inherit}
+
+footer{background:var(--ink);color:#cfdad3;padding:56px 0 40px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;margin-bottom:12px}
+footer li{list-style:none;padding:3px 0}
+.copy{border-top:1px solid #34443b;margin-top:36px;padding-top:20px;font-size:.88rem}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(29,42,35,.5);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.cart-open .overlay{opacity:1;pointer-events:auto}
+.cart-open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:1.4rem}
+.x{background:none;border:0;font-size:1.6rem;width:40px;height:40px}
+.items{flex:1;overflow:auto;padding:12px 24px}
+.it{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.it img{width:64px;height:76px;object-fit:cover;border-radius:12px}
+.it .q{display:flex;align-items:center;gap:8px;margin-top:6px}
+.it .q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--ink);background:#fff}
+.empty{text-align:center;padding:60px 0;opacity:.7}
+.df{padding:20px 24px;border-top:1px solid var(--line)}
+.ship{font-size:.88rem;margin-bottom:12px}
+.ship .bar{height:6px;background:var(--sage);border-radius:6px;margin-top:6px;overflow:hidden}
+.ship .bar i{display:block;height:100%;background:var(--apricot)}
+.total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800;margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;z-index:95;transition:transform .3s}
+.toast.show{transform:translate(-50%,0)}
+
+.mobile-nav{display:none}
+@media (max-width:960px){
+  .nav nav,.search{display:none}
+  .cart-btn{margin-left:auto}
+  .hero{grid-template-columns:1fr}
+  .hero-r{height:380px}
+  .hero-l{padding:44px 5%}
+  .perks{grid-template-columns:1fr 1fr}
+  .perks div:nth-child(2){border-right:0}
+  .perks div{border-bottom:1px solid var(--line)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .quiz{grid-template-columns:1fr;padding:32px 22px;border-radius:28px}
+  .routine{grid-template-columns:1fr 1fr}
+  .routine div:nth-child(2){border-right:0}
+  .routine div:nth-child(-n+2){border-bottom:1.5px solid var(--ink)}
+  .revs{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr 1fr}
+  .flash{padding:28px 22px;border-radius:28px}
+  section{padding:56px 0}
+  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:70;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+  .mobile-nav a,.mobile-nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;font-size:.75rem;gap:2px;min-width:60px}
+  .mobile-nav span{font-size:1.25rem}
+  footer{padding-bottom:90px}
+}
+@media (max-width:480px){
+  .routine{grid-template-columns:1fr}
+  .routine div{border-right:0!important;border-bottom:1.5px solid var(--ink)}
+  .routine div:last-child{border-bottom:0}
+  .count div{min-width:60px;padding:10px}
+  .card h3{font-size:.98rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar">Miễn phí giao hàng cho đơn từ <b>499K</b> · Giao 2 giờ nội thành Hà Nội & TP.HCM</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">lumi<i>.</i>skin</a>
+    <nav><a href="#san-pham">Sản phẩm</a><a href="#quiz">Tìm theo loại da</a><a href="#quy-trinh">Quy trình dưỡng</a><a href="#danh-gia">Đánh giá</a></nav>
+    <label class="search"><span aria-hidden="true">🔍</span><input id="q" placeholder="Tìm serum, kem chống nắng…" aria-label="Tìm sản phẩm"></label>
+    <button class="cart-btn" onclick="openCart()" aria-label="Giỏ hàng">Giỏ <span class="n" id="cn">0</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="hero-l">
+    <h1>Da khỏe trước, rồi mới đến da đẹp.</h1>
+    <p>Hơn 400 sản phẩm chính hãng từ Hàn, Nhật, Pháp. Dược sĩ tư vấn miễn phí theo đúng loại da, không bán thứ bạn không cần.</p>
+    <div class="btns"><a class="btn" href="#san-pham">Mua sắm ngay</a><a class="btn ghost" href="#quiz">Làm bài test da</a></div>
+  </div>
+  <div class="hero-r">
+    <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=1100&q=75" alt="Bộ sản phẩm chăm sóc da">
+    <div class="badge"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=200&q=70" alt=""><div><b>Sữa rửa mặt dịu nhẹ</b><small>Bán chạy nhất tháng 12 · 2.140 lượt mua</small></div></div>
+  </div>
+</section>
+<div class="perks wrap" style="width:100%">
+  <div><b>100% chính hãng</b>Có tem phụ, hóa đơn nhập khẩu</div>
+  <div><b>Đổi trả 30 ngày</b>Kích ứng được hoàn tiền</div>
+  <div><b>Giao nhanh 2h</b>Nội thành HN & HCM</div>
+  <div><b>Tích điểm</b>Mỗi 100K = 1 điểm thưởng</div>
+</div>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="quiz">
+      <div>
+        <h2>Da bạn đang cần gì?</h2>
+        <p style="margin-top:14px;opacity:.8">Ba câu hỏi, chưa tới 30 giây. Lumi gợi ý quy trình và sản phẩm hợp với bạn.</p>
+      </div>
+      <div id="quizBox"></div>
+    </div>
+  </div>
+</section>
+
+<section id="san-pham" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2>Đang được yêu thích</h2><p>Sắp xếp theo lượt mua trong 30 ngày qua.</p></div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="flash">
+      <div><h2>Flash sale cuối tuần, giảm đến 40%</h2><p>Áp dụng cho kem chống nắng và serum, số lượng có hạn.</p></div>
+      <div class="count" aria-live="polite"><div><b id="h">00</b><span>giờ</span></div><div><b id="m">00</b><span>phút</span></div><div><b id="s">00</b><span>giây</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="quy-trinh" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2>Quy trình dưỡng tối giản</h2><p>Bốn bước buổi sáng, đủ cho đa số làn da.</p></div>
+    <div class="routine">
+      <div><span class="st">1</span><h3>Làm sạch</h3><p>Sữa rửa mặt pH 5,5, không làm khô căng.</p></div>
+      <div><span class="st">2</span><h3>Cân bằng</h3><p>Toner không cồn giúp da hấp thụ bước sau.</p></div>
+      <div><span class="st">3</span><h3>Đặc trị</h3><p>Serum Vitamin C, Niacinamide hoặc BHA tùy vấn đề da.</p></div>
+      <div><span class="st">4</span><h3>Chống nắng</h3><p>SPF 50, thoa lại sau mỗi 3–4 giờ khi ra ngoài.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="danh-gia" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2>Khách hàng nói</h2><p>4,8/5 từ hơn 9.000 đánh giá đã mua hàng.</p></div>
+    <div class="revs">
+      <div class="rev"><span class="rate">★★★★★</span><p>Làm test xong được tư vấn đúng bộ cho da dầu mụn, sau 6 tuần da giảm mụn rõ.</p><div class="who"><span class="av">H</span><div><b>Hoài An</b><br>Da dầu · Hà Nội</div></div></div>
+      <div class="rev"><span class="rate">★★★★★</span><p>Giao trong 2 tiếng thật, hàng có tem phụ đầy đủ. Đóng gói rất xinh.</p><div class="who"><span class="av">M</span><div><b>Minh Châu</b><br>Da hỗn hợp · TP.HCM</div></div></div>
+      <div class="rev"><span class="rate">★★★★☆</span><p>Bị kích ứng với một loại toner, shop đổi ngay sản phẩm khác không hỏi nhiều.</p><div class="who"><span class="av">T</span><div><b>Thanh Tâm</b><br>Da nhạy cảm · Đà Nẵng</div></div></div>
+    </div>
+    <div style="margin-top:48px;max-width:640px">
+      <h2 style="font-size:2rem">Nhận mã giảm 10% cho đơn đầu</h2>
+      <form class="news" onsubmit="event.preventDefault();toast('Đã gửi mã LUMI10 vào email của bạn');this.reset()">
+        <input type="email" required placeholder="Email của bạn" aria-label="Email">
+        <button class="btn">Nhận mã</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="logo" style="color:#fff" href="#">lumi<i>.</i>skin</a><p style="margin-top:10px;max-width:24em">Mỹ phẩm chính hãng, tư vấn bởi dược sĩ. Hệ thống 6 cửa hàng tại Hà Nội và TP.HCM.</p></div>
+      <div><h4>Hỗ trợ</h4><ul><li>Chính sách đổi trả</li><li>Kiểm tra đơn hàng</li><li>Hướng dẫn thanh toán</li></ul></div>
+      <div><h4>Cửa hàng</h4><ul><li>45 Bà Triệu, Hà Nội</li><li>210 Lê Văn Sỹ, TP.HCM</li><li>Xem tất cả</li></ul></div>
+      <div><h4>Liên hệ</h4><ul><li><a href="tel:19001234">1900 1234</a></li><li>8:00 – 22:00</li><li>Zalo · Facebook</li></ul></div>
+    </div>
+    <div class="copy">© 2026 Lumi Skin. Mẫu giao diện demo.</div>
+  </div>
+</footer>
+
+<nav class="mobile-nav">
+  <a href="#"><span>🏠</span>Trang chủ</a>
+  <a href="#san-pham"><span>🧴</span>Sản phẩm</a>
+  <a href="#quiz"><span>✨</span>Test da</a>
+  <button onclick="openCart()"><span>🛍️</span>Giỏ (<b id="cn2">0</b>)</button>
+</nav>
+
+<div class="overlay" onclick="closeCart()"></div>
+<aside class="drawer" aria-label="Giỏ hàng">
+  <div class="dh"><h3>Giỏ hàng</h3><button class="x" onclick="closeCart()" aria-label="Đóng">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <div class="ship" id="ship"></div>
+    <div class="total"><span>Tạm tính</span><span id="tt">0đ</span></div>
+    <button class="btn" style="width:100%" onclick="checkout()">Đặt hàng</button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const U=id=>`https://images.unsplash.com/photo-${id}?w=600&q=70`;
+const P=[
+ {id:1,n:'Sữa rửa mặt dịu nhẹ pH 5.5',b:'Cosrx',p:189000,o:240000,c:'lamsach',img:'1620916566398-39f1143ab7be',t:'Bán chạy',r:4.9},
+ {id:2,n:'Serum Niacinamide 10%',b:'The Ordinary',p:320000,o:0,c:'serum',img:'1612817288484-6f916006741a',t:'',r:4.8},
+ {id:3,n:'Kem chống nắng SPF50+ PA++++',b:'Anessa',p:459000,o:620000,c:'chongnang',img:'1556228578-8c89e6adf883',t:'-26%',r:4.9},
+ {id:4,n:'Bộ dưỡng ẩm phục hồi',b:'Lumi Lab',p:690000,o:0,c:'duong',img:'1571781926291-c477ebfd024b',t:'Mới',r:4.7},
+ {id:5,n:'Toner hoa cúc không cồn',b:'Klairs',p:265000,o:0,c:'lamsach',img:'1598440947619-2c35fc9aa908',t:'',r:4.8},
+ {id:6,n:'Bộ cọ trang điểm 12 cây',b:'Vacosi',p:399000,o:520000,c:'trangdiem',img:'1596462502278-27bfdc403348',t:'-23%',r:4.6},
+ {id:7,n:'Serum Vitamin C 15%',b:'Melano CC',p:285000,o:0,c:'serum',img:'1612817288484-6f916006741a',t:'',r:4.7},
+ {id:8,n:'Son dưỡng có màu',b:'Laneige',p:349000,o:0,c:'trangdiem',img:'1607082348824-0a96f2a4b9da',t:'Quà tặng',r:4.8}
+];
+const CATS=[['all','Tất cả'],['lamsach','Làm sạch'],['serum','Serum'],['duong','Dưỡng ẩm'],['chongnang','Chống nắng'],['trangdiem','Trang điểm']];
+const fmt=n=>n.toLocaleString('vi-VN')+'đ';
+let cat='all',kw='';
+const fEl=document.getElementById('filters');
+fEl.innerHTML=CATS.map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+fEl.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;fEl.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()};
+document.getElementById('q').oninput=e=>{kw=e.target.value.toLowerCase();draw()};
+function draw(){
+  const list=P.filter(p=>(cat==='all'||p.c===cat)&&p.n.toLowerCase().includes(kw));
+  document.getElementById('grid').innerHTML=list.length?list.map(p=>`
+  <article class="card"><div class="im"><img loading="lazy" src="${U(p.img)}" alt="${p.n}">${p.t?`<span class="tag">${p.t}</span>`:''}</div>
+  <span class="br">${p.b}</span><h3>${p.n}</h3><span class="rate">★ ${p.r}</span>
+  <div class="row"><span class="price"><b>${fmt(p.p)}</b>${p.o?`<s>${fmt(p.o)}</s>`:''}</span><button class="add" onclick="add(${p.id})" aria-label="Thêm ${p.n} vào giỏ">+</button></div></article>`).join(''):'<p>Không tìm thấy sản phẩm phù hợp. Thử từ khóa khác.</p>';
+}
+draw();
+
+// cart
+let cart=JSON.parse(localStorage.getItem('lumiCart')||'{}');
+function save(){localStorage.setItem('lumiCart',JSON.stringify(cart));drawCart()}
+function add(id){cart[id]=(cart[id]||0)+1;save();toast('Đã thêm vào giỏ')}
+function qty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];save()}
+function drawCart(){
+  const ids=Object.keys(cart);let n=0,t=0;
+  document.getElementById('items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id==id);n+=cart[id];t+=p.p*cart[id];
+    return `<div class="it"><img src="${U(p.img)}" alt=""><div style="flex:1"><b>${p.n}</b><br><small>${fmt(p.p)}</small><div class="q"><button onclick="qty(${id},-1)" aria-label="Giảm">−</button>${cart[id]}<button onclick="qty(${id},1)" aria-label="Tăng">+</button></div></div></div>`}).join(''):'<div class="empty">Giỏ hàng đang trống.<br>Thêm sản phẩm để bắt đầu.</div>';
+  document.getElementById('cn').textContent=n;document.getElementById('cn2').textContent=n;
+  document.getElementById('tt').textContent=fmt(t);
+  const left=499000-t;
+  document.getElementById('ship').innerHTML=(left>0?`Mua thêm <b>${fmt(left)}</b> để được miễn phí giao hàng`:'Đơn của bạn được <b>miễn phí giao hàng</b>')+`<div class="bar"><i style="width:${Math.min(100,t/4990)}%"></i></div>`;
+}
+drawCart();
+function openCart(){document.body.classList.add('cart-open')}
+function closeCart(){document.body.classList.remove('cart-open')}
+function checkout(){if(!Object.keys(cart).length){toast('Giỏ hàng đang trống');return}cart={};save();closeCart();toast('Đặt hàng thành công! Lumi sẽ gọi xác nhận trong 10 phút.')}
+let tt;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2400)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+
+// countdown to Sunday 23:59
+function tick(){const now=new Date(),end=new Date(now);end.setDate(now.getDate()+((7-now.getDay())%7));end.setHours(23,59,59,0);
+  let d=Math.max(0,end-now)/1000;const h=Math.floor(d/3600);d%=3600;
+  document.getElementById('h').textContent=String(h).padStart(2,'0');
+  document.getElementById('m').textContent=String(Math.floor(d/60)).padStart(2,'0');
+  document.getElementById('s').textContent=String(Math.floor(d%60)).padStart(2,'0');}
+tick();setInterval(tick,1000);
+
+// quiz
+const QS=[
+ {q:'Sau khi rửa mặt khoảng 1 giờ, da bạn thế nào?',a:[['Bóng dầu khắp mặt','dau'],['Dầu vùng chữ T, hai má bình thường','hh'],['Khô căng, có khi bong vảy','kho'],['Dễ đỏ, ngứa rát','nc']]},
+ {q:'Bạn lo lắng điều gì nhất?',a:[['Mụn và lỗ chân lông','mun'],['Thâm, da xỉn màu','tham'],['Nếp nhăn, chảy xệ','lao'],['Chỉ muốn giữ da khỏe','kh']]},
+ {q:'Mỗi sáng bạn dành bao lâu cho skincare?',a:[['Dưới 5 phút','it'],['5–10 phút','vua'],['Thoải mái thời gian','nhieu']]}
+];
+const NAME={dau:'Da dầu',hh:'Da hỗn hợp',kho:'Da khô',nc:'Da nhạy cảm'};
+const FOCUS={mun:['Serum Niacinamide 10%','BHA 2% dùng 3 tối/tuần'],tham:['Serum Vitamin C 15% buổi sáng','Kem chống nắng SPF50+'],lao:['Retinol 0,3% buổi tối','Kem dưỡng peptide'],kh:['Toner hoa cúc không cồn','Kem dưỡng ẩm phục hồi']};
+let step=0,ans=[];
+function renderQ(){
+  const box=document.getElementById('quizBox');
+  if(step<QS.length){const s=QS[step];
+    box.innerHTML=`<div class="progress"><i style="width:${step/QS.length*100}%"></i></div><p class="q">${s.q}</p><div class="opts">${s.a.map(([t,v])=>`<button class="opt" data-v="${v}">${t}</button>`).join('')}</div>`;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans.push(b.dataset.v);step++;renderQ()});
+  } else {
+    const f=FOCUS[ans[1]];
+    box.innerHTML=`<div class="progress"><i style="width:100%"></i></div><div class="result"><p>Kết quả của bạn</p><h3>${NAME[ans[0]]}, ưu tiên ${ {mun:'trị mụn',tham:'sáng da',lao:'chống lão hóa',kh:'phục hồi'}[ans[1]]}</h3>
+    <ul><li>Sữa rửa mặt pH 5.5 dịu nhẹ</li>${f.map(x=>`<li>${x}</li>`).join('')}<li>Kem chống nắng mỗi sáng</li></ul>
+    <div class="btns"><a class="btn" href="#san-pham">Xem sản phẩm gợi ý</a><button class="btn ghost" style="color:#fff;border-color:#fff" id="redo">Làm lại</button></div></div>`;
+    document.getElementById('redo').onclick=()=>{step=0;ans=[];renderQ()};
+  }
+}
+renderQ();
+</script>
+</body>
+</html>

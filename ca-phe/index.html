@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phin & Gỗ – Cà phê rang mộc, pha phin chậm</title>
+<meta name="description" content="Phin & Gỗ: cà phê Robusta Đắk Lắk rang mộc, pha phin. Không gian gỗ yên tĩnh để làm việc. Đặt món mang đi online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Phudu:wght@500;700;900&family=Be+Vietnam+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--roast:#24160F;--roast-2:#3A2519;--milk:#F1E3C8;--tin:#A89C8E;--leaf:#5C7A3E;--ember:#E07B2E}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--roast);color:var(--milk);line-height:1.65;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.disp{font-family:'Phudu',sans-serif;font-weight:900;line-height:1.02;letter-spacing:-.01em}
+
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s}
+header.solid{background:rgba(36,22,15,.94);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:'Phudu';font-weight:900;font-size:1.7rem}
+.logo span{color:var(--ember)}
+.links{display:flex;gap:26px;align-items:center}
+.open-pill{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;border:1px solid rgba(241,227,200,.35);border-radius:999px;padding:5px 12px}
+.dot{width:8px;height:8px;border-radius:50%;background:#7CCB5A;box-shadow:0 0 0 4px rgba(124,203,90,.25)}
+.dot.off{background:#c25;box-shadow:0 0 0 4px rgba(204,34,85,.25)}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding-bottom:64px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,22,15,0) 35%,var(--roast) 100%)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(3.6rem,14vw,11rem);line-height:1.05}
+.hero h1 .slow{display:block;color:var(--ember)}
+.hero-bot{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:24px}
+.hero p{max-width:34em;font-size:1.1rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:6px;font-weight:600;border:2px solid var(--milk);background:var(--milk);color:var(--roast)}
+.btn.o{background:transparent;color:var(--milk)}
+
+section{padding:96px 0}
+h2.disp{font-size:clamp(2.8rem,7vw,5.5rem);margin-bottom:20px}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.story .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.story .pics img{border-radius:6px;aspect-ratio:3/4;object-fit:cover}
+.story .pics img:last-child{margin-top:48px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;border-top:1px solid rgba(241,227,200,.2);padding-top:20px}
+.facts b{font-family:'Phudu';font-size:2.4rem;display:block;line-height:1;color:var(--ember)}
+.facts span{font-size:.88rem;color:var(--tin)}
+
+/* menu */
+.menu-sec{background:var(--milk);color:var(--roast)}
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
+.mtab{background:none;border:2px solid var(--roast);color:var(--roast);padding:8px 18px;border-radius:6px;font-weight:600}
+.mtab[aria-selected="true"]{background:var(--roast);color:var(--milk)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.mi{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:18px 0;border-bottom:1.5px solid rgba(36,22,15,.15);align-items:center}
+.mi h3{font-family:'Phudu';font-weight:700;font-size:1.45rem}
+.mi p{font-size:.92rem;opacity:.7;grid-column:1}
+.mi .pr{font-family:'Phudu';font-weight:700;font-size:1.3rem;grid-row:1}
+.mi .add{grid-column:2;grid-row:2;justify-self:end;background:var(--roast);color:var(--milk);border:0;border-radius:6px;padding:4px 12px;font-size:.85rem}
+.signature{display:grid;grid-template-columns:1.2fr 1fr;margin-top:56px;background:var(--roast);color:var(--milk);border-radius:8px;overflow:hidden}
+.signature img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.signature div{padding:40px}
+.signature h3{font-family:'Phudu';font-size:2.6rem;line-height:1;margin:6px 0 14px}
+
+/* space */
+.space{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px}
+.space figure{position:relative;border-radius:6px;overflow:hidden}
+.space figure:first-child{grid-row:span 2}
+.space img{width:100%;height:100%;object-fit:cover}
+.space figcaption{position:absolute;left:14px;bottom:12px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.amen{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.amen span{border:1px solid rgba(241,227,200,.3);border-radius:999px;padding:6px 14px;font-size:.9rem}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.hours{width:100%;border-collapse:collapse;margin-top:12px}
+.hours td{padding:10px 0;border-bottom:1px solid rgba(241,227,200,.15)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{color:var(--ember);font-weight:600}
+.map{width:100%;height:100%;min-height:320px;border:0;border-radius:8px;filter:grayscale(.3) contrast(1.05)}
+
+footer{border-top:1px solid rgba(241,227,200,.15);padding:32px 0 110px;color:var(--tin);font-size:.9rem}
+
+/* order bar */
+.obar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,150%);background:var(--ember);color:var(--roast);border-radius:12px;padding:12px 12px 12px 20px;display:flex;align-items:center;gap:16px;z-index:60;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);transition:transform .35s;width:min(520px,92%)}
+.obar.show{transform:translate(-50%,0)}
+.obar b{font-family:'Phudu';font-size:1.3rem}
+.obar .btn{margin-left:auto;background:var(--roast);color:var(--milk);border-color:var(--roast);padding:10px 18px}
+dialog{border:0;border-radius:10px;padding:0;width:min(460px,94%);background:var(--milk);color:var(--roast)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dlg{padding:28px}
+.dlg h3{font-family:'Phudu';font-size:2rem;margin-bottom:12px}
+.ol{list-style:none;margin-bottom:16px}
+.ol li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(36,22,15,.25)}
+.dlg label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+.dlg input,.dlg select{width:100%;padding:12px;border-radius:6px;border:1.5px solid rgba(36,22,15,.3);font:inherit;background:#fff}
+
+@media (max-width:900px){
+  .links a:not(.open-pill){display:none}
+  .story,.visit,.signature{grid-template-columns:1fr}
+  .mgrid{grid-template-columns:1fr}
+  .space{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}
+  .space figure:first-child{grid-column:span 2;grid-row:auto}
+  section{padding:64px 0}
+  .signature div{padding:28px 22px}
+}
+@media (max-width:480px){.facts b{font-size:1.9rem}.hero{padding-bottom:40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <div class="wrap nav">
+    <a class="logo" href="#">Phin<span>&</span>Gỗ</a>
+    <div class="links">
+      <a href="#chuyen">Câu chuyện</a><a href="#menu">Menu</a><a href="#khong-gian">Không gian</a><a href="#ghe-quan">Ghé quán</a>
+      <span class="open-pill"><i class="dot" id="dot"></i><span id="openTxt">Đang mở cửa</span></span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-top:0">
+  <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1800&q=75" alt="Pha cà phê thủ công tại quầy">
+  <div class="wrap">
+    <h1 class="disp">Từng giọt<span class="slow">chậm rãi.</span></h1>
+    <div class="hero-bot">
+      <p>Robusta Cầu Đất và Buôn Ma Thuột, rang mộc mỗi sáng thứ Hai tại xưởng của quán. Pha phin nhôm, đá bào, sữa đặc như ngày xưa.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#menu">Xem menu & đặt món</a><a class="btn o" href="#ghe-quan">Chỉ đường</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="chuyen">
+  <div class="wrap story">
+    <div>
+      <h2 class="disp">Một quán nhỏ, rang hạt của riêng mình.</h2>
+      <p>Phin & Gỗ bắt đầu năm 2018 từ một chiếc máy rang 1 kg trong căn bếp. Đến nay quán vẫn tự rang toàn bộ hạt, mua trực tiếp từ 4 hộ nông dân ở Lâm Đồng và Đắk Lắk, trả giá cao hơn thương lái 15%.</p>
+      <p style="margin-top:12px">Bàn ghế làm từ gỗ thông tái chế. Wifi mạnh, ổ cắm ở mọi bàn, nhạc nhỏ đủ để bạn tập trung.</p>
+      <div class="facts"><div><b>2018</b><span>năm mở quán</span></div><div><b>4</b><span>hộ nông dân đối tác</span></div><div><b>320kg</b><span>hạt rang mỗi tháng</span></div></div>
+    </div>
+    <div class="pics">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=70" alt="Ly latte trên bàn gỗ">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=70" alt="Cà phê sữa đá">
+    </div>
+  </div>
+</section>
+
+<section class="menu-sec" id="menu">
+  <div class="wrap">
+    <h2 class="disp">Menu</h2>
+    <div class="mtabs" role="tablist" id="mtabs"></div>
+    <div class="mgrid" id="mgrid"></div>
+    <div class="signature">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=900&q=70" alt="Bạc xỉu muối">
+      <div>
+        <p style="color:var(--ember);font-weight:600">Món nên thử đầu tiên</p>
+        <h3>Bạc xỉu kem muối</h3>
+        <p>Lớp kem phô mai muối hồng đánh tay phủ lên bạc xỉu dùng hạt Cầu Đất. Mặn nhẹ, béo, thơm sữa, không quá ngọt.</p>
+        <p style="margin:18px 0;font-family:Phudu;font-size:2rem">45.000đ</p>
+        <button class="btn" onclick="addItem('Bạc xỉu kem muối',45000)">Thêm vào đơn mang đi</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="khong-gian">
+  <div class="wrap">
+    <h2 class="disp">Ngồi lâu cũng được</h2>
+    <div class="space">
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1000&q=70" alt="Không gian tầng 1"><figcaption>Tầng 1 · quầy bar và bàn dài</figcaption></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=70" alt="Bảng hiệu quán"><figcaption>Mặt tiền</figcaption></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=70" alt="Ly cà phê"><figcaption>Góc ban công</figcaption></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=600&q=70" alt="Tầng 2"><figcaption>Tầng 2 · khu làm việc</figcaption></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=70" alt="Quầy pha chế"><figcaption>Quầy pour-over</figcaption></figure>
+    </div>
+    <div class="amen"><span>Wifi 300Mbps</span><span>Ổ cắm mọi bàn</span><span>Phòng họp 8 người</span><span>Giữ xe miễn phí</span><span>Cho mang thú cưng</span><span>Máy lạnh tầng 2</span></div>
+  </div>
+</section>
+
+<section id="ghe-quan" style="padding-top:0">
+  <div class="wrap visit">
+    <div>
+      <h2 class="disp">Ghé quán</h2>
+      <p>18 Phan Đình Phùng, Phường Tân Định, Quận 1, TP.HCM<br><a href="tel:0283456789" style="text-decoration:underline">028 3456 789</a> · đặt bàn nhóm qua Zalo</p>
+      <table class="hours" id="hours"></table>
+    </div>
+    <iframe class="map" loading="lazy" title="Bản đồ quán" src="https://maps.google.com/maps?q=Phan%20Dinh%20Phung%20Tan%20Dinh&z=16&output=embed"></iframe>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Phin & Gỗ Coffee Roasters · Instagram · Facebook · Grab · ShopeeFood</div></footer>
+
+<div class="obar" id="obar" aria-live="polite"><div><small>Đơn mang đi</small><br><b id="osum">0 món · 0đ</b></div><button class="btn" onclick="openOrder()">Xem đơn</button></div>
+<dialog id="dlg">
+  <form class="dlg" method="dialog" id="oform">
+    <h3>Đơn mang đi</h3>
+    <ul class="ol" id="olist"></ul>
+    <label for="pick">Đến lấy lúc</label>
+    <select id="pick"><option>Càng sớm càng tốt (~10 phút)</option><option>Sau 20 phút</option><option>Sau 30 phút</option></select>
+    <label for="ph">Số điện thoại</label>
+    <input id="ph" type="tel" placeholder="09xx xxx xxx" required>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn" style="flex:1;justify-content:center" value="ok" id="send">Gửi đơn</button>
+      <button class="btn o" style="color:var(--roast);border-color:var(--roast)" value="cancel" formnovalidate>Đóng</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+// header bg
+const hd=document.getElementById('hd');addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>60),{passive:true});
+
+// open hours
+const H=[['Chủ nhật',7,23],['Thứ Hai',6.5,22],['Thứ Ba',6.5,22],['Thứ Tư',6.5,22],['Thứ Năm',6.5,22],['Thứ Sáu',6.5,23],['Thứ Bảy',7,23]];
+const now=new Date(),today=now.getDay(),hr=now.getHours()+now.getMinutes()/60;
+const f=h=>`${Math.floor(h)}:${h%1?'30':'00'}`;
+document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===today?'today':''}"><td>${H[i][0]}${i===today?' (hôm nay)':''}</td><td>${f(H[i][1])} – ${f(H[i][2])}</td></tr>`).join('');
+const open=hr>=H[today][1]&&hr<H[today][2];
+document.getElementById('dot').classList.toggle('off',!open);
+document.getElementById('openTxt').textContent=open?`Mở đến ${f(H[today][2])}`:'Đã đóng cửa';
+
+// menu
+const M={
+ phin:[['Cà phê đen đá','Robusta Buôn Ma Thuột, đậm, đắng hậu',29000],['Cà phê sữa đá','Sữa đặc Ông Thọ, pha phin nhôm',32000],['Bạc xỉu','Nhiều sữa, ít cà phê, hợp người mới uống',35000],['Cà phê trứng','Lòng đỏ đánh bông với mật ong',45000],['Cà phê cốt dừa','Cốt dừa đá xay, rắc dừa khô',49000],['Bạc xỉu kem muối','Kem phô mai muối hồng',45000]],
+ may:[['Espresso','Blend Arabica Cầu Đất 70% / Robusta 30%',35000],['Americano','Espresso pha loãng, nóng hoặc đá',39000],['Latte','Sữa tươi đánh mịn, latte art',49000],['Cold brew cam sả','Ủ lạnh 18 giờ, thêm cam và sả',55000]],
+ tra:[['Trà đào cam sả','Trà đen, đào ngâm, cam tươi',45000],['Trà sen vàng','Trà ô long, hạt sen, kem cheese',49000],['Trà ổi hồng','Ổi hồng ép, trà xanh nhài',42000]],
+ banh:[['Bánh mì bơ tỏi','Nướng giòn, ăn kèm cà phê',25000],['Croissant bơ Pháp','Nướng mỗi sáng lúc 6:30',35000],['Bánh flan cà phê','Caramel đắng, cà phê phin',22000]]
+};
+const T=[['phin','Cà phê phin'],['may','Cà phê máy'],['tra','Trà'],['banh','Bánh']];
+const mt=document.getElementById('mtabs');
+mt.innerHTML=T.map(([k,v],i)=>`<button class="mtab" role="tab" data-k="${k}" aria-selected="${i===0}">${v}</button>`).join('');
+function drawMenu(k){document.getElementById('mgrid').innerHTML=M[k].map(([n,d,p])=>`<div class="mi"><h3>${n}</h3><span class="pr">${(p/1000)}K</span><p>${d}</p><button class="add" onclick="addItem('${n}',${p})">+ Thêm</button></div>`).join('')}
+drawMenu('phin');
+mt.onclick=e=>{const b=e.target.closest('.mtab');if(!b)return;mt.querySelectorAll('.mtab').forEach(x=>x.setAttribute('aria-selected',x===b));drawMenu(b.dataset.k)};
+
+// order
+const order={};
+const vnd=n=>n.toLocaleString('vi-VN')+'đ';
+function addItem(n,p){order[n]=order[n]||{p,q:0};order[n].q++;upd()}
+function upd(){let q=0,t=0;for(const k in order){q+=order[k].q;t+=order[k].q*order[k].p}
+  document.getElementById('osum').textContent=`${q} món · ${vnd(t)}`;document.getElementById('obar').classList.toggle('show',q>0);
+  document.getElementById('olist').innerHTML=Object.entries(order).map(([n,o])=>`<li><span>${o.q} × ${n}</span><span>${vnd(o.q*o.p)}</span></li>`).join('')+`<li style="font-weight:700"><span>Tổng</span><span>${vnd(t)}</span></li>`}
+const dlg=document.getElementById('dlg');
+function openOrder(){dlg.showModal()}
+dlg.addEventListener('close',()=>{if(dlg.returnValue==='ok'){for(const k in order)delete order[k];upd();alert('Quán đã nhận đơn! Tới quầy đọc số điện thoại để lấy món.')}});
+</script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phòng khám Đa khoa An Tâm – Đặt lịch khám online</title>
+<meta name="description" content="Đặt lịch khám online, chọn bác sĩ và giờ khám, không phải xếp hàng. Nhận BHYT, bảo hiểm tư nhân. Mở cửa 7:00 – 20:00 mỗi ngày.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0E7C7B;--teal-d:#0A5E5D;--sky:#E7F4F3;--navy:#12304A;--sun:#F6C453;--bg:#F7FAFA;--line:#D5E6E4;--red:#C2412D}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lexend',system-ui,sans-serif;background:var(--bg);color:var(--navy);line-height:1.6;font-size:16px;font-weight:300}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+b,strong{font-weight:500}
+h1,h2,h3{font-weight:600;line-height:1.15;letter-spacing:-.015em}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:12px;background:var(--teal);color:#fff;border:2px solid var(--teal);font-weight:500}
+.btn.w{background:#fff;color:var(--teal);border-color:#fff}
+.btn.o{background:transparent;color:var(--teal)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+.emerg{background:var(--red);color:#fff;font-size:.88rem;text-align:center;padding:7px 12px}
+.emerg a{font-weight:600;text-decoration:underline}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.nav{display:flex;align-items:center;gap:24px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.15rem;line-height:1.1}
+.logo i{width:40px;height:40px;border-radius:12px;background:var(--teal);display:grid;place-items:center;color:#fff;font-style:normal;font-size:1.4rem;font-weight:700}
+.logo small{display:block;font-weight:300;font-size:.75rem;opacity:.7}
+.nav nav{display:flex;gap:22px;margin-left:auto}
+.nav nav a:hover{color:var(--teal)}
+.nav .btn{padding:10px 18px}
+
+/* hero */
+.hero{background:var(--sky);overflow:hidden}
+.hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem)}
+.hero p.lead{font-size:1.12rem;margin:18px 0 26px;max-width:32em}
+.quick{background:#fff;border-radius:18px;padding:8px;display:flex;gap:8px;box-shadow:0 12px 32px -18px rgba(18,48,74,.4);max-width:540px}
+.quick select{flex:1;border:0;font:inherit;padding:10px 12px;background:transparent;color:var(--navy);min-width:0}
+.ticks{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:.92rem}
+.ticks span::before{content:"✓ ";color:var(--teal);font-weight:700}
+.hero-pic{position:relative}
+.hero-pic img{border-radius:28px;aspect-ratio:5/5.2;object-fit:cover;width:100%}
+.live{position:absolute;left:-20px;top:28px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 12px 32px -16px rgba(18,48,74,.45);font-size:.9rem}
+.live b{display:block;font-size:1.5rem;color:var(--teal)}
+.next{position:absolute;right:-12px;bottom:28px;background:var(--navy);color:#fff;border-radius:16px;padding:14px 18px;font-size:.88rem;max-width:240px}
+.next b{color:var(--sun)}
+
+section{padding:80px 0}
+.sh{margin-bottom:32px;max-width:640px}
+.sh h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.sh p{margin-top:8px}
+
+/* specialties */
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sp{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;text-align:left;display:flex;flex-direction:column;gap:6px;color:var(--navy)}
+.sp:hover{border-color:var(--teal)}
+.sp .em{font-size:1.8rem}
+.sp h3{font-size:1.08rem}
+.sp small{opacity:.7}
+
+/* booking wizard — signature */
+.booking{background:var(--navy);color:#fff}
+.wiz{display:grid;grid-template-columns:260px 1fr;background:#fff;color:var(--navy);border-radius:24px;overflow:hidden}
+.steps{background:var(--sky);padding:28px 22px;list-style:none;counter-reset:st}
+.steps li{counter-increment:st;display:flex;gap:12px;align-items:center;padding:12px 0;opacity:.5}
+.steps li::before{content:counter(st);width:32px;height:32px;border-radius:50%;border:2px solid var(--teal);display:grid;place-items:center;font-weight:600;flex:none}
+.steps li.on{opacity:1;font-weight:500}
+.steps li.on::before{background:var(--teal);color:#fff}
+.steps li.ok{opacity:1}
+.steps li.ok::before{content:"✓";background:var(--sun);border-color:var(--sun)}
+.pane{padding:32px;min-height:430px;display:flex;flex-direction:column}
+.pane h3{font-size:1.4rem;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.op{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--navy)}
+.op[aria-pressed="true"]{border-color:var(--teal);background:var(--sky);box-shadow:inset 0 0 0 1px var(--teal)}
+.doc{display:flex;gap:12px;align-items:center}
+.doc img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.doc small{display:block;opacity:.7}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.days .op{flex:none;text-align:center;min-width:70px;padding:10px}
+.days small{display:block;opacity:.7;font-size:.75rem}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.times .op{text-align:center;padding:10px}
+.times .op:disabled{background:#f1f3f3;color:#a3afb0;text-decoration:line-through;cursor:not-allowed}
+.grp{font-size:.85rem;opacity:.75;margin:12px 0 8px}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:.9rem;font-weight:500;margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;color:var(--navy)}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:none;border-color:var(--teal)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.act{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:22px}
+.ticket{border:2px dashed var(--teal);border-radius:18px;padding:24px;background:var(--sky);position:relative}
+.ticket .code{font-size:2.2rem;font-weight:700;color:var(--teal);letter-spacing:.06em}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:14px}
+.ticket dt{opacity:.7}
+
+/* doctors */
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dc{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.dc img{aspect-ratio:1;object-fit:cover;width:100%;background:var(--sky)}
+.dc div{padding:16px}
+.dc h3{font-size:1.05rem}
+.dc p{font-size:.88rem;opacity:.75}
+.dc .st{display:inline-block;margin-top:8px;font-size:.78rem;background:var(--sky);color:var(--teal-d);padding:3px 10px;border-radius:999px;font-weight:500}
+
+/* price */
+.pg{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:start}
+.pt{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.pt th,.pt td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.pt th{background:var(--sky);font-weight:500}
+.pt td:last-child{text-align:right;font-weight:500;white-space:nowrap}
+.ins{background:var(--teal);color:#fff;border-radius:20px;padding:28px}
+.ins h3{font-size:1.4rem;margin-bottom:10px}
+.ins ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ins li{background:rgba(255,255,255,.15);padding:6px 12px;border-radius:999px;font-size:.88rem}
+
+/* faq */
+.faq{max-width:780px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{padding:18px 20px;font-weight:500;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--teal)}
+details[open] summary::after{content:"−"}
+details p{padding:0 20px 18px}
+
+footer{background:var(--navy);color:#b8c6d3;padding:48px 0 100px;font-size:.92rem}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;margin-bottom:8px;font-weight:500}
+.mfab{display:none}
+
+@media (max-width:960px){
+  .nav nav{display:none}.nav .btn{margin-left:auto}
+  .hero-g{grid-template-columns:1fr;padding:32px 0 48px}
+  .hero-pic{order:-1}
+  .hero-pic img{aspect-ratio:16/11}
+  .live{left:12px;top:12px}.next{right:12px;bottom:12px}
+  .spec{grid-template-columns:1fr 1fr}
+  .wiz{grid-template-columns:1fr}
+  .steps{display:flex;justify-content:space-between;padding:14px 16px}
+  .steps li{padding:0;font-size:0;gap:0}
+  .steps li::before{font-size:.9rem}
+  .pane{padding:22px 18px}
+  .docs{grid-template-columns:1fr 1fr}
+  .pg,.fg{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .mfab{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;text-align:center;box-shadow:0 12px 28px -10px rgba(14,124,123,.7)}
+}
+@media (max-width:480px){.r2{grid-template-columns:1fr}.quick{flex-direction:column}.logo small{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="emerg">Cấp cứu khẩn cấp? Gọi ngay <a href="tel:115">115</a> hoặc đường dây phòng khám <a href="tel:0283999111">028 3999 111</a></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><i>+</i><span>An Tâm<small>Phòng khám Đa khoa</small></span></a>
+    <nav><a href="#chuyen-khoa">Chuyên khoa</a><a href="#bac-si">Bác sĩ</a><a href="#bang-gia">Bảng giá</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+    <a class="btn" href="#dat-lich">Đặt lịch khám</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="wrap hero-g">
+    <div>
+      <h1>Khám đúng giờ hẹn, không phải xếp hàng.</h1>
+      <p class="lead">Chọn chuyên khoa, bác sĩ và khung giờ phù hợp. Đến phòng khám, quét mã ở quầy là vào khám. Kết quả xét nghiệm gửi qua Zalo trong ngày.</p>
+      <div class="quick">
+        <select id="qs" aria-label="Chọn chuyên khoa"></select>
+        <a class="btn" href="#dat-lich" id="qgo">Tìm giờ trống</a>
+      </div>
+      <div class="ticks"><span>Nhận BHYT</span><span>Mở cửa 7:00 – 20:00</span><span>Bác sĩ từ bệnh viện tuyến đầu</span></div>
+    </div>
+    <div class="hero-pic">
+      <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1000&q=75" alt="Bác sĩ tư vấn cho bệnh nhân">
+      <div class="live"><b id="wait">8 phút</b>thời gian chờ trung bình hôm nay</div>
+      <div class="next">Giờ trống sớm nhất: <b id="nextSlot">hôm nay 14:30</b> · Nội tổng quát</div>
+    </div>
+  </div>
+</section>
+
+<section id="chuyen-khoa">
+  <div class="wrap">
+    <div class="sh"><h2>Chuyên khoa</h2><p>Chọn một chuyên khoa để đặt lịch ngay.</p></div>
+    <div class="spec" id="spec"></div>
+  </div>
+</section>
+
+<section class="booking" id="dat-lich">
+  <div class="wrap">
+    <div class="sh"><h2>Đặt lịch khám</h2><p style="opacity:.8">Bốn bước, khoảng một phút. Phòng khám nhắn tin xác nhận ngay sau khi bạn đặt.</p></div>
+    <div class="wiz">
+      <ol class="steps" id="steps"><li>Chuyên khoa</li><li>Bác sĩ</li><li>Ngày & giờ</li><li>Thông tin</li></ol>
+      <div class="pane" id="pane" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="bac-si">
+  <div class="wrap">
+    <div class="sh"><h2>Đội ngũ bác sĩ</h2><p>Bác sĩ có chứng chỉ hành nghề, kinh nghiệm từ 10 năm tại bệnh viện tuyến trung ương.</p></div>
+    <div class="docs" id="docs"></div>
+  </div>
+</section>
+
+<section id="bang-gia" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2>Bảng giá tham khảo</h2><p>Giá niêm yết, thanh toán sau khi khám. Không thu phí đặt lịch.</p></div>
+    <div class="pg">
+      <table class="pt">
+        <thead><tr><th>Dịch vụ</th><th>Giá</th></tr></thead>
+        <tbody>
+          <tr><td>Khám chuyên khoa (bác sĩ CKI)</td><td>200.000đ</td></tr>
+          <tr><td>Khám chuyên khoa (ThS, BS CKII)</td><td>350.000đ</td></tr>
+          <tr><td>Xét nghiệm máu tổng quát 18 chỉ số</td><td>120.000đ</td></tr>
+          <tr><td>Siêu âm bụng tổng quát</td><td>180.000đ</td></tr>
+          <tr><td>Gói khám sức khỏe cơ bản</td><td>990.000đ</td></tr>
+          <tr><td>Gói khám tiền hôn nhân</td><td>1.890.000đ</td></tr>
+        </tbody>
+      </table>
+      <div class="ins">
+        <h3>Bảo hiểm được chấp nhận</h3>
+        <p>Thanh toán trực tiếp, không cần ứng tiền trước với các đơn vị:</p>
+        <ul><li>BHYT</li><li>Bảo Việt</li><li>PVI</li><li>Liberty</li><li>Manulife</li><li>Prudential</li></ul>
+        <p style="font-size:.9rem;opacity:.85">Mang theo CCCD và thẻ bảo hiểm khi đến khám.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hoi-dap" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2>Câu hỏi thường gặp</h2></div>
+    <div class="faq">
+      <details><summary>Tôi có cần nhịn ăn trước khi khám không?</summary><p>Nếu có xét nghiệm máu (đường huyết, mỡ máu) hoặc siêu âm bụng, bạn nên nhịn ăn 6–8 tiếng. Vẫn uống nước lọc bình thường.</p></details>
+      <details><summary>Đến trễ giờ hẹn thì sao?</summary><p>Phòng khám giữ lịch 15 phút. Sau thời gian đó, bạn được xếp vào khung giờ trống gần nhất trong ngày.</p></details>
+      <details><summary>Làm sao đổi hoặc hủy lịch?</summary><p>Trả lời tin nhắn xác nhận hoặc gọi 028 3999 111 trước giờ hẹn ít nhất 2 tiếng. Không mất phí.</p></details>
+      <details><summary>Kết quả xét nghiệm có trong bao lâu?</summary><p>Đa số xét nghiệm có kết quả sau 1–2 giờ. Kết quả được gửi qua Zalo và email, bác sĩ đọc kết quả miễn phí.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fg">
+    <div><h4>Phòng khám Đa khoa An Tâm</h4><p>215 Hoàng Văn Thụ, Phường 8, Quận Phú Nhuận, TP.HCM<br>Giấy phép hoạt động số 01234/HCM-GPHĐ (mẫu)</p></div>
+    <div><h4>Giờ làm việc</h4><p>Thứ Hai – Thứ Bảy: 7:00 – 20:00<br>Chủ nhật: 7:00 – 12:00</p></div>
+    <div><h4>Liên hệ</h4><p>028 3999 111<br>Zalo OA: Phòng khám An Tâm</p></div>
+  </div>
+</footer>
+<a class="btn mfab" href="#dat-lich">Đặt lịch khám</a>
+
+<script>
+const SPEC=[['noi','🩺','Nội tổng quát','Huyết áp, tiểu đường, tiêu hóa'],['nhi','🧸','Nhi khoa','Trẻ từ sơ sinh đến 15 tuổi'],['san','🤰','Sản phụ khoa','Khám thai, phụ khoa'],['rhm','🦷','Răng hàm mặt','Nhổ răng, trám, cạo vôi'],['tmh','👂','Tai mũi họng','Nội soi, viêm xoang'],['da','🧴','Da liễu','Mụn, dị ứng, nấm da'],['tim','❤️','Tim mạch','Điện tim, siêu âm tim'],['xn','🧪','Xét nghiệm','Lấy máu tại chỗ, có kết quả nhanh']];
+const DOC=[
+ ['Bs CKII Nguyễn Minh Tâm','noi','18 năm · nguyên BS Nội tiết BV tuyến trung ương','1612349317150-e413f6a5b16d','350K'],
+ ['ThS. Bs Lê Thu Hà','nhi','12 năm · chuyên hô hấp nhi','1559839734-2b71ea197ec2','350K'],
+ ['Bs CKI Trần Quốc Bảo','noi','10 năm · tiêu hóa, gan mật','1622253692010-333f2da6031d','200K'],
+ ['Bs CKI Phạm Ngọc Anh','san','14 năm · siêu âm thai 4D','1537368910025-700350fe46c7','200K'],
+ ['Bs Võ Hoàng Long','rhm','9 năm · nha khoa tổng quát','1612349317150-e413f6a5b16d','200K'],
+ ['ThS. Bs Đặng Mai Linh','da','11 năm · da liễu thẩm mỹ','1559839734-2b71ea197ec2','350K'],
+ ['Bs CKII Hồ Văn Phúc','tim','20 năm · tim mạch can thiệp','1622253692010-333f2da6031d','350K'],
+ ['Bs CKI Nguyễn Hải Yến','tmh','10 năm · nội soi TMH','1537368910025-700350fe46c7','200K']
+];
+const U=(id,w=200)=>`https://images.unsplash.com/photo-${id}?w=${w}&h=${w}&fit=crop&crop=faces&q=70`;
+const spName=k=>SPEC.find(s=>s[0]===k)[2];
+
+// specialties grid + quick select
+document.getElementById('spec').innerHTML=SPEC.map(s=>`<button class="sp" data-k="${s[0]}"><span class="em">${s[1]}</span><h3>${s[2]}</h3><small>${s[3]}</small></button>`).join('');
+document.getElementById('qs').innerHTML=SPEC.map(s=>`<option value="${s[0]}">${s[2]}</option>`).join('');
+document.getElementById('spec').onclick=e=>{const b=e.target.closest('.sp');if(!b)return;st.spec=b.dataset.k;st.doc=null;go(1);location.hash='dat-lich'};
+document.getElementById('qgo').onclick=()=>{st.spec=document.getElementById('qs').value;st.doc=null;go(1)};
+
+// doctors list
+document.getElementById('docs').innerHTML=DOC.slice(0,4).map(d=>`<article class="dc"><img loading="lazy" src="${U(d[3],500)}" alt="${d[0]}"><div><h3>${d[0]}</h3><p>${spName(d[1])} · ${d[2]}</p><span class="st">Còn lịch tuần này</span></div></article>`).join('');
+
+// wizard
+const st={step:0,spec:null,doc:null,day:0,time:null};
+const W=['CN','T2','T3','T4','T5','T6','T7'];
+const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+const SLOTS={'Buổi sáng':['07:30','08:00','08:30','09:00','09:30','10:00','10:30','11:00'],'Buổi chiều':['13:30','14:00','14:30','15:00','15:30','16:00','16:30'],'Buổi tối':['17:30','18:00','18:30','19:00']};
+function busy(d,t,i){if(d===0){const [h,m]=t.split(':').map(Number);const n=new Date();if(h+m/60<=n.getHours()+n.getMinutes()/60+.5)return true}return ((days[d].getDate()+i*7+(st.doc?st.doc.length:0))%4)===0}
+function go(s){st.step=s;render()}
+function render(){
+  document.querySelectorAll('#steps li').forEach((li,i)=>{li.className=i<st.step?'ok':i===st.step?'on':''});
+  const p=document.getElementById('pane');
+  if(st.step===0){
+    p.innerHTML=`<h3>Bạn muốn khám chuyên khoa nào?</h3><div class="opts">${SPEC.map(s=>`<button class="op" data-k="${s[0]}" aria-pressed="${st.spec===s[0]}">${s[1]} ${s[2]}</button>`).join('')}</div><div class="act"><span></span><button class="btn" id="nx" ${st.spec?'':'disabled'}>Tiếp tục</button></div>`;
+    p.querySelector('.opts').onclick=e=>{const b=e.target.closest('.op');if(!b)return;st.spec=b.dataset.k;st.doc=null;render()};
+  }
+  if(st.step===1){
+    const list=DOC.filter(d=>d[1]===st.spec);
+    p.innerHTML=`<h3>Chọn bác sĩ · ${spName(st.spec)}</h3><div class="opts" style="grid-template-columns:1fr">
+      <button class="op" data-d="any" aria-pressed="${st.doc==='any'}"><div class="doc"><span style="width:56px;height:56px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-size:1.4rem">⚡</span><div><b>Bác sĩ bất kỳ</b><small>Giờ trống sớm nhất, phí từ 200K</small></div></div></button>
+      ${list.map(d=>`<button class="op" data-d="${d[0]}" aria-pressed="${st.doc===d[0]}"><div class="doc"><img src="${U(d[3])}" alt=""><div><b>${d[0]}</b><small>${d[2]} · Phí khám ${d[4]}</small></div></div></button>`).join('')}</div>
+      <div class="act"><button class="btn o" id="bk">Quay lại</button><button class="btn" id="nx" ${st.doc?'':'disabled'}>Tiếp tục</button></div>`;
+    p.querySelector('.opts').onclick=e=>{const b=e.target.closest('.op');if(!b)return;st.doc=b.dataset.d;render()};
+  }
+  if(st.step===2){
+    let i=0;
+    p.innerHTML=`<h3>Chọn ngày và giờ khám</h3><div class="days">${days.map((d,k)=>`<button class="op" data-i="${k}" aria-pressed="${st.day===k}"><small>${k===0?'Hôm nay':W[d.getDay()]}</small>${d.getDate()}/${d.getMonth()+1}</button>`).join('')}</div>
+      ${days[st.day].getDay()===0?'<p class="grp">Chủ nhật chỉ khám buổi sáng.</p>':''}
+      ${Object.entries(SLOTS).filter(([g])=>days[st.day].getDay()!==0||g==='Buổi sáng').map(([g,ts])=>`<p class="grp">${g}</p><div class="times">${ts.map(t=>`<button class="op" data-t="${t}" ${busy(st.day,t,i++)?'disabled':''} aria-pressed="${st.time===t}">${t}</button>`).join('')}</div>`).join('')}
+      <div class="act"><button class="btn o" id="bk">Quay lại</button><button class="btn" id="nx" ${st.time?'':'disabled'}>Tiếp tục</button></div>`;
+    p.querySelector('.days').onclick=e=>{const b=e.target.closest('.op');if(!b)return;st.day=+b.dataset.i;st.time=null;render()};
+    p.querySelectorAll('.times').forEach(t=>t.onclick=e=>{const b=e.target.closest('.op');if(!b||b.disabled)return;st.time=b.dataset.t;render()});
+  }
+  if(st.step===3){
+    p.innerHTML=`<h3>Thông tin người khám</h3><form id="pf">
+      <div class="r2"><div class="fld"><label for="fn">Họ và tên</label><input id="fn" required></div><div class="fld"><label for="fp">Số điện thoại</label><input id="fp" type="tel" required pattern="[0-9 ]{9,12}"></div></div>
+      <div class="r2"><div class="fld"><label for="fy">Năm sinh</label><input id="fy" type="number" min="1920" max="2026" required></div><div class="fld"><label for="fg">Giới tính</label><select id="fg"><option>Nữ</option><option>Nam</option></select></div></div>
+      <div class="fld"><label for="fs">Triệu chứng / lý do khám</label><textarea id="fs" rows="3" placeholder="Ví dụ: ho kéo dài 1 tuần, sốt nhẹ về chiều"></textarea></div>
+      <div class="fld"><label for="fi">Bảo hiểm</label><select id="fi"><option>Không dùng bảo hiểm</option><option>BHYT</option><option>Bảo hiểm tư nhân</option></select></div>
+      <div class="act"><button type="button" class="btn o" id="bk">Quay lại</button><button class="btn">Xác nhận đặt lịch</button></div></form>`;
+    p.querySelector('#pf').onsubmit=e=>{e.preventDefault();st.name=fn.value;st.phone=fp.value;go(4)};
+  }
+  if(st.step===4){
+    const code='AT-'+String(Math.floor(100000+Math.random()*900000));
+    const d=days[st.day];
+    p.innerHTML=`<h3>Đặt lịch thành công</h3><div class="ticket"><small>Mã lịch hẹn</small><div class="code">${code}</div>
+      <dl><dt>Người khám</dt><dd>${st.name}</dd><dt>Chuyên khoa</dt><dd>${spName(st.spec)}</dd><dt>Bác sĩ</dt><dd>${st.doc==='any'?'Bác sĩ còn trống sớm nhất':st.doc}</dd><dt>Thời gian</dt><dd><b>${st.time}</b>, ${W[d.getDay()]} ${d.toLocaleDateString('vi-VN')}</dd><dt>Địa điểm</dt><dd>215 Hoàng Văn Thụ, Phú Nhuận</dd></dl></div>
+      <p style="margin-top:14px">Tin nhắn xác nhận đã gửi tới <b>${st.phone}</b>. Vui lòng đến trước 10 phút và đưa mã cho quầy tiếp đón.</p>
+      <div class="act"><span></span><button class="btn o" id="again">Đặt lịch khác</button></div>`;
+    p.querySelector('#again').onclick=()=>{Object.assign(st,{spec:null,doc:null,day:0,time:null});go(0)};
+  }
+  const nx=p.querySelector('#nx'),bk=p.querySelector('#bk');
+  if(nx)nx.onclick=()=>go(st.step+1);
+  if(bk)bk.onclick=()=>go(st.step-1);
+}
+render();
+
+// hero live info
+document.getElementById('wait').textContent=(6+new Date().getMinutes()%9)+' phút';
+(function(){for(let d=0;d<7;d++){let i=0;for(const ts of Object.values(SLOTS))for(const t of ts){if(!busy(d,t,i++)){document.getElementById('nextSlot').textContent=(d===0?'hôm nay ':d===1?'ngày mai ':W[days[d].getDay()]+' ')+t;return}}}})();
+</script>
+</body>
+</html>

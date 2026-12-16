@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bếp Sen – Ẩm thực Việt ba miền</title>
+<meta name="description" content="Bếp Sen: món Việt ba miền nấu theo công thức gia truyền. Phòng riêng cho gia đình và tiếp khách. Đặt bàn online, xác nhận ngay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--lotus:#0E3A2D;--lotus-2:#16503F;--pink:#E9A3B6;--brass:#C9A15B;--cel:#EEF2EC;--ink:#1A231F}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--cel);color:var(--ink);line-height:1.65;font-size:16px;font-weight:300}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+b,strong{font-weight:600}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;border:1px solid var(--brass);background:var(--brass);color:var(--lotus);font-weight:500;letter-spacing:.02em}
+.btn.o{background:transparent;color:var(--brass)}
+
+header{position:absolute;top:0;left:0;right:0;z-index:20;color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;height:84px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:34px;height:34px}
+.logo span{font-family:'Cormorant Garamond';font-size:1.8rem;font-weight:700}
+.nav nav{display:flex;gap:30px}
+.nav nav a{opacity:.85}.nav nav a:hover{opacity:1;color:var(--pink)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;padding:8px 12px}
+
+.hero{background:var(--lotus);color:#fff;position:relative;min-height:100svh;display:grid;grid-template-columns:1fr 1fr}
+.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:120px 8% 60px max(4%,calc((100vw - 1180px)/2))}
+.hero h1{font-size:clamp(3.2rem,7vw,6.2rem)}
+.hero h1 em{color:var(--pink);font-style:italic;font-weight:500;display:block}
+.hero p{margin:24px 0 32px;max-width:28em;color:#cfe0d6;font-size:1.08rem}
+.hero-img{position:relative}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img .seal{position:absolute;left:-60px;bottom:80px;width:120px;height:120px;border-radius:50%;background:var(--pink);color:var(--lotus);display:grid;place-items:center;text-align:center;font-family:'Cormorant Garamond';font-weight:700;font-size:1.05rem;line-height:1.1;padding:12px}
+.hero-info{display:flex;gap:32px;flex-wrap:wrap;margin-top:48px;font-size:.92rem;color:#cfe0d6}
+.hero-info b{display:block;color:#fff}
+
+section{padding:96px 0}
+.title{text-align:center;max-width:680px;margin:0 auto 48px}
+.title h2{font-size:clamp(2.4rem,5vw,3.8rem);color:var(--lotus)}
+.title p{margin-top:12px}
+.orn{display:block;margin:0 auto 14px;width:60px;height:18px}
+
+/* regions */
+.regions{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rg{position:relative;overflow:hidden;aspect-ratio:3/4;color:#fff}
+.rg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.rg:hover img{transform:scale(1.05)}
+.rg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(14,58,45,.92))}
+.rg div{position:absolute;left:24px;right:24px;bottom:24px;z-index:1}
+.rg h3{font-family:'Cormorant Garamond';font-size:2.2rem;font-weight:700}
+.rg p{font-size:.92rem;color:#dbe7e0}
+
+/* menu */
+.menu-sec{background:#fff}
+.mt{display:flex;justify-content:center;gap:4px;margin-bottom:40px;flex-wrap:wrap}
+.mt button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 16px;font-size:1rem;color:#5a6a62}
+.mt button[aria-selected="true"]{border-color:var(--brass);color:var(--lotus);font-weight:500}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}
+.dish{display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:center}
+.dish img{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.dish h3{font-family:'Cormorant Garamond';font-size:1.55rem;font-weight:700;color:var(--lotus);line-height:1.1}
+.dish p{font-size:.9rem;color:#5a6a62}
+.dish .pr{font-family:'Cormorant Garamond';font-size:1.4rem;font-weight:700;color:var(--brass)}
+.badge{display:inline-block;font-size:.72rem;background:var(--pink);color:var(--lotus);padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;font-family:'Be Vietnam Pro';font-weight:600}
+
+/* set menu */
+.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.set{border:1px solid var(--brass);padding:36px 30px;background:var(--cel);display:flex;flex-direction:column}
+.set.feat{background:var(--lotus);color:#fff}
+.set h3{font-family:'Cormorant Garamond';font-size:2rem;font-weight:700}
+.set .pp{font-family:'Cormorant Garamond';font-size:2.8rem;font-weight:700;color:var(--brass);margin:8px 0 4px}
+.set ul{list-style:none;margin:18px 0 26px;flex:1}
+.set li{padding:8px 0;border-bottom:1px dotted rgba(201,161,91,.6)}
+.set .btn{width:100%}
+
+/* chef */
+.chef{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.chef img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.chef blockquote{font-family:'Cormorant Garamond';font-size:clamp(1.7rem,3.2vw,2.5rem);font-style:italic;font-weight:500;color:var(--lotus);line-height:1.25}
+.chef .sig{margin-top:20px}
+.awards{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px;padding-top:24px;border-top:1px solid #cdd8d0}
+.awards b{font-family:'Cormorant Garamond';font-size:2.2rem;color:var(--brass);display:block;line-height:1}
+
+/* gallery strip */
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.strip img{aspect-ratio:1;object-fit:cover;width:100%}
+
+/* reservation */
+.resv{background:var(--lotus);color:#fff}
+.resv .title h2{color:#fff}
+.rbox{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:0;background:var(--lotus-2);border:1px solid rgba(201,161,91,.4)}
+.rform{padding:40px;min-width:0}
+.rside{padding:40px;min-width:0;background:rgba(0,0,0,.18)}
+.lab{display:block;font-size:.85rem;color:#b9d0c4;margin:18px 0 8px}
+.lab:first-child{margin-top:0}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--brass)}
+.stepper button{width:46px;height:46px;background:none;border:0;color:var(--brass);font-size:1.4rem}
+.stepper output{width:84px;text-align:center;font-family:'Cormorant Garamond';font-size:1.6rem;font-weight:700}
+.days,.slots{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.slots{flex-wrap:wrap;overflow:visible}
+.days{scrollbar-width:thin;scrollbar-color:var(--brass) transparent}
+.slots button{min-width:72px}
+.days button,.slots button{flex:none;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;padding:10px 14px;min-width:64px;text-align:center;line-height:1.2}
+.days button small{display:block;font-size:.75rem;opacity:.7}
+.days button[aria-pressed="true"],.slots button[aria-pressed="true"]{background:var(--brass);color:var(--lotus);border-color:var(--brass)}
+.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.rin{width:100%;padding:12px 14px;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;font:inherit}
+.rin::placeholder{color:#9fb8ab}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seat{display:flex;gap:8px;flex-wrap:wrap}
+.seat label input{position:absolute;opacity:0}
+.seat label span{display:inline-block;border:1px solid rgba(255,255,255,.25);padding:8px 14px;cursor:pointer}
+.seat input:checked+span{border-color:var(--pink);color:var(--pink)}
+.seat input:focus-visible+span{outline:2px solid var(--brass)}
+.rside h3{font-family:'Cormorant Garamond';font-size:1.8rem;margin-bottom:12px}
+.rside dl{display:grid;grid-template-columns:84px 1fr;gap:8px 16px;margin-bottom:24px}
+.rside dt{color:#b9d0c4}
+.rside dd{font-weight:500}
+.done{display:none;text-align:center;padding:30px 0}
+.done.on{display:block}
+.done .serif{font-size:2.4rem;color:var(--pink)}
+
+footer{background:#0A2A20;color:#a9c0b4;padding:56px 0 90px;font-size:.92rem}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+footer h4{font-family:'Cormorant Garamond';font-size:1.5rem;color:#fff;margin-bottom:10px}
+.call{position:fixed;right:16px;bottom:18px;z-index:40;background:var(--pink);color:var(--lotus);padding:14px 20px;border-radius:999px;font-weight:600;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+
+@media (max-width:960px){
+  .nav nav{display:none;position:absolute;top:84px;left:0;right:0;background:var(--lotus);flex-direction:column;padding:16px 4%;gap:4px}
+  .nav nav.open{display:flex}
+  .nav nav a{padding:10px 0}
+  .burger{display:block}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-txt{padding:120px 5% 48px}
+  .hero-img{height:340px}
+  .hero-img .seal{left:auto;right:20px;top:-60px;bottom:auto;width:110px;height:110px}
+  .regions,.sets{grid-template-columns:1fr}
+  .rg{aspect-ratio:16/10}
+  .dishes{grid-template-columns:1fr}
+  .chef{grid-template-columns:1fr;gap:32px}
+  .strip{grid-template-columns:repeat(3,1fr)}
+  .strip img:nth-child(n+4){display:none}
+  .rbox{grid-template-columns:1fr}
+  .rform,.rside{padding:26px 20px}
+  section{padding:64px 0}
+}
+@media (max-width:480px){
+  .dish{grid-template-columns:72px 1fr;gap:14px}
+  .dish img{width:72px;height:72px}
+  .dish .pr{grid-column:2;font-size:1.25rem}
+  .r2{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="lotus" viewBox="0 0 40 40"><path d="M20 6c4 6 4 14 0 22-4-8-4-16 0-22Z" fill="#E9A3B6"/><path d="M20 28c-6-2-11-7-13-14 7 1 12 6 13 14Zm0 0c6-2 11-7 13-14-7 1-12 6-13 14Z" fill="#E9A3B6" opacity=".75"/><path d="M6 30c8 4 20 4 28 0" stroke="#C9A15B" stroke-width="2" fill="none"/></symbol></svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><svg><use href="#lotus"/></svg><span>Bếp Sen</span></a>
+    <nav id="nv"><a href="#ba-mien">Ba miền</a><a href="#thuc-don">Thực đơn</a><a href="#set">Set menu</a><a href="#bep-truong">Bếp trưởng</a><a href="#dat-ban">Đặt bàn</a></nav>
+    <button class="burger" onclick="document.getElementById('nv').classList.toggle('open')" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="hero-txt">
+    <h1 class="serif">Cơm nhà, <em>nấu chậm như ngày Tết.</em></h1>
+    <p>Hơn 60 món Bắc, Trung, Nam nấu theo công thức của ba người bà. Nước dùng ninh 12 tiếng, rau sạch từ vườn Đà Lạt giao mỗi sáng.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#dat-ban">Đặt bàn</a><a class="btn o" href="#thuc-don">Xem thực đơn</a></div>
+    <div class="hero-info">
+      <div><b>Mở cửa</b>10:30 – 14:00 · 17:00 – 22:00</div>
+      <div><b>Địa chỉ</b>56 Lý Tự Trọng, Quận 1</div>
+      <div><b>Sức chứa</b>180 khách · 6 phòng riêng</div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=1200&q=75" alt="Bát phở bò nóng">
+    <div class="seal">Từ<br>2009<br>đến nay</div>
+  </div>
+</section>
+
+<section id="ba-mien">
+  <div class="wrap">
+    <div class="title"><svg class="orn"><use href="#lotus"/></svg><h2 class="serif">Một bữa, đi khắp ba miền</h2><p>Mỗi miền một bếp riêng, đầu bếp người địa phương đứng bếp.</p></div>
+    <div class="regions">
+      <a class="rg" href="#thuc-don"><img loading="lazy" src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=700&q=70" alt="Phở Hà Nội"><div><h3>Bắc</h3><p>Phở bò tái lăn, bún chả than hoa, chả cá Lã Vọng.</p></div></a>
+      <a class="rg" href="#thuc-don"><img loading="lazy" src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=700&q=70" alt="Món miền Trung"><div><h3>Trung</h3><p>Bún bò Huế, cơm hến, bánh bèo chén, mì Quảng.</p></div></a>
+      <a class="rg" href="#thuc-don"><img loading="lazy" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=70" alt="Món miền Nam"><div><h3>Nam</h3><p>Cá kho tộ, canh chua cá lóc, gỏi cuốn tôm thịt.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="menu-sec" id="thuc-don">
+  <div class="wrap">
+    <div class="title"><svg class="orn"><use href="#lotus"/></svg><h2 class="serif">Thực đơn</h2><p>Giá đã gồm VAT. Món có nhãn là món được gọi nhiều nhất trong tuần.</p></div>
+    <div class="mt" role="tablist" id="mt"></div>
+    <div class="dishes" id="dishes"></div>
+  </div>
+</section>
+
+<section id="set">
+  <div class="wrap">
+    <div class="title"><svg class="orn"><use href="#lotus"/></svg><h2 class="serif">Set menu</h2><p>Gọi set để bếp chuẩn bị trước, món ra đều và nóng.</p></div>
+    <div class="sets">
+      <div class="set"><h3>Mâm Gia Đình</h3><div class="pp">1.290K</div><small>Cho 4 người</small><ul><li>Gỏi cuốn tôm thịt</li><li>Canh chua cá lóc</li><li>Cá kho tộ</li><li>Rau muống xào tỏi</li><li>Chè hạt sen long nhãn</li></ul><a class="btn o" href="#dat-ban">Đặt set này</a></div>
+      <div class="set feat"><h3>Tiệc Ba Miền</h3><div class="pp">2.890K</div><small style="color:#b9d0c4">Cho 6 người · bán chạy nhất</small><ul><li>Chả giò rế cua biển</li><li>Bánh bèo chén Huế</li><li>Chả cá Lã Vọng</li><li>Gà nướng lá chanh</li><li>Lẩu cá kèo lá giang</li><li>Trái cây theo mùa</li></ul><a class="btn" href="#dat-ban">Đặt set này</a></div>
+      <div class="set"><h3>Tiếp Khách</h3><div class="pp">890K</div><small>Mỗi khách · từ 8 khách</small><ul><li>Súp cua bóng cá</li><li>Tôm càng nướng muối ớt</li><li>Bò lúc lắc khoai môn</li><li>Cơm chiên Dương Châu</li><li>Phòng riêng miễn phí</li></ul><a class="btn o" href="#dat-ban">Đặt set này</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="bep-truong" style="background:#fff">
+  <div class="wrap chef">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=70" alt="Bếp trưởng trong bếp">
+    <div>
+      <blockquote>“Món Việt ngon không nhờ gia vị đắt tiền. Nó ngon vì người nấu chịu khó đợi nồi nước dùng thêm vài tiếng.”</blockquote>
+      <p class="sig"><b>Bếp trưởng Trần Văn Hậu</b><br>22 năm đứng bếp, từng đứng bếp tại nhiều khách sạn 5 sao ở Hà Nội và Sài Gòn.</p>
+      <div class="awards"><div><b>12 giờ</b>ninh nước dùng phở</div><div><b>3</b>đời công thức gia truyền</div><div><b>4,8★</b>từ 3.200 đánh giá</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <img loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&q=60" alt="Không gian nhà hàng">
+  <img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=60" alt="Bàn tiệc">
+  <img loading="lazy" src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=500&q=60" alt="Món chiên">
+  <img loading="lazy" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=60" alt="Sảnh chính">
+  <img loading="lazy" src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=500&q=60" alt="Món đặc sản">
+</div>
+
+<section class="resv" id="dat-ban">
+  <div class="wrap">
+    <div class="title"><svg class="orn"><use href="#lotus"/></svg><h2 class="serif">Đặt bàn</h2><p style="color:#cfe0d6">Chọn ngày, giờ và số khách. Bàn được giữ 15 phút sau giờ hẹn.</p></div>
+    <div class="rbox">
+      <form class="rform" id="rf">
+        <span class="lab">Số khách</span>
+        <div class="stepper"><button type="button" data-d="-1" aria-label="Bớt khách">−</button><output id="pax">2</output><button type="button" data-d="1" aria-label="Thêm khách">+</button></div>
+        <span class="lab">Ngày</span>
+        <div class="days" id="days"></div>
+        <span class="lab">Giờ <small>(giờ gạch ngang đã kín bàn)</small></span>
+        <div class="slots" id="slots"></div>
+        <span class="lab">Khu vực</span>
+        <div class="seat">
+          <label><input type="radio" name="z" value="Sảnh chính" checked><span>Sảnh chính</span></label>
+          <label><input type="radio" name="z" value="Sân vườn"><span>Sân vườn</span></label>
+          <label><input type="radio" name="z" value="Phòng riêng"><span>Phòng riêng</span></label>
+        </div>
+        <div class="r2" style="margin-top:18px">
+          <div><label class="lab" for="rn">Họ tên</label><input class="rin" id="rn" required placeholder="Tên người đặt"></div>
+          <div><label class="lab" for="rp">Điện thoại</label><input class="rin" id="rp" type="tel" required placeholder="09xx xxx xxx"></div>
+        </div>
+        <label class="lab" for="rnote">Ghi chú</label>
+        <input class="rin" id="rnote" placeholder="Sinh nhật, ghế em bé, dị ứng thực phẩm…">
+      </form>
+      <div class="rside">
+        <div id="sum">
+          <h3>Thông tin đặt bàn</h3>
+          <dl><dt>Số khách</dt><dd id="s1"></dd><dt>Ngày</dt><dd id="s2"></dd><dt>Giờ</dt><dd id="s3"></dd><dt>Khu vực</dt><dd id="s4"></dd></dl>
+          <button class="btn" style="width:100%" form="rf">Xác nhận đặt bàn</button>
+          <p style="font-size:.85rem;color:#b9d0c4;margin-top:14px">Nhóm trên 20 khách hoặc tiệc cưới, vui lòng gọi <a href="tel:02838221234" style="color:var(--pink)">028 3822 1234</a>.</p>
+        </div>
+        <div class="done" id="done" role="status"><svg width="60" height="60" style="margin:0 auto"><use href="#lotus"/></svg><p class="serif">Đã giữ bàn</p><p id="dtxt"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fg">
+    <div><h4>Bếp Sen</h4><p>56 Lý Tự Trọng, Phường Bến Nghé, Quận 1, TP.HCM</p></div>
+    <div><h4>Giờ mở cửa</h4><p>Trưa 10:30 – 14:00<br>Tối 17:00 – 22:00<br>Mở cửa cả lễ Tết</p></div>
+    <div><h4>Liên hệ</h4><p>028 3822 1234<br>datban@bepsen.vn<br>Facebook · Instagram</p></div>
+  </div>
+</footer>
+<a class="call" href="tel:02838221234">📞 Gọi đặt bàn</a>
+
+<script>
+const IMG=id=>`https://images.unsplash.com/photo-${id}?w=240&h=240&fit=crop&q=60`;
+const MENU={
+ khai:[['Gỏi cuốn tôm thịt','Bánh tráng, bún, rau thơm, chấm tương đậu',95000,'1504674900247-0877df9cc836',1],['Chả giò rế cua biển','Giòn rụm, nhân cua thịt, ăn kèm rau sống',145000,'1569058242253-92a9c755a0ec',0],['Bánh bèo chén','Tôm chấy, tóp mỡ, nước mắm Huế',85000,'1559847844-5315695dadae',0],['Nộm hoa chuối','Hoa chuối, gà xé, lạc rang',89000,'1504674900247-0877df9cc836',0]],
+ chinh:[['Phở bò tái lăn','Nước dùng 12 tiếng, bò Úc tái lăn gừng',125000,'1582878826629-29b7ad1cdc43',1],['Bún chả than hoa','Chả viên, chả miếng nướng than hoa',115000,'1504674900247-0877df9cc836',0],['Cá kho tộ','Cá basa kho nước dừa, tiêu xanh',165000,'1559847844-5315695dadae',1],['Bò lúc lắc khoai môn','Bò thăn Mỹ, khoai môn chiên',245000,'1504674900247-0877df9cc836',0]],
+ lau:[['Lẩu cá kèo lá giang','Cá kèo sống, lá giang chua dịu · 3–4 người',420000,'1559847844-5315695dadae',1],['Lẩu riêu cua bắp bò','Riêu cua đồng, bắp bò, đậu rán',480000,'1582878826629-29b7ad1cdc43',0]],
+ trang:[['Chè hạt sen long nhãn','Sen Huế, nhãn lồng Hưng Yên',45000,'1569058242253-92a9c755a0ec',0],['Bánh flan nước dừa','Caramel đường thốt nốt',39000,'1569058242253-92a9c755a0ec',0]]
+};
+const TABS=[['khai','Khai vị'],['chinh','Món chính'],['lau','Lẩu'],['trang','Tráng miệng']];
+const mt=document.getElementById('mt');
+mt.innerHTML=TABS.map(([k,v],i)=>`<button role="tab" data-k="${k}" aria-selected="${!i}">${v}</button>`).join('');
+const drawM=k=>document.getElementById('dishes').innerHTML=MENU[k].map(([n,d,p,img,hot])=>`<div class="dish"><img loading="lazy" src="${IMG(img)}" alt="${n}"><div><h3>${n}${hot?'<span class="badge">Gọi nhiều</span>':''}</h3><p>${d}</p></div><span class="pr">${p/1000}K</span></div>`).join('');
+drawM('khai');
+mt.onclick=e=>{const b=e.target.closest('button');if(!b)return;mt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));drawM(b.dataset.k)};
+
+// reservation
+let pax=2,day=0,slot=null;
+const W=['CN','T2','T3','T4','T5','T6','T7'];
+const dates=[...Array(10)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+document.getElementById('days').innerHTML=dates.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}"><small>${i===0?'Hôm nay':W[d.getDay()]}</small>${d.getDate()}/${d.getMonth()+1}</button>`).join('');
+const SL=['11:00','11:30','12:00','12:30','13:00','17:30','18:00','18:30','19:00','19:30','20:00','20:30'];
+function drawSlots(){
+  const now=new Date();
+  document.getElementById('slots').innerHTML=SL.map((s,i)=>{
+    const [h,m]=s.split(':').map(Number);
+    const past=day===0&&(h+m/60)<=now.getHours()+now.getMinutes()/60+0.5;
+    const full=((dates[day].getDate()*7+i*3)%5===0);
+    return `<button type="button" data-s="${s}" ${past||full?'disabled':''} aria-pressed="${slot===s}">${s}</button>`}).join('');
+}
+function sum(){
+  document.getElementById('s1').textContent=pax+' khách';
+  document.getElementById('s2').textContent=dates[day].toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric'});
+  document.getElementById('s3').textContent=slot||'Chưa chọn';
+  document.getElementById('s4').textContent=document.querySelector('[name=z]:checked').value;
+}
+document.querySelector('.stepper').onclick=e=>{const d=+e.target.dataset.d;if(!d)return;pax=Math.min(20,Math.max(1,pax+d));document.getElementById('pax').textContent=pax;sum()};
+document.getElementById('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;slot=null;document.querySelectorAll('#days button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawSlots();sum()};
+document.getElementById('slots').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;slot=b.dataset.s;document.querySelectorAll('#slots button').forEach(x=>x.setAttribute('aria-pressed',x===b));sum()};
+document.querySelectorAll('[name=z]').forEach(r=>r.onchange=sum);
+drawSlots();sum();
+document.getElementById('rf').onsubmit=e=>{
+  e.preventDefault();
+  if(!slot){alert('Vui lòng chọn giờ đến.');return}
+  document.getElementById('sum').style.display='none';
+  document.getElementById('dtxt').innerHTML=`Bàn ${pax} khách lúc <b>${slot}</b>, ${document.getElementById('s2').textContent}.<br>Mã đặt bàn: <b>BS${Math.floor(1000+Math.random()*9000)}</b><br>Tin nhắn xác nhận đã gửi tới ${document.getElementById('rp').value}.`;
+  document.getElementById('done').classList.add('on');
+};
+</script>
+</body>
+</html>

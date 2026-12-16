@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MITSOFT – Mẫu website cho cửa hàng và dịch vụ</title>
+<meta name="description" content="Xem trực tiếp các mẫu website MITSOFT thiết kế cho tiệm nail, mỹ phẩm, quán cà phê, vật liệu xây dựng, nhà hàng, phòng khám.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F4F7;--ink:#101828;--mute:#667085;--blue:#2952E3;--line:#DCE1EA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,92%);margin-inline:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header{padding:28px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:1.3rem}
+.brand span{color:var(--blue)}
+.cta{background:var(--ink);color:#fff;padding:11px 20px;border-radius:10px;font-weight:500}
+.intro{padding:64px 0 40px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.intro h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.03em;font-weight:700}
+.intro p{color:var(--mute);font-size:1.1rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{font:inherit;border:1.5px solid var(--line);background:#fff;padding:8px 16px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-bottom:80px}
+.card{background:#fff;border-radius:24px;padding:22px;display:flex;flex-direction:column;border:1px solid var(--line)}
+.stage{border-radius:16px;height:440px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.phone{width:206px;height:420px;border-radius:30px;background:#111;padding:8px;box-shadow:0 30px 50px -24px rgba(0,0,0,.55);position:relative;flex:none}
+.phone::before{content:"";position:absolute;top:13px;left:50%;transform:translateX(-50%);width:56px;height:14px;background:#111;border-radius:10px;z-index:2}
+.screen{width:100%;height:100%;border-radius:23px;overflow:hidden;background:#fff;position:relative}
+.screen iframe{width:390px;height:780px;border:0;transform:scale(.4974);transform-origin:0 0;pointer-events:none}
+.card h2{font-size:1.45rem;margin-top:18px;letter-spacing:-.01em}
+.card p{color:var(--mute);margin:6px 0 14px}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.feat span{font-size:.8rem;background:var(--bg);border-radius:6px;padding:3px 9px}
+.acts{display:flex;gap:10px;margin-top:auto}
+.acts a{flex:1;text-align:center;padding:12px;border-radius:12px;font-weight:500;border:1.5px solid var(--ink)}
+.acts a.p{background:var(--ink);color:#fff}
+.contact{background:var(--ink);color:#fff;border-radius:28px;padding:48px;margin-bottom:60px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.02em;max-width:18em;line-height:1.1}
+.contact a{background:#fff;color:var(--ink);padding:14px 24px;border-radius:12px;font-weight:700}
+footer{color:var(--mute);font-size:.9rem;padding-bottom:40px}
+@media (max-width:1040px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.grid{grid-template-columns:1fr}.intro{grid-template-columns:1fr;padding:40px 0 28px}.contact{padding:30px 24px}.stage{height:400px}.phone{transform:scale(.92)}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="#">MIT<span>SOFT</span></a>
+  <a class="cta" href="#lien-he">Làm website như mẫu</a>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Website bán hàng và đặt lịch, làm riêng cho từng ngành.</h1>
+    <p>Bấm vào từng mẫu để dùng thử như khách của bạn: chọn màu sơn, thêm vào giỏ, tính vật liệu, đặt bàn, đặt lịch khám. Tất cả chạy mượt trên điện thoại.</p>
+  </div>
+  <div class="filters" id="f">
+    <button aria-pressed="true" data-g="all">Tất cả</button>
+    <button aria-pressed="false" data-g="dv">Dịch vụ đặt lịch</button>
+    <button aria-pressed="false" data-g="ban">Bán hàng</button>
+    <button aria-pressed="false" data-g="an">Ăn uống</button>
+  </div>
+  <div class="grid" id="g"></div>
+  <section class="contact" id="lien-he">
+    <h2>Muốn một website như thế này cho cửa hàng của bạn?</h2>
+    <a href="tel:0900000000">Gọi MITSOFT tư vấn</a>
+  </section>
+</main>
+<footer class="wrap">© 2026 MITSOFT · Các mẫu chỉ dùng để minh họa, nội dung và hình ảnh là giả lập.</footer>
+<script>
+const S=[
+ ['tiem-nail','Tiệm nail','dv','#F7D9DE','Thử màu sơn trên ảnh, bảng giá theo nhóm, combo, đặt lịch chọn thợ.',['Thử màu sơn','Bảng giá tab','Đặt lịch','Nút gọi / Zalo']],
+ ['my-pham','Cửa hàng mỹ phẩm','ban','#DCE7DF','Bài test loại da gợi ý sản phẩm, lọc và tìm kiếm, giỏ hàng, flash sale đếm ngược.',['Test loại da','Giỏ hàng','Flash sale','Tìm kiếm']],
+ ['ca-phe','Quán cà phê','an','#3A2519','Menu theo nhóm, đặt món mang đi, giờ mở cửa tự cập nhật trạng thái.',['Menu online','Đặt mang đi','Đang mở / đóng','Bản đồ']],
+ ['vat-lieu-xay-dung','Vật liệu xây dựng','ban','#FFC20E','Bảng giá hôm nay, công cụ dự toán vật liệu theo diện tích, form báo giá nhanh.',['Dự toán vật liệu','Bảng giá lọc','Báo giá','Công trình']],
+ ['nha-hang','Nhà hàng','an','#0E3A2D','Thực đơn có ảnh, set menu, đặt bàn chọn ngày giờ, số khách và khu vực.',['Đặt bàn','Thực đơn','Set menu','Bếp trưởng']],
+ ['phong-kham','Phòng khám','dv','#E7F4F3','Đặt lịch 4 bước: chuyên khoa, bác sĩ, giờ trống, thông tin. Nhận mã lịch hẹn.',['Đặt lịch 4 bước','Chọn bác sĩ','Bảng giá','Hỏi đáp']]
+];
+const g=document.getElementById('g');
+g.innerHTML=S.map(([d,n,grp,c,desc,ft])=>`<article class="card" data-g="${grp}">
+ <div class="stage" style="background:${c}"><div class="phone"><div class="screen"><iframe src="${d}/" title="Xem trước ${n}" loading="lazy" tabindex="-1"></iframe></div></div></div>
+ <h2>${n}</h2><p>${desc}</p><div class="feat">${ft.map(x=>`<span>${x}</span>`).join('')}</div>
+ <div class="acts"><a class="p" href="${d}/">Mở mẫu</a><a href="${d}/" target="_blank" rel="noopener">Tab mới</a></div></article>`).join('');
+document.getElementById('f').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#f button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ g.querySelectorAll('.card').forEach(c=>c.style.display=(b.dataset.g==='all'||c.dataset.g===b.dataset.g)?'':'none')};
+</script>
+</body>
+</html>

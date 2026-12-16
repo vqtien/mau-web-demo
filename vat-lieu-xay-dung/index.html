@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLXD Minh Khang – Vật liệu xây dựng giá tận kho, giao trong ngày</title>
+<meta name="description" content="Xi măng, sắt thép, gạch, cát đá, thiết bị vệ sinh. Báo giá trong 15 phút, giao tận công trình trong ngày. Công cụ dự toán vật liệu miễn phí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--yel:#FFC20E;--char:#1E2124;--char-2:#2C3034;--con:#E6E4DF;--rust:#A4482B;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',system-ui,sans-serif;background:var(--con);color:var(--char);line-height:1.55;font-size:16.5px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1220px,92%);margin-inline:auto}
+:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+h1,h2,h3,.cond{font-family:'Barlow Condensed',sans-serif;line-height:1;letter-spacing:.005em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;font-weight:700;background:var(--yel);color:var(--char);border:2px solid var(--yel);font-family:'Barlow Condensed';font-size:1.2rem;letter-spacing:.02em}
+.btn.dk{background:var(--char);color:#fff;border-color:var(--char)}
+.btn.ln{background:transparent;color:#fff;border-color:#fff}
+
+.util{background:var(--char);color:#c9cdd1;font-size:.88rem}
+.util .wrap{display:flex;justify-content:space-between;gap:12px;padding:7px 0;flex-wrap:wrap}
+.util b{color:var(--yel)}
+header{background:#fff;position:sticky;top:0;z-index:40;border-bottom:4px solid var(--yel)}
+.nav{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mk{width:44px;height:44px;background:var(--yel);display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:800;font-size:1.5rem}
+.logo b{font-family:'Barlow Condensed';font-size:1.5rem;line-height:1}
+.logo small{display:block;font-size:.72rem;opacity:.65}
+.nav nav{display:flex;gap:22px;font-weight:600}
+.nav nav a:hover{color:var(--rust)}
+.hot{margin-left:auto;text-align:right;line-height:1.1}
+.hot small{display:block;font-size:.8rem;opacity:.65}
+.hot a{font-family:'Barlow Condensed';font-weight:800;font-size:1.6rem;color:var(--rust)}
+
+/* hero */
+.hero{background:var(--char);color:#fff;position:relative;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.1fr .9fr;min-height:540px}
+.hero-txt{padding:64px 0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(3rem,7.5vw,6.2rem);font-weight:800;text-transform:uppercase;line-height:1.12}
+.hero h1 .hl{display:block;margin-top:.32em;line-height:1.16}
+.hero h1 .hl span{background:var(--yel);color:var(--char);padding:.08em .14em .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero p{font-size:1.15rem;max-width:32em;margin:22px 0 28px;color:#d4d7da}
+.hero-img{position:relative;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--yel) 0 22px,var(--char) 22px 44px)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff}
+.kpis div{padding:22px 24px;border-right:1px solid var(--con)}
+.kpis b{font-family:'Barlow Condensed';font-size:2.4rem;display:block;line-height:1}
+.kpis span{font-size:.9rem;opacity:.7}
+
+section{padding:80px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.sh h2{font-size:clamp(2.2rem,5vw,3.6rem);text-transform:uppercase;font-weight:800}
+.sh p{max-width:34em}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:var(--char);border:2px solid var(--char)}
+.cat{background:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:8px;min-height:150px;transition:background .15s}
+.cat:hover{background:var(--yel)}
+.cat .ic{font-size:2rem}
+.cat h3{font-size:1.4rem}
+.cat small{opacity:.65}
+
+/* price table */
+.ptable-wrap{background:#fff;border:2px solid var(--char);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th{background:var(--char);color:#fff;text-align:left;padding:12px 16px;font-family:'Barlow Condensed';font-size:1.1rem;font-weight:700}
+td{padding:12px 16px;border-bottom:1px solid var(--con)}
+tr:hover td{background:#FFF7DB}
+td.num{font-weight:600;white-space:nowrap}
+.up{color:#B42318;font-size:.85rem}.dn{color:#1B7F3A;font-size:.85rem}
+.ptools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ptools input,.ptools select{padding:12px 14px;border:2px solid var(--char);font:inherit;background:#fff;min-width:0}
+.ptools input{flex:1;min-width:200px}
+.note{font-size:.88rem;opacity:.7;margin-top:10px}
+
+/* calculator — signature */
+.calc-sec{background:var(--yel)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:0;border:3px solid var(--char);background:#fff}
+.calc-in{padding:32px;border-right:3px solid var(--char)}
+.calc-out{padding:32px;background:var(--char);color:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--char);margin-bottom:22px}
+.seg button{background:#fff;border:0;padding:12px 6px;font-weight:600;border-right:2px solid var(--char)}
+.seg button:last-child{border:0}
+.seg button[aria-pressed="true"]{background:var(--char);color:var(--yel)}
+.f{margin-bottom:16px}
+.f label{display:block;font-weight:600;margin-bottom:6px}
+.f input,.f select{width:100%;padding:12px 14px;border:2px solid var(--char);font:inherit;font-size:1.1rem}
+.out-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed #4a4f55}
+.out-row b{font-family:'Barlow Condensed';font-size:1.5rem;color:var(--yel);white-space:nowrap}
+.out-total{margin-top:20px;font-family:'Barlow Condensed';font-size:1.3rem}
+.out-total b{display:block;font-size:2.8rem;color:var(--yel)}
+
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pj{background:#fff;border:2px solid var(--char)}
+.pj img{aspect-ratio:16/10;object-fit:cover;width:100%;border-bottom:2px solid var(--char)}
+.pj div{padding:18px}
+.pj h3{font-size:1.5rem}
+.pj p{font-size:.92rem;opacity:.75;margin-top:4px}
+
+/* why + quote */
+.why{background:var(--char);color:#fff}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.why ul{list-style:none;display:grid;gap:18px;margin-top:20px}
+.why li{display:grid;grid-template-columns:44px 1fr;gap:14px}
+.why li i{width:44px;height:44px;background:var(--yel);color:var(--char);display:grid;place-items:center;font-style:normal;font-weight:800;font-family:'Barlow Condensed';font-size:1.3rem}
+.why li b{font-size:1.1rem}
+.qform{background:#fff;color:var(--char);padding:32px;border-top:8px solid var(--yel)}
+.qform h3{font-size:2rem;margin-bottom:16px;text-transform:uppercase}
+.qform .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qform textarea{width:100%;padding:12px 14px;border:2px solid var(--char);font:inherit;min-height:96px}
+.ok{display:none;background:#E8F5EC;border-left:6px solid #1B7F3A;padding:14px;margin-top:14px}
+
+.partners{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.partners span{flex:1;min-width:130px;text-align:center;padding:18px;border:2px solid var(--char);font-family:'Barlow Condensed';font-weight:700;font-size:1.3rem;background:#fff}
+
+footer{background:#141618;color:#aab0b6;padding:48px 0 100px;font-size:.92rem}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;font-family:'Barlow Condensed';font-size:1.3rem;margin-bottom:10px}
+.mbar{display:none}
+
+@media (max-width:980px){
+  .nav nav{display:none}
+  .hero-in{grid-template-columns:1fr}
+  .hero-img{clip-path:none;height:260px;order:-1}
+  .hero-txt{padding:36px 0 44px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .calc{grid-template-columns:1fr}
+  .calc-in{border-right:0;border-bottom:3px solid var(--char)}
+  .proj{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:60}
+  .mbar a{padding:16px;text-align:center;font-family:'Barlow Condensed';font-weight:800;font-size:1.2rem}
+  .mbar a:first-child{background:var(--yel)}
+  .mbar a:last-child{background:var(--char);color:#fff}
+}
+@media (max-width:560px){
+  .hot small{display:none}.hot a{font-size:1.25rem}
+  .cats{grid-template-columns:1fr 1fr}
+  .proj{grid-template-columns:1fr}
+  .qform .r2{grid-template-columns:1fr}
+  .calc-in,.calc-out,.qform{padding:22px}
+  .logo small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="util"><div class="wrap"><span>Giá cập nhật: <b id="today"></b></span><span>Giao tận công trình trong ngày · Bán kính 30 km</span></div></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="mk">MK</span><span><b>MINH KHANG</b><small>Vật liệu xây dựng từ 2008</small></span></a>
+    <nav><a href="#danh-muc">Sản phẩm</a><a href="#bang-gia">Bảng giá</a><a href="#du-toan">Dự toán</a><a href="#cong-trinh">Công trình</a><a href="#bao-gia">Báo giá</a></nav>
+    <div class="hot"><small>Hotline báo giá 24/7</small><a href="tel:0912345678">0912 345 678</a></div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <h1>Giá tận kho.<span class="hl"><span>Giao trong ngày.</span></span></h1>
+      <p>Xi măng, sắt thép, gạch, cát đá và thiết bị hoàn thiện cho nhà phố, nhà xưởng. Báo giá trong 15 phút, cân đủ, đếm đủ, có hóa đơn VAT.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#bao-gia">Nhận báo giá ngay</a><a class="btn ln" href="#du-toan">Dự toán vật liệu</a></div>
+    </div>
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=75" alt="Công trình đang thi công"></div>
+  </div>
+  <div class="stripe"></div>
+  <div class="kpis">
+    <div><b>18 năm</b><span>cung cấp vật liệu</span></div>
+    <div><b>2.400+</b><span>công trình đã giao</span></div>
+    <div><b>12 xe</b><span>tải từ 1,5 đến 15 tấn</span></div>
+    <div><b>3 kho</b><span>Thủ Đức · Bình Dương · Long An</span></div>
+  </div>
+</section>
+
+<section id="danh-muc">
+  <div class="wrap">
+    <div class="sh"><h2>Danh mục sản phẩm</h2><p>Hàng chính hãng từ nhà máy, có chứng chỉ chất lượng CO/CQ theo từng lô.</p></div>
+    <div class="cats">
+      <a class="cat" href="#bang-gia"><span class="ic">🧱</span><h3>Gạch xây</h3><small>Ống, đặc, block, AAC</small></a>
+      <a class="cat" href="#bang-gia"><span class="ic">🏗️</span><h3>Sắt thép</h3><small>Hòa Phát, Pomina, Việt Nhật</small></a>
+      <a class="cat" href="#bang-gia"><span class="ic">🪨</span><h3>Cát đá</h3><small>Cát vàng, cát xây, đá 1x2</small></a>
+      <a class="cat" href="#bang-gia"><span class="ic">🧰</span><h3>Xi măng</h3><small>Hà Tiên, INSEE, Holcim</small></a>
+      <a class="cat" href="#bang-gia"><span class="ic">🔲</span><h3>Gạch ốp lát</h3><small>Viglacera, Đồng Tâm, Prime</small></a>
+      <a class="cat" href="#bang-gia"><span class="ic">🚿</span><h3>Thiết bị vệ sinh</h3><small>TOTO, Inax, Caesar</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="bang-gia" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2>Bảng giá hôm nay</h2><p>Giá tham khảo tại kho, chưa gồm VAT và phí vận chuyển. Đơn lớn gọi để có giá dự án.</p></div>
+    <div class="ptools">
+      <input id="ps" placeholder="Tìm sản phẩm, ví dụ: thép phi 10" aria-label="Tìm sản phẩm">
+      <select id="pc" aria-label="Lọc danh mục"><option value="">Tất cả danh mục</option><option>Xi măng</option><option>Sắt thép</option><option>Cát đá</option><option>Gạch xây</option><option>Gạch ốp lát</option></select>
+    </div>
+    <div class="ptable-wrap"><table><thead><tr><th>Sản phẩm</th><th>Danh mục</th><th>Đơn vị</th><th>Đơn giá</th><th>So với tuần trước</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="note">Giá có thể thay đổi theo thị trường thép và xi măng. Gọi 0912 345 678 để chốt giá ngày giao hàng.</p>
+  </div>
+</section>
+
+<section class="calc-sec" id="du-toan">
+  <div class="wrap">
+    <div class="sh"><h2>Dự toán vật liệu</h2><p>Nhập diện tích, xem ngay cần bao nhiêu vật liệu và chi phí ước tính theo giá hôm nay.</p></div>
+    <div class="calc">
+      <div class="calc-in">
+        <div class="seg" role="group" aria-label="Hạng mục">
+          <button data-m="san" aria-pressed="true">Đổ sàn bê tông</button>
+          <button data-m="tuong" aria-pressed="false">Xây tường</button>
+          <button data-m="lat" aria-pressed="false">Lát nền</button>
+        </div>
+        <div class="f"><label for="area">Diện tích (m²)</label><input id="area" type="number" min="1" value="60" inputmode="decimal"></div>
+        <div class="f" id="f2"></div>
+        <p class="note">Đã cộng 5% hao hụt. Định mức theo hướng dẫn của Bộ Xây dựng cho mác bê tông 250 và tường gạch ống.</p>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <h3 style="font-size:1.8rem;margin-bottom:8px">Bạn cần khoảng</h3>
+        <div id="out"></div>
+        <div class="out-total">Chi phí vật liệu ước tính<b id="sum"></b></div>
+        <a class="btn" href="#bao-gia" style="margin-top:16px" id="toQuote">Gửi dự toán này để nhận giá chính xác</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cong-trinh">
+  <div class="wrap">
+    <div class="sh"><h2>Công trình đã cung cấp</h2><p>Từ nhà phố 3 tầng đến nhà xưởng 5.000 m².</p></div>
+    <div class="proj">
+      <article class="pj"><img loading="lazy" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=70" alt="Biệt thự"><div><h3>Biệt thự Thảo Điền</h3><p>Thép, xi măng, gạch ốp lát · 420 m² sàn · 2025</p></div></article>
+      <article class="pj"><img loading="lazy" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=70" alt="Nhà xưởng"><div><h3>Nhà xưởng KCN Tân Uyên</h3><p>Bê tông, thép hình · 5.200 m² · 2024</p></div></article>
+      <article class="pj"><img loading="lazy" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=70" alt="Bản vẽ"><div><h3>Nhà phố Gò Vấp</h3><p>Trọn gói phần thô · 4 tầng · 2025</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="bao-gia">
+  <div class="wrap why-grid">
+    <div>
+      <div class="sh" style="margin:0"><h2>Vì sao chủ nhà và nhà thầu chọn Minh Khang</h2></div>
+      <ul>
+        <li><i>1</i><div><b>Cân đủ, đếm đủ</b><br>Phiếu cân điện tử từng xe, thép đếm cây trước mặt bạn.</div></li>
+        <li><i>2</i><div><b>Giao đúng giờ đổ bê tông</b><br>Xe đến trước giờ hẹn, trễ quá 1 giờ được miễn phí vận chuyển.</div></li>
+        <li><i>3</i><div><b>Công nợ cho nhà thầu</b><br>Thanh toán theo tiến độ, tối đa 30 ngày cho khách quen.</div></li>
+        <li><i>4</i><div><b>Thu hồi hàng thừa</b><br>Nhận lại gạch, xi măng còn nguyên bao sau khi hoàn công.</div></li>
+      </ul>
+    </div>
+    <form class="qform" id="qf">
+      <h3>Nhận báo giá trong 15 phút</h3>
+      <div class="r2">
+        <div class="f"><label for="qn">Họ tên</label><input id="qn" required></div>
+        <div class="f"><label for="qp">Số điện thoại</label><input id="qp" type="tel" required></div>
+      </div>
+      <div class="f"><label for="qa">Địa chỉ công trình</label><input id="qa" placeholder="Phường, quận / huyện"></div>
+      <div class="f"><label for="qm">Vật liệu cần mua</label><textarea id="qm" placeholder="Ví dụ: 200 bao xi măng Hà Tiên, 3 tấn thép phi 10…"></textarea></div>
+      <button class="btn dk" style="width:100%">Gửi yêu cầu báo giá</button>
+      <div class="ok" id="ok" role="status">Đã nhận yêu cầu. Nhân viên kinh doanh sẽ gọi lại cho bạn trong 15 phút.</div>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh"><h2>Thương hiệu phân phối</h2></div>
+    <div class="partners"><span>HÒA PHÁT</span><span>HÀ TIÊN</span><span>INSEE</span><span>VIGLACERA</span><span>ĐỒNG TÂM</span><span>TOTO</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fg">
+    <div><h4>VLXD MINH KHANG</h4><p>Kho chính: 88 Quốc lộ 13, P. Hiệp Bình Phước, TP. Thủ Đức, TP.HCM<br>MST: 0312345678 · Mở cửa 6:00 – 18:00, cả Chủ nhật</p></div>
+    <div><h4>Liên hệ</h4><p>Hotline: 0912 345 678<br>Kế toán: 028 3720 1234<br>Zalo OA: VLXD Minh Khang</p></div>
+    <div><h4>Chính sách</h4><p>Vận chuyển<br>Đổi trả hàng thừa<br>Thanh toán công nợ</p></div>
+  </div>
+</footer>
+<div class="mbar"><a href="tel:0912345678">📞 GỌI NGAY</a><a href="#bao-gia">NHẬN BÁO GIÁ</a></div>
+
+<script>
+document.getElementById('today').textContent=new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+const PR=[
+ ['Xi măng Hà Tiên PCB40','Xi măng','bao 50kg',92000,0],['Xi măng INSEE Đa Dụng','Xi măng','bao 50kg',90000,1000],['Xi măng Holcim','Xi măng','bao 50kg',88000,0],
+ ['Thép Hòa Phát phi 6 cuộn','Sắt thép','kg',15800,-200],['Thép Hòa Phát phi 10','Sắt thép','cây 11,7m',112000,-1500],['Thép Pomina phi 16','Sắt thép','cây 11,7m',285000,2000],
+ ['Cát vàng bê tông','Cát đá','m³',420000,0],['Cát xây tô','Cát đá','m³',310000,0],['Đá 1x2 xanh','Cát đá','m³',390000,10000],
+ ['Gạch ống 8x8x18 Tuynel','Gạch xây','viên',1250,50],['Gạch đặc 4x8x18','Gạch xây','viên',1350,0],['Gạch block xi măng 10x19x39','Gạch xây','viên',6200,0],
+ ['Gạch Viglacera 60x60 bóng kiếng','Gạch ốp lát','m²',189000,0],['Gạch Đồng Tâm 80x80 vân đá','Gạch ốp lát','m²',265000,-5000]
+];
+const v=n=>n.toLocaleString('vi-VN')+'đ';
+function drawT(){const s=document.getElementById('ps').value.toLowerCase(),c=document.getElementById('pc').value;
+ const rows=PR.filter(r=>r[0].toLowerCase().includes(s)&&(!c||r[1]===c));
+ document.getElementById('tb').innerHTML=rows.length?rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="num">${v(r[3])}</td><td>${r[4]>0?`<span class="up">▲ ${v(r[4])}</span>`:r[4]<0?`<span class="dn">▼ ${v(-r[4])}</span>`:'<span style="opacity:.6">Không đổi</span>'}</td></tr>`).join(''):'<tr><td colspan="5">Không có sản phẩm phù hợp. Gọi hotline để hỏi hàng đặt riêng.</td></tr>';}
+document.getElementById('ps').oninput=drawT;document.getElementById('pc').onchange=drawT;drawT();
+
+// calculator
+let mode='san';
+const F2={
+ san:'<label for="x">Độ dày sàn</label><select id="x"><option value="0.1">10 cm (nhà phố)</option><option value="0.12">12 cm</option><option value="0.15">15 cm (sàn chịu lực)</option></select>',
+ tuong:'<label for="x">Loại tường</label><select id="x"><option value="1">Tường 10 (1 lớp gạch)</option><option value="2">Tường 20 (2 lớp gạch)</option></select>',
+ lat:'<label for="x">Kích thước gạch</label><select id="x"><option value="1.44">60 × 60 cm (4 viên/thùng)</option><option value="1.92">80 × 80 cm (3 viên/thùng)</option><option value="1.5">30 × 60 cm (8 viên/thùng)</option></select>'
+};
+function calc(){
+ const A=Math.max(0,+document.getElementById('area').value||0),x=+document.getElementById('x').value,k=1.05;let rows=[];
+ if(mode==='san'){const V=A*x*k;rows=[['Xi măng PCB40',Math.ceil(V*350/50),'bao',92000],['Cát vàng',+(V*0.48).toFixed(1),'m³',420000],['Đá 1x2',+(V*0.9).toFixed(1),'m³',390000],['Thép sàn (ước tính 90kg/m³)',Math.ceil(V*90),'kg',15800]]}
+ if(mode==='tuong'){rows=[['Gạch ống 8x8x18',Math.ceil(A*60*x*k),'viên',1250],['Xi măng PCB40',Math.ceil(A*0.4*x*k),'bao',92000],['Cát xây tô',+(A*0.035*x*k).toFixed(2),'m³',310000]]}
+ if(mode==='lat'){const box=Math.ceil(A*k/x);rows=[['Gạch lát nền',box,'thùng',Math.round(189000*x)],['Keo dán gạch / vữa',Math.ceil(A/4),'bao 25kg',145000],['Keo chà ron',Math.ceil(A/10),'kg',35000]]}
+ let t=0;document.getElementById('out').innerHTML=rows.map(r=>{t+=r[1]*r[3];return `<div class="out-row"><span>${r[0]}</span><b>${r[1].toLocaleString('vi-VN')} ${r[2]}</b></div>`}).join('');
+ document.getElementById('sum').textContent=v(Math.round(t/1000)*1000);
+ window._est=rows.map(r=>`${r[1].toLocaleString('vi-VN')} ${r[2]} ${r[0]}`).join(', ');
+}
+function setMode(m){mode=m;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));document.getElementById('f2').innerHTML=F2[m];document.getElementById('x').onchange=calc;calc()}
+document.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
+document.getElementById('area').oninput=calc;setMode('san');
+document.getElementById('toQuote').onclick=()=>{document.getElementById('qm').value='Theo dự toán: '+window._est};
+document.getElementById('qf').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.querySelector('button').disabled=true};
+</script>
+</body>
+</html>
