@@ -42,7 +42,11 @@ header{padding:28px 0 0}
 .acts a.p{background:var(--ink);color:#fff}
 .contact{background:var(--ink);color:#fff;border-radius:28px;padding:48px;margin-bottom:60px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .contact h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.02em;max-width:18em;line-height:1.1}
-.contact a{background:#fff;color:var(--ink);padding:14px 24px;border-radius:12px;font-weight:700}
+.contact a{background:#fff;color:var(--ink);padding:14px 24px;border-radius:12px;font-weight:700;text-align:center}
+.contact .zl{background:#0068FF;color:#fff}
+.contact-btns{display:flex;gap:12px;flex-wrap:wrap}
+.contact-btns small{display:block;font-weight:400;font-size:.85rem;opacity:.75}
+@media (max-width:700px){.contact-btns{width:100%}.contact-btns a{flex:1}}
 footer{color:var(--mute);font-size:.9rem;padding-bottom:40px}
 @media (max-width:1040px){.grid{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.grid{grid-template-columns:1fr}.intro{grid-template-columns:1fr;padding:40px 0 28px}.contact{padding:30px 24px}.stage{height:400px}.phone{transform:scale(.92)}}
@@ -67,7 +71,10 @@ footer{color:var(--mute);font-size:.9rem;padding-bottom:40px}
   <div class="grid" id="g"></div>
   <section class="contact" id="lien-he">
     <h2>Muốn một website như thế này cho cửa hàng của bạn?</h2>
-    <a href="tel:0900000000">Gọi MITSOFT tư vấn</a>
+    <div class="contact-btns">
+      <a href="tel:0963799155">Gọi 0963 799 155<small>Tư vấn miễn phí</small></a>
+      <a class="zl" href="https://zalo.me/0963799155" target="_blank" rel="noopener">Nhắn Zalo<small>0963 799 155</small></a>
+    </div>
   </section>
 </main>
 <footer class="wrap">© 2026 MITSOFT · Các mẫu chỉ dùng để minh họa, nội dung và hình ảnh là giả lập.</footer>
