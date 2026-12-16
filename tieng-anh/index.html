@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny English – Tiếng Anh thiếu nhi, giao tiếp, luyện thi IELTS</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M7%206h26a5%205%200%200%201%205%205v13a5%205%200%200%201-5%205H19l-8.5%207v-7H7a5%205%200%200%201-5-5V11a5%205%200%200%201%205-5Z%22%20fill%3D%22%23FFC93C%22%2F%3E%3Ctext%20x%3D%2220%22%20y%3D%2222.8%22%20text-anchor%3D%22middle%22%20font-family%3D%22Baloo%202%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2213%22%20fill%3D%22%23233D91%22%3EHi%21%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mitsoft.com.vn/mau-web/tieng-anh/">
+<!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/tieng-anh/"+location.hash)</script>
+<meta name="description" content="Sunny English: tiếng Anh thiếu nhi, giao tiếp cho người đi làm, luyện thi IELTS. Làm bài kiểm tra trình độ 2 phút, xem lịch khai giảng, đăng ký học thử miễn phí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#233D91;--blue-2:#3354C4;--sun:#FFC93C;--mint:#E6F4EF;--coral:#F26B5B;--ink:#1E2440;--line:#DFE4F2;--bg:#FFFDF7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.1;color:var(--blue)}
+h2{font-size:clamp(1.9rem,4.2vw,2.8rem)}
+.wrap{width:min(1140px,92%);margin-inline:auto}
+section{padding:76px 0}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.8em 1.5em;border-radius:14px;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn-sun{background:var(--sun);color:var(--ink)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-white{background:#fff;color:var(--blue)}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,253,247,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Baloo 2';font-weight:800;font-size:1.5rem;color:var(--blue);text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-style:normal;box-shadow:0 0 0 5px rgba(255,201,60,.3)}
+.menu{display:flex;gap:26px;list-style:none;align-items:center}
+.menu a{text-decoration:none;font-weight:700}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;height:3px;border-radius:2px;background:var(--blue);margin:6px 8px}
+
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding:64px 0 90px}
+.hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--sun);right:-140px;top:-160px;opacity:.95}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(2.5rem,5.6vw,4.4rem)}
+.hero h1 span{color:var(--sun)}
+.hero p{font-size:1.12rem;margin:16px 0 26px;max-width:32em;opacity:.92}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-img{border-radius:28px;overflow:hidden;border:6px solid #fff;transform:rotate(2deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.hero-img img{aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.stats{display:flex;gap:30px;margin-top:34px;flex-wrap:wrap}
+.stats b{font-family:'Baloo 2';font-size:2rem;color:var(--sun);display:block;line-height:1}
+.stats span{font-size:.9rem;opacity:.85}
+
+/* kiểm tra trình độ */
+.test{background:var(--mint)}
+.quiz{max-width:720px;margin:30px auto 0;background:#fff;border-radius:22px;padding:30px;box-shadow:0 20px 40px -26px rgba(35,61,145,.5)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .3s}
+.q{font-family:'Baloo 2';font-size:1.45rem;color:var(--ink);margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts button{font:inherit;text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-weight:600}
+.opts button:hover{border-color:var(--blue-2)}
+.opts button.right{border-color:#2e9d6f;background:#e7f6ef}
+.opts button.wrong{border-color:var(--coral);background:#fdecea}
+.res{text-align:center}
+.res .lv{display:inline-block;font-family:'Baloo 2';font-size:2.4rem;color:var(--blue);background:var(--sun);padding:4px 22px;border-radius:14px;margin:8px 0}
+.res p{margin-bottom:16px}
+
+/* khóa học */
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.course{background:#fff;border:2px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column}
+.course.hl{border-color:var(--coral);box-shadow:0 0 0 4px rgba(242,107,91,.15)}
+.course .age{display:inline-block;background:var(--mint);color:var(--blue);font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:99px;width:max-content}
+.course h3{font-size:1.5rem;margin:10px 0 6px}
+.course ul{margin:10px 0 18px 18px}
+.course .fee{font-weight:800;font-size:1.25rem;margin-top:auto}
+.course .fee small{font-weight:600;color:#6b7190;font-size:.9rem}
+
+/* lịch khai giảng */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 16px}
+.tabs button{font:inherit;font-weight:700;padding:8px 16px;border-radius:99px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+table{width:100%;border-collapse:separate;border-spacing:0 8px}
+td,th{padding:12px 14px;text-align:left}
+th{font-size:.85rem;color:#6b7190;font-weight:700}
+tbody tr{background:#fff;box-shadow:0 1px 0 var(--line)}
+tbody td:first-child{border-radius:12px 0 0 12px;font-weight:700}
+tbody td:last-child{border-radius:0 12px 12px 0;text-align:right}
+.seat{font-weight:700}
+.seat.low{color:var(--coral)}
+.pick{font:inherit;font-weight:700;border:0;background:var(--sun);border-radius:10px;padding:6px 12px;cursor:pointer}
+
+.teachers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.teachers figure{background:#fff;border-radius:20px;overflow:hidden;border:2px solid var(--line)}
+.teachers img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.teachers figcaption{padding:14px 18px}
+.teachers b{font-family:'Baloo 2';font-size:1.2rem;color:var(--blue);display:block}
+
+.trial{background:var(--sun)}
+.trial-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.trial form{background:#fff;border-radius:22px;padding:26px;display:grid;gap:14px}
+.trial label{font-weight:700;font-size:.92rem;display:grid;gap:6px}
+input,select{font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;width:100%}
+.ok{display:none;background:var(--mint);border-radius:12px;padding:14px}
+
+footer{background:var(--ink);color:#cfd3e6;padding:44px 0;font-size:.95rem}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+footer .logo{color:#fff}
+
+@media (max-width:900px){
+  .menu{position:fixed;inset:70px 0 auto 0;background:var(--bg);flex-direction:column;padding:20px;gap:16px;display:none;border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .hero-grid,.trial-grid{grid-template-columns:1fr}
+  .courses,.teachers,.foot{grid-template-columns:1fr}
+  .hide-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
+</style>
+<link rel="stylesheet" href="../assets/chan-trang.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 6h26a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H19l-8.5 7v-7H7a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5Z" fill="#FFC93C"/><text x="20" y="22.8" text-anchor="middle" font-family="Baloo 2,Arial,sans-serif" font-weight="800" font-size="13" fill="#233D91">Hi!</text></svg><span>Sunny English</span></a>
+    <ul class="menu">
+      <li><a href="#kiem-tra">Kiểm tra trình độ</a></li>
+      <li><a href="#khoa-hoc">Khóa học</a></li>
+      <li><a href="#lich">Lịch khai giảng</a></li>
+      <li><a class="btn btn-sun" href="#hoc-thu">Học thử miễn phí</a></li>
+    </ul>
+    <button class="burger" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Nói tiếng Anh <span>tự tin</span> sau 3 tháng.</h1>
+      <p>Lớp tối đa 12 học viên, giáo viên Việt và bản ngữ. Làm bài kiểm tra 2 phút để biết nên bắt đầu từ lớp nào.</p>
+      <div class="hero-cta"><a class="btn btn-sun" href="#kiem-tra">Kiểm tra trình độ</a><a class="btn btn-white" href="#hoc-thu">Đăng ký học thử</a></div>
+      <div class="stats"><div><b>12</b><span>học viên / lớp</span></div><div><b>3.200+</b><span>học viên đã học</span></div><div><b>6.5+</b><span>IELTS trung bình lớp luyện thi</span></div></div>
+    </div>
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=72" alt="Lớp học tiếng Anh tại Sunny English"></div>
+  </div>
+</section>
+
+<section id="kiem-tra" class="test">
+  <div class="wrap">
+    <h2 style="text-align:center">Kiểm tra trình độ trong 2 phút</h2>
+    <p style="text-align:center;max-width:36em;margin:8px auto 0">5 câu ngắn. Xong bài, Sunny gợi ý lớp phù hợp, không cần để lại số điện thoại.</p>
+    <div class="quiz" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="khoa-hoc">
+  <div class="wrap">
+    <h2>Khóa học cho từng độ tuổi</h2>
+    <div class="courses" id="courses">
+      <article class="course" data-k="kids"><span class="age">4 – 11 tuổi</span><h3>Tiếng Anh thiếu nhi</h3><p>Học qua trò chơi, bài hát, phát âm chuẩn từ đầu.</p><ul><li>2 buổi / tuần, 90 phút</li><li>Báo cáo tiến bộ gửi phụ huynh qua Zalo</li></ul><div class="fee">1.800.000đ <small>/ tháng</small></div></article>
+      <article class="course" data-k="talk"><span class="age">Người đi làm</span><h3>Giao tiếp phản xạ</h3><p>Luyện nói theo tình huống công việc: họp, email, gọi điện.</p><ul><li>Lớp tối 19:00 – 20:30</li><li>Cam kết học lại miễn phí nếu chưa đạt</li></ul><div class="fee">2.200.000đ <small>/ tháng</small></div></article>
+      <article class="course" data-k="ielts"><span class="age">Từ 15 tuổi</span><h3>Luyện thi IELTS</h3><p>Lộ trình theo band mục tiêu 5.5 – 7.0, thi thử mỗi tháng.</p><ul><li>3 buổi / tuần</li><li>Chấm Writing, Speaking 1 kèm 1</li></ul><div class="fee">3.500.000đ <small>/ tháng</small></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="lich" style="background:#fff">
+  <div class="wrap">
+    <h2>Lịch khai giảng tháng này</h2>
+    <div class="tabs" id="tabs">
+      <button data-k="all" aria-pressed="true">Tất cả</button>
+      <button data-k="kids" aria-pressed="false">Thiếu nhi</button>
+      <button data-k="talk" aria-pressed="false">Giao tiếp</button>
+      <button data-k="ielts" aria-pressed="false">IELTS</button>
+    </div>
+    <table>
+      <thead><tr><th>Lớp</th><th>Khai giảng</th><th class="hide-m">Lịch học</th><th>Còn chỗ</th><th></th></tr></thead>
+      <tbody id="classes"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Lớp học và giáo viên</h2>
+    <div class="teachers">
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=70" alt="Cô Linh đứng lớp"><figcaption><b>Cô Linh</b>IELTS 8.0 · 7 năm dạy luyện thi</figcaption></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=70" alt="Lớp thiếu nhi"><figcaption><b>Thầy Mark</b>Bản ngữ (Úc) · Lớp giao tiếp, thiếu nhi</figcaption></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600&q=70" alt="Học viên trao đổi nhóm"><figcaption><b>Cô Trang</b>Chứng chỉ TESOL · Phát âm cho người mới</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="hoc-thu" class="trial">
+  <div class="wrap trial-grid">
+    <div>
+      <h2>Học thử 1 buổi miễn phí</h2>
+      <p style="margin:10px 0 16px">Ngồi lớp thật, gặp giáo viên thật. Hợp thì đăng ký, chưa hợp thì thôi, không ai gọi làm phiền.</p>
+      <p><b>Cơ sở:</b> 102 Nguyễn Văn Cừ, Ninh Kiều, Cần Thơ</p>
+      <p><b>Hotline:</b> 0292 3 888 999</p>
+    </div>
+    <form id="trialForm">
+      <label>Họ tên học viên<input required placeholder="Trần Gia Bảo"></label>
+      <label>Lớp muốn học thử<select id="tClass"><option>Tiếng Anh thiếu nhi</option><option>Giao tiếp phản xạ</option><option>Luyện thi IELTS</option></select></label>
+      <label>Số điện thoại (phụ huynh nếu học viên nhỏ)<input type="tel" required pattern="0[0-9]{9}" placeholder="09xx xxx xxx"></label>
+      <button class="btn btn-blue" type="submit">Đăng ký học thử</button>
+      <p class="ok" id="trialOk"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft" style="--ft-ac:#FFC93C">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 6h26a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H19l-8.5 7v-7H7a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5Z" fill="#FFC93C"/><text x="20" y="22.8" text-anchor="middle" font-family="Baloo 2,Arial,sans-serif" font-weight="800" font-size="13" fill="#233D91">Hi!</text></svg><span>Sunny English</span></a>
+      <p>Tiếng Anh cho cả nhà.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="youtube" aria-label="YouTube"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a></div>
+    </div>
+    <div><h4>Về chúng tôi</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#hoc-thu">Liên hệ</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li></ul></div>
+    <div><h4>Chính sách</h4><ul><li><a href="#" data-cs="hoc-phi">Học phí, hoàn phí</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>102 Nguyễn Văn Cừ, Ninh Kiều, Cần Thơ</li><li><a href="tel:02923888999">0292 3 888 999</a></li><li>8:00 – 21:00 mỗi ngày</li></ul></div>
+  </div>
+  <div class="wrap ft-copy"><span>© 2026 Sunny English</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
+
+<script>
+// bài kiểm tra trình độ: [câu hỏi, lựa chọn, đáp án đúng]
+const Q=[
+ ['She ___ to school every day.',['go','goes','going'],1],
+ ['I have lived here ___ 2019.',['since','for','from'],0],
+ ['If I ___ you, I would take the job.',['am','was','were'],2],
+ ['"Could you ___ me a favour?"',['make','do','give'],1],
+ ['The report ___ by the time the manager arrives.',['will finish','will have been finished','has finished'],1]];
+const quiz=document.getElementById('quiz');let qi=0,score=0;
+function ask(){
+ if(qi>=Q.length)return done();
+ const [q,o]=Q[qi];
+ quiz.innerHTML=`<div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><small>Câu ${qi+1} / ${Q.length}</small><p class="q">${q}</p><div class="opts">${o.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div>`;
+}
+quiz.onclick=e=>{const b=e.target.closest('.opts button');if(!b||quiz.dataset.lock)return;quiz.dataset.lock=1;
+ const ok=+b.dataset.i===Q[qi][2];if(ok)score++;b.classList.add(ok?'right':'wrong');
+ if(!ok)quiz.querySelectorAll('.opts button')[Q[qi][2]].classList.add('right');
+ setTimeout(()=>{delete quiz.dataset.lock;qi++;ask()},700)};
+function done(){
+ const lv=score<=1?['Starter','Giao tiếp phản xạ (lớp nền tảng)','talk']:score<=3?['Pre-Intermediate','Giao tiếp phản xạ','talk']:['Intermediate','Luyện thi IELTS 5.5 – 6.5','ielts'];
+ quiz.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="res"><p>Bạn đúng ${score}/${Q.length} câu. Trình độ ước tính</p><div class="lv">${lv[0]}</div><p>Lớp gợi ý: <b>${lv[1]}</b>. Học viên dưới 12 tuổi mời chọn lớp Thiếu nhi.</p>
+ <a class="btn btn-blue" href="#lich" data-k="${lv[2]}" id="goCls">Xem lịch lớp này</a> <button class="btn btn-white" id="again" style="border:2px solid var(--line)">Làm lại</button></div>`;
+ document.querySelectorAll('.course').forEach(c=>c.classList.toggle('hl',c.dataset.k===lv[2]));
+ document.getElementById('again').onclick=()=>{qi=0;score=0;ask()};
+ document.getElementById('goCls').onclick=()=>filter(lv[2]);
+}
+ask();
+// lịch khai giảng
+const C=[['kids','Kids Starter 1','15/1','T3 – T5 · 17:30'],['kids','Kids Movers 2','18/1','T7 – CN · 8:30'],['talk','Giao tiếp nền tảng','16/1','T2 – T4 · 19:00'],['talk','Giao tiếp công sở','20/1','T3 – T6 · 19:00'],['ielts','IELTS 5.5','17/1','T2 – T4 – T6 · 18:00'],['ielts','IELTS 6.5+','22/1','T3 – T5 – T7 · 19:30']];
+const seats=[3,7,2,9,5,1];
+const tb=document.getElementById('classes');
+tb.innerHTML=C.map(([k,n,d,s],i)=>`<tr data-k="${k}"><td>${n}</td><td>${d}</td><td class="hide-m">${s}</td><td class="seat ${seats[i]<=3?'low':''}">${seats[i]} / 12</td><td><button class="pick" data-n="${n}">Giữ chỗ</button></td></tr>`).join('');
+function filter(k){document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));
+ tb.querySelectorAll('tr').forEach(r=>r.style.display=k==='all'||r.dataset.k===k?'':'none')}
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(b)filter(b.dataset.k)};
+const map={kids:0,talk:1,ielts:2};
+tb.onclick=e=>{const b=e.target.closest('.pick');if(!b)return;const k=b.closest('tr').dataset.k;
+ document.getElementById('tClass').selectedIndex=map[k];document.getElementById('hoc-thu').scrollIntoView();
+ document.querySelector('#trialForm input').focus({preventScroll:true})};
+document.getElementById('trialForm').onsubmit=e=>{e.preventDefault();const o=document.getElementById('trialOk');o.style.display='block';
+ o.textContent=`Đã ghi nhận học thử lớp ${document.getElementById('tClass').value}. Sunny gọi xếp buổi trong hôm nay. (Bản mẫu, chưa gửi đi đâu)`};
+const burger=document.querySelector('.burger'),menu=document.querySelector('.menu');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+menu.onclick=e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}};
+</script>
+<script src="../assets/chan-trang.js" defer></script>
+</body>
+</html>

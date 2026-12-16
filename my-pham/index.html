@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumi Skin – Mỹ phẩm chính hãng, chọn đúng cho làn da của bạn</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M19%204C13%2013%209%2018.5%209%2024.5a10%2010%200%200%200%2020%200C29%2018.5%2025%2013%2019%204Z%22%20fill%3D%22%23F29F58%22%2F%3E%3Cpath%20d%3D%22M14.5%2025a5%205%200%200%200%204%205%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M32%205l1.3%203.2L36.5%209.5l-3.2%201.3L32%2014l-1.3-3.2-3.2-1.3%203.2-1.3Z%22%20fill%3D%22%23B23A5B%22%2F%3E%3C%2Fsvg%3E">
 <link rel="canonical" href="https://mitsoft.com.vn/mau-web/my-pham/">
 <!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
 <script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/my-pham/"+location.hash)</script>
@@ -176,13 +177,15 @@ footer li{list-style:none;padding:3px 0}
   .card h3{font-size:.98rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
 </style>
+<link rel="stylesheet" href="../assets/chan-trang.css">
 </head>
 <body>
 <div class="topbar">Miễn phí giao hàng cho đơn từ <b>499K</b> · Giao 2 giờ nội thành Hà Nội & TP.HCM</div>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#">lumi<i>.</i>skin</a>
+    <a class="logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><path d="M19 4C13 13 9 18.5 9 24.5a10 10 0 0 0 20 0C29 18.5 25 13 19 4Z" fill="#F29F58"/><path d="M14.5 25a5 5 0 0 0 4 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M32 5l1.3 3.2L36.5 9.5l-3.2 1.3L32 14l-1.3-3.2-3.2-1.3 3.2-1.3Z" fill="#B23A5B"/></svg><span>lumi<i>.</i>skin</span></a>
     <nav><a href="#san-pham">Sản phẩm</a><a href="#quiz">Tìm theo loại da</a><a href="#quy-trinh">Quy trình dưỡng</a><a href="#danh-gia">Đánh giá</a></nav>
     <label class="search"><span aria-hidden="true">🔍</span><input id="q" placeholder="Tìm serum, kem chống nắng…" aria-label="Tìm sản phẩm"></label>
     <button class="cart-btn" onclick="openCart()" aria-label="Giỏ hàng">Giỏ <span class="n" id="cn">0</span></button>
@@ -269,15 +272,17 @@ footer li{list-style:none;padding:3px 0}
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="fg">
-      <div><a class="logo" style="color:#fff" href="#">lumi<i>.</i>skin</a><p style="margin-top:10px;max-width:24em">Mỹ phẩm chính hãng, tư vấn bởi dược sĩ. Hệ thống 6 cửa hàng tại Hà Nội và TP.HCM.</p></div>
-      <div><h4>Hỗ trợ</h4><ul><li>Chính sách đổi trả</li><li>Kiểm tra đơn hàng</li><li>Hướng dẫn thanh toán</li></ul></div>
-      <div><h4>Cửa hàng</h4><ul><li>45 Bà Triệu, Hà Nội</li><li>210 Lê Văn Sỹ, TP.HCM</li><li>Xem tất cả</li></ul></div>
-      <div><h4>Liên hệ</h4><ul><li><a href="tel:19001234">1900 1234</a></li><li>8:00 – 22:00</li><li>Zalo · Facebook</li></ul></div>
+  <div class="wrap ft" style="--ft-ac:#F29F58">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><path d="M19 4C13 13 9 18.5 9 24.5a10 10 0 0 0 20 0C29 18.5 25 13 19 4Z" fill="#F29F58"/><path d="M14.5 25a5 5 0 0 0 4 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M32 5l1.3 3.2L36.5 9.5l-3.2 1.3L32 14l-1.3-3.2-3.2-1.3 3.2-1.3Z" fill="#B23A5B"/></svg><span>lumi.skin</span></a>
+      <p>Mỹ phẩm chính hãng, tư vấn bởi dược sĩ.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="instagram" aria-label="Instagram"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="shopee" aria-label="Shopee"></a></div>
     </div>
-    <div class="copy">© 2026 Lumi Skin. Mẫu giao diện demo.</div>
+    <div><h4>Về chúng tôi</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#quiz">Liên hệ</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li></ul></div>
+    <div><h4>Chính sách</h4><ul><li><a href="#" data-cs="doi-tra">Chính sách đổi trả</a></li><li><a href="#" data-cs="van-chuyen">Giao hàng</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>45 Bà Triệu, Hoàn Kiếm, Hà Nội</li><li><a href="tel:19001234">1900 1234</a></li><li>8:00 – 22:00 mỗi ngày</li></ul></div>
   </div>
+  <div class="wrap ft-copy"><span>© 2026 lumi.skin</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
 </footer>
 
 <nav class="mobile-nav">
@@ -380,5 +385,6 @@ function renderQ(){
 }
 renderQ();
 </script>
+<script src="../assets/chan-trang.js" defer></script>
 </body>
 </html>

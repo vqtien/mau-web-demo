@@ -1,0 +1,58 @@
+// Chân trang chung cho các mẫu: vẽ biểu tượng mạng xã hội, mở hộp nội dung chính sách / giới thiệu.
+(() => {
+  const I = {
+    facebook: '<path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.6V14h2.8v8h3.1Z"/>',
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/>',
+    tiktok: '<path fill="currentColor" d="M16.6 3h-3.2v12.2a2.8 2.8 0 1 1-2-2.7V9.2a6 6 0 1 0 5.2 6V9.1a7 7 0 0 0 4 1.3V7.2a4 4 0 0 1-4-4.2Z"/>',
+    youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"/><path d="M10 9v6l5.2-3Z" fill="#111"/>',
+    zalo: '<path fill="currentColor" d="M12 3C6.8 3 2.7 6.6 2.7 11c0 2.4 1.2 4.6 3.2 6.1L5 21l4.2-2.2c.9.2 1.8.3 2.8.3 5.2 0 9.3-3.6 9.3-8.1S17.2 3 12 3Z"/><text x="12" y="13.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.2" font-weight="700" fill="#111">Zalo</text>',
+    shopee: '<path fill="currentColor" d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 12.3c-.6-.5-1.3-.7-2-.7-1 0-1.7.5-1.7 1.2 0 1.6 3.6.9 3.6 2.7 0 .8-.8 1.4-1.9 1.4-.8 0-1.6-.3-2.2-.8" fill="none" stroke="#111" stroke-width="1.3" stroke-linecap="round"/>'
+  };
+  document.querySelectorAll('[data-mxh]').forEach(a => {
+    const k = a.dataset.mxh;
+    a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k] || ''}</svg>`;
+    a.setAttribute('aria-label', a.getAttribute('aria-label') || k);
+    a.addEventListener('click', e => { if (a.getAttribute('href') === '#') { e.preventDefault(); show('mxh'); } });
+  });
+
+  // Nội dung mẫu: khi làm website thật, thay bằng chính sách của cửa hàng
+  const T = {
+    'gioi-thieu': ['Giới thiệu', ['Câu chuyện thành lập, đội ngũ, giá trị cửa hàng theo đuổi.', 'Hình ảnh cửa hàng, giấy phép kinh doanh, chứng nhận (nếu có).']],
+    'tuyen-dung': ['Tuyển dụng', ['Danh sách vị trí đang tuyển, mức lương, quyền lợi.', 'Nút nộp hồ sơ gửi thẳng về email hoặc Zalo của chủ cửa hàng.']],
+    'bao-mat': ['Chính sách bảo mật', ['Chỉ dùng họ tên, số điện thoại để xác nhận đơn, lịch hẹn.', 'Không bán, không chia sẻ thông tin khách cho bên thứ ba.', 'Khách có thể yêu cầu xóa thông tin bất cứ lúc nào.']],
+    'doi-tra': ['Chính sách đổi trả', ['Đổi hàng trong 7 ngày nếu còn nguyên tem mác, hóa đơn.', 'Hàng lỗi do nhà sản xuất: đổi mới hoặc hoàn tiền 100%.', 'Cửa hàng chịu phí giao hàng đổi lần đầu.']],
+    'van-chuyen': ['Chính sách giao hàng', ['Nội thành giao trong ngày, tỉnh 2 – 4 ngày.', 'Miễn phí giao hàng theo giá trị đơn, ghi rõ trên trang giỏ hàng.', 'Khách được kiểm hàng trước khi thanh toán.']],
+    'thanh-toan': ['Hướng dẫn thanh toán', ['Tiền mặt khi nhận hàng hoặc tại cửa hàng.', 'Chuyển khoản, quét mã QR ngân hàng, ví điện tử.', 'Xuất hóa đơn điện tử theo yêu cầu.']],
+    'huy-lich': ['Đổi, hủy lịch hẹn', ['Đổi hoặc hủy lịch miễn phí trước giờ hẹn 2 tiếng.', 'Đến trễ quá 15 phút, lịch có thể được dời sang khung giờ trống gần nhất.']],
+    'huy-phong': ['Chính sách hủy phòng', ['Hủy trước 3 ngày: miễn phí.', 'Hủy trong vòng 3 ngày: tính phí 1 đêm đầu.', 'Đổi ngày miễn phí nếu còn phòng trống.']],
+    'hoc-phi': ['Học phí và hoàn phí', ['Đóng học phí theo tháng hoặc theo khóa (giảm thêm khi đóng cả khóa).', 'Học thử 1 buổi miễn phí trước khi đăng ký.', 'Hoàn phần học phí chưa học nếu nghỉ vì lý do chính đáng.']],
+    'bao-hanh': ['Bảo hành, đổi hàng', ['Hàng giao sai chủng loại, số lượng: đổi ngay trong ngày.', 'Nhận lại hàng thừa còn nguyên đai kiện theo giá xuất.']],
+    'cong-no': ['Thanh toán công nợ', ['Khách công trình có thể thanh toán theo đợt, chốt công nợ cuối tháng.', 'Gửi bảng đối chiếu công nợ qua Zalo hoặc email.']],
+    'quy-dinh': ['Quy định khám chữa bệnh', ['Mang theo CCCD, thẻ BHYT (nếu có) khi đến khám.', 'Kết quả xét nghiệm trả qua Zalo hoặc nhận tại quầy.', 'Thông tin bệnh án được bảo mật theo quy định.']],
+    'bao-hanh-nk': ['Bảo hành răng sứ, implant', ['Răng sứ toàn sứ bảo hành 10 năm, sứ kim loại 3 năm.', 'Implant bảo hành theo hãng trụ, có thẻ bảo hành điện tử.', 'Tái khám định kỳ 6 tháng miễn phí.']],
+    'tra-gop': ['Mua trả góp', ['Trả góp 0% lãi qua thẻ tín dụng hoặc công ty tài chính.', 'Chỉ cần CCCD, duyệt hồ sơ khoảng 15 phút.', 'Trả trước từ 0đ, kỳ hạn 6 – 24 tháng tùy gói.']],
+    'hoi-vien': ['Quy định thành viên', ['Mỗi 10.000đ chi tiêu được 1 điểm, tra điểm bằng số điện thoại.', 'Điểm có hạn dùng 12 tháng kể từ lần sử dụng gần nhất.', 'Thẻ chỉ dùng cho chính chủ, không quy đổi thành tiền mặt.']],
+    'bao-luu': ['Bảo lưu, chuyển nhượng gói', ['Gói 3 tháng trở lên được bảo lưu 1 lần, tối đa 30 ngày.', 'Chuyển nhượng gói cho người thân, phí 200.000đ.', 'Không hoàn tiền gói đã kích hoạt.']],
+    'dat-banh': ['Đặt bánh, đổi lịch nhận', ['Bánh kem đặt trước ít nhất 1 ngày, cọc 50% qua chuyển khoản.', 'Đổi ngày, giờ nhận miễn phí nếu báo trước 12 tiếng.', 'Bánh lỗi do tiệm: làm lại hoặc hoàn tiền 100%.']],
+    'bao-hanh-may': ['Bảo hành, đổi trả', ['Bảo hành chính hãng 12 tháng, tra cứu bằng số IMEI.', 'Lỗi nhà sản xuất trong 30 ngày đầu: đổi máy mới cùng loại.', 'Dán cường lực miễn phí trọn đời máy.']],
+    'mxh': ['Mạng xã hội', ['Khi làm website thật, mỗi biểu tượng sẽ mở đúng trang Facebook, Zalo, TikTok, Instagram… của cửa hàng bạn.']]
+  };
+  let dlg;
+  function show(k) {
+    const [t, list] = T[k] || ['Thông tin', []];
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.className = 'cs';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+    }
+    const ac = document.querySelector('.ft')?.style.getPropertyValue('--ft-ac');
+    dlg.style.setProperty('--ft-ac', ac || '#e5e5e5');
+    dlg.innerHTML = `<div class="cs-in"><h3>${t}</h3><ul>${list.map(x => `<li>${x}</li>`).join('')}</ul><small>Nội dung minh họa. Khi làm website thật, MITSOFT điền theo thông tin của cửa hàng bạn.</small><button type="button" data-close>Đã hiểu</button></div>`;
+    dlg.showModal();
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-cs]');
+    if (a) { e.preventDefault(); show(a.dataset.cs); }
+  });
+})();

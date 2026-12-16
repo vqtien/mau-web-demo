@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VLXD Minh Khang – Vật liệu xây dựng giá tận kho, giao trong ngày</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%227%22%20fill%3D%22%23FFC20E%22%2F%3E%3Cpath%20d%3D%22M6.5%2019%2020%208.5%2033.5%2019%22%20stroke%3D%22%231E2124%22%20stroke-width%3D%223.6%22%20fill%3D%22none%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M10%2022.5h9.2v5H10zM20.8%2022.5H30v5h-9.2zM14.6%2029.2h10.8v5H14.6z%22%20fill%3D%22%231E2124%22%2F%3E%3C%2Fsvg%3E">
 <link rel="canonical" href="https://mitsoft.com.vn/mau-web/vat-lieu-xay-dung/">
 <!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
 <script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/vat-lieu-xay-dung/"+location.hash)</script>
@@ -156,13 +157,15 @@ footer h4{color:#fff;font-family:'Barlow Condensed';font-size:1.3rem;margin-bott
   .logo small{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
 </style>
+<link rel="stylesheet" href="../assets/chan-trang.css">
 </head>
 <body>
 <div class="util"><div class="wrap"><span>Giá cập nhật: <b id="today"></b></span><span>Giao tận công trình trong ngày · Bán kính 30 km</span></div></div>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#"><span class="mk">MK</span><span><b>MINH KHANG</b><small>Vật liệu xây dựng từ 2008</small></span></a>
+    <a class="logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#FFC20E"/><path d="M6.5 19 20 8.5 33.5 19" stroke="#1E2124" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 22.5h9.2v5H10zM20.8 22.5H30v5h-9.2zM14.6 29.2h10.8v5H14.6z" fill="#1E2124"/></svg><span><b>MINH KHANG</b><small>Vật liệu xây dựng từ 2008</small></span></a>
     <nav><a href="#danh-muc">Sản phẩm</a><a href="#bang-gia">Bảng giá</a><a href="#du-toan">Dự toán</a><a href="#cong-trinh">Công trình</a><a href="#bao-gia">Báo giá</a></nav>
     <div class="hot"><small>Hotline báo giá 24/7</small><a href="tel:0912345678">0912 345 678</a></div>
   </div>
@@ -282,11 +285,17 @@ footer h4{color:#fff;font-family:'Barlow Condensed';font-size:1.3rem;margin-bott
 </main>
 
 <footer>
-  <div class="wrap fg">
-    <div><h4>VLXD MINH KHANG</h4><p>Kho chính: 88 Quốc lộ 13, P. Hiệp Bình Phước, TP. Thủ Đức, TP.HCM<br>MST: 0312345678 · Mở cửa 6:00 – 18:00, cả Chủ nhật</p></div>
-    <div><h4>Liên hệ</h4><p>Hotline: 0912 345 678<br>Kế toán: 028 3720 1234<br>Zalo OA: VLXD Minh Khang</p></div>
-    <div><h4>Chính sách</h4><p>Vận chuyển<br>Đổi trả hàng thừa<br>Thanh toán công nợ</p></div>
+  <div class="wrap ft" style="--ft-ac:#FFC20E">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#FFC20E"/><path d="M6.5 19 20 8.5 33.5 19" stroke="#1E2124" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 22.5h9.2v5H10zM20.8 22.5H30v5h-9.2zM14.6 29.2h10.8v5H14.6z" fill="#1E2124"/></svg><span>VLXD Minh Khang</span></a>
+      <p>Vật liệu xây dựng từ 2008.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a><a href="#" data-mxh="youtube" aria-label="YouTube"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a></div>
+    </div>
+    <div><h4>Về chúng tôi</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#bao-gia">Liên hệ</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li></ul></div>
+    <div><h4>Chính sách</h4><ul><li><a href="#" data-cs="van-chuyen">Vận chuyển</a></li><li><a href="#" data-cs="bao-hanh">Đổi trả hàng thừa</a></li><li><a href="#" data-cs="cong-no">Thanh toán công nợ</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>88 Quốc lộ 13, TP. Thủ Đức, TP.HCM</li><li><a href="tel:0912345678">0912 345 678</a></li><li>6:00 – 18:00, cả Chủ nhật</li></ul></div>
   </div>
+  <div class="wrap ft-copy"><span>© 2026 VLXD Minh Khang</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
 </footer>
 <div class="mbar"><a href="tel:0912345678">📞 GỌI NGAY</a><a href="#bao-gia">NHẬN BÁO GIÁ</a></div>
 
@@ -327,5 +336,6 @@ document.getElementById('area').oninput=calc;setMode('san');
 document.getElementById('toQuote').onclick=()=>{document.getElementById('qm').value='Theo dự toán: '+window._est};
 document.getElementById('qf').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.querySelector('button').disabled=true};
 </script>
+<script src="../assets/chan-trang.js" defer></script>
 </body>
 </html>

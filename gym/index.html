@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lửa Fitness & Yoga – Phòng tập gym, yoga, lớp nhóm, tập thử 3 ngày</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%2317191C%22%2F%3E%3Cpath%20d%3D%22M20.5%205c1%205.2%206.5%208%206.5%2015.2A7%207%200%200%201%2020%2027a7%207%200%200%201-7-6.8c0-3.4%201.8-5.3%203.4-7%20.3%202%201.2%203.3%202.4%203.8-.6-4%20.3-8.2%201.7-12Z%22%20fill%3D%22%23FF5A1F%22%2F%3E%3Cpath%20d%3D%22M20%2027a3.6%203.6%200%200%201-3.6-3.6c0-2%201.5-3.1%202.4-4.6.4%201.6%201.3%202.2%202.2%202.6.9-.9%201.4-1.9%201.5-3.1%201%201.2%201.1%202.9%201.1%204.1A3.6%203.6%200%200%201%2020%2027Z%22%20fill%3D%22%23FFD0B8%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2230.5%22%20width%3D%2226%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23F3F1EC%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2229%22%20width%3D%224%22%20height%3D%226.2%22%20rx%3D%221.2%22%20fill%3D%22%23F3F1EC%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%2229%22%20width%3D%224%22%20height%3D%226.2%22%20rx%3D%221.2%22%20fill%3D%22%23F3F1EC%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mitsoft.com.vn/mau-web/gym/">
+<!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/gym/"+location.hash)</script>
+<meta name="description" content="Lửa Fitness & Yoga: gym, yoga, HIIT, boxing, lớp nhóm mỗi ngày. Xem lịch lớp, giữ chỗ, so sánh gói tập, tính chỉ số BMI, đăng ký tập thử 3 ngày miễn phí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fire:#FF5A1F;--fire-d:#D9430E;--coal:#17191C;--coal-2:#23262B;--bone:#F3F1EC;--line:#DEDAD1;--mute:#6B6F76}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--coal);background:var(--bone);line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Saira Condensed',sans-serif;font-weight:800;line-height:.98;text-transform:uppercase}
+h2{font-size:clamp(2.4rem,5.4vw,3.8rem)}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+section{padding:84px 0}
+.lede{color:var(--mute);max-width:38em;margin-top:10px}
+:focus-visible{outline:3px solid var(--fire);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.85em 1.5em;border-radius:6px;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn-fire{background:var(--fire);color:#fff}
+.btn-fire:hover{background:var(--fire-d)}
+.btn-coal{background:var(--coal);color:#fff}
+.btn-ghost{background:transparent;color:var(--coal);box-shadow:inset 0 0 0 2px var(--coal)}
+
+header{position:sticky;top:0;z-index:50;background:rgba(243,241,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:'Saira Condensed';font-weight:800;font-size:1.7rem;text-transform:uppercase;line-height:1}
+.logo small{display:block;font-family:'Inter';font-weight:600;font-size:.68rem;letter-spacing:.08em;color:var(--fire)}
+.menu{display:flex;gap:26px;list-style:none;align-items:center}
+.menu a{text-decoration:none;font-weight:500}
+.menu a:not(.btn):hover{color:var(--fire)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;height:2px;background:var(--coal);margin:6px 8px}
+
+.hero{padding:40px 0 0}
+.hero-g{display:grid;grid-template-columns:1fr 1.1fr;gap:0;align-items:stretch;background:var(--coal);color:#fff;border-radius:14px;overflow:hidden}
+.hero-t{padding:56px 48px}
+.hero h1{font-size:clamp(3.2rem,7.4vw,6rem)}
+.hero h1 span{color:var(--fire);display:block}
+.hero p{color:#c9ccd1;margin:18px 0 26px;max-width:28em;font-size:1.05rem}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn-ghost{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.hero-img{position:relative;min-height:420px}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.stats div{padding:18px 20px;border-left:1px solid var(--line);font-size:.9rem;color:var(--mute)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-family:'Saira Condensed';font-size:2.1rem;color:var(--coal);line-height:1}
+
+/* lịch lớp */
+.sched-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.days{display:flex;gap:6px;margin-top:26px;flex-wrap:wrap}
+.days button{font:inherit;font-weight:600;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;min-width:66px}
+.days button small{display:block;font-weight:400;font-size:.75rem;color:var(--mute)}
+.days button[aria-pressed=true]{background:var(--coal);color:#fff;box-shadow:none}
+.days button[aria-pressed=true] small{color:#aab}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:.88rem;border:0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--fire);color:#fff;box-shadow:none}
+.classes{margin-top:18px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.cls{display:grid;grid-template-columns:90px 1fr 160px 130px;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.cls:last-child{border-bottom:0}
+.cls .tm{font-family:'Saira Condensed';font-weight:700;font-size:1.6rem;line-height:1}
+.cls .tm small{display:block;font-family:Inter;font-weight:400;font-size:.75rem;color:var(--mute)}
+.cls h3{font-size:1.5rem}
+.cls .tag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:4px;margin-left:6px;vertical-align:middle;font-family:Inter;text-transform:none}
+.cls p{font-size:.88rem;color:var(--mute)}
+.seat{font-size:.85rem;color:var(--mute)}
+.seat i{display:block;height:6px;background:var(--bone);border-radius:3px;margin-top:6px;overflow:hidden}
+.seat i b{display:block;height:100%;background:var(--fire)}
+.cls .btn{padding:.6em 1em;font-size:.9rem;width:100%}
+.cls .btn[aria-pressed=true]{background:var(--coal);color:#fff}
+.cls .btn[disabled]{opacity:.45;cursor:not-allowed}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+
+/* gói tập */
+.plans-sec{background:var(--coal);color:#fff}
+.plans-sec .lede{color:#aeb2b8}
+.period{display:inline-flex;background:var(--coal-2);border-radius:8px;padding:4px;margin-top:24px}
+.period button{font:inherit;font-weight:600;border:0;background:transparent;color:#c9ccd1;padding:9px 18px;border-radius:6px;cursor:pointer}
+.period button[aria-pressed=true]{background:#fff;color:var(--coal)}
+.period small{color:var(--fire);font-weight:700}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.plan{background:var(--coal-2);border-radius:12px;padding:28px;display:flex;flex-direction:column;border:2px solid transparent}
+.plan.hot{border-color:var(--fire)}
+.plan .badge{align-self:flex-start;background:var(--fire);color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:4px;margin-bottom:10px}
+.plan h3{font-size:2rem}
+.plan .pr{font-family:'Saira Condensed';font-weight:800;font-size:2.8rem;margin:12px 0 0;line-height:1}
+.plan .pr small{font-family:Inter;font-weight:400;font-size:.9rem;color:#aeb2b8}
+.plan .save{font-size:.88rem;color:#ff9b73;min-height:1.4em;margin-top:6px}
+.plan ul{list-style:none;margin:18px 0 22px;color:#c9ccd1}
+.plan li{padding:7px 0 7px 26px;position:relative;border-bottom:1px solid #33363c;font-size:.95rem}
+.plan li:before{content:"✓";position:absolute;left:0;color:var(--fire);font-weight:700}
+.plan .btn{margin-top:auto}
+
+/* BMI */
+.bmi-g{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.bmi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+.bmi label{display:flex;justify-content:space-between;font-weight:600;margin:16px 0 6px}
+.bmi label:first-child{margin-top:0}
+.bmi label b{font-family:'Saira Condensed';font-size:1.5rem;color:var(--fire)}
+input[type=range]{width:100%;accent-color:var(--fire)}
+.scale{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,#7cc4f2 0 20.5%,#6fcf7c 20.5% 41%,#f6c343 41% 50%,#ff5a1f 50%);margin:26px 0 8px}
+.scale i{position:absolute;top:-6px;width:4px;height:24px;background:var(--coal);border-radius:2px;transform:translateX(-50%);transition:left .3s}
+.scale-l{display:flex;font-size:.75rem;color:var(--mute)}
+.bmi-out{font-family:'Saira Condensed';font-size:4.4rem;font-weight:800;line-height:1}
+.bmi-out small{font-size:1.4rem;color:var(--mute)}
+.bmi-tip{margin-top:10px;font-size:1.02rem}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal img{border-radius:10px;aspect-ratio:1/1;object-fit:cover;width:100%}
+
+/* tập thử */
+.trial{background:var(--fire);color:#fff}
+.trial h2{color:#fff}
+.trial-g{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.trial p{color:#ffe3d6}
+.form{background:#fff;color:var(--coal);border-radius:14px;padding:26px}
+.form label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+.form label:first-child{margin-top:0}
+input,select{font:inherit;width:100%;padding:.75em .9em;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ok{display:none;margin-top:14px;padding:14px;border-radius:8px;background:#fff1ea;color:#8a2c06}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--coal);color:#fff;padding:12px 18px;border-radius:8px;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{background:var(--coal);color:#aeb2b8;padding:52px 0 40px;font-size:.95rem}
+
+@media (max-width:900px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:70px;left:0;right:0;background:var(--bone);flex-direction:column;padding:18px;gap:16px;border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .hero-g,.bmi-g,.trial-g{grid-template-columns:1fr}
+  .hero-t{padding:36px 26px}
+  .hero-img{min-height:260px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(3){border-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .plans{grid-template-columns:1fr}
+  .cls{grid-template-columns:70px 1fr;row-gap:10px}
+  .cls .seat,.cls .btn{grid-column:2}
+}
+@media (max-width:480px){.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scale i,.toast{transition:none}}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
+</style>
+<link rel="stylesheet" href="../assets/chan-trang.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#17191C"/><path d="M20.5 5c1 5.2 6.5 8 6.5 15.2A7 7 0 0 1 20 27a7 7 0 0 1-7-6.8c0-3.4 1.8-5.3 3.4-7 .3 2 1.2 3.3 2.4 3.8-.6-4 .3-8.2 1.7-12Z" fill="#FF5A1F"/><path d="M20 27a3.6 3.6 0 0 1-3.6-3.6c0-2 1.5-3.1 2.4-4.6.4 1.6 1.3 2.2 2.2 2.6.9-.9 1.4-1.9 1.5-3.1 1 1.2 1.1 2.9 1.1 4.1A3.6 3.6 0 0 1 20 27Z" fill="#FFD0B8"/><rect x="7" y="30.5" width="26" height="3.2" rx="1.6" fill="#F3F1EC"/><rect x="5" y="29" width="4" height="6.2" rx="1.2" fill="#F3F1EC"/><rect x="31" y="29" width="4" height="6.2" rx="1.2" fill="#F3F1EC"/></svg><span>Lửa Fitness<small>GYM · YOGA · LỚP NHÓM</small></span></a>
+    <ul class="menu">
+      <li><a href="#lich-lop">Lịch lớp</a></li>
+      <li><a href="#goi-tap">Gói tập</a></li>
+      <li><a href="#bmi">Tính BMI</a></li>
+      <li><a class="btn btn-fire" href="#tap-thu">Tập thử miễn phí</a></li>
+    </ul>
+    <button class="burger" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-g">
+      <div class="hero-t">
+        <h1>Tập đều. <span>Khỏe thật.</span></h1>
+        <p>1.200m² máy tập mới, 40 lớp nhóm mỗi tuần: yoga, HIIT, boxing, zumba, đạp xe. Mở cửa 5:00 – 22:00, kể cả Chủ nhật.</p>
+        <div class="acts"><a class="btn btn-fire" href="#tap-thu">Đăng ký tập thử 3 ngày</a><a class="btn btn-ghost" href="#lich-lop">Xem lịch lớp</a></div>
+      </div>
+      <div class="hero-img"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1300&q=72" alt="Khu tạ và máy tập trong phòng gym"></div>
+    </div>
+    <div class="stats"><div><b>1.200m²</b>khu tập 2 tầng</div><div><b>40+</b>lớp nhóm mỗi tuần</div><div><b>12</b>huấn luyện viên</div><div><b>5:00</b>mở cửa mỗi sáng</div></div>
+  </div>
+</section>
+
+<section id="lich-lop">
+  <div class="wrap">
+    <div class="sched-top">
+      <div><h2>Lịch lớp tuần này</h2><p class="lede">Bấm "Giữ chỗ" để đặt trước, lớp đông sẽ ưu tiên người giữ chỗ.</p></div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="days" id="days"></div>
+    <div class="classes" id="classes" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="plans-sec" id="goi-tap">
+  <div class="wrap">
+    <h2>Chọn gói tập</h2>
+    <p class="lede">Đóng dài hạn tiết kiệm hơn. Mọi gói đều có tủ đồ, khăn, nước uống và đo InBody hằng tháng.</p>
+    <div class="period" id="period"><button type="button" data-p="1" aria-pressed="false">1 tháng</button><button type="button" data-p="3" aria-pressed="false">3 tháng <small>-10%</small></button><button type="button" data-p="12" aria-pressed="true">12 tháng <small>-25%</small></button></div>
+    <div class="plans" id="plans"></div>
+  </div>
+</section>
+
+<section id="bmi">
+  <div class="wrap bmi-g">
+    <div>
+      <h2>Tính chỉ số BMI</h2>
+      <p class="lede">Kéo chiều cao, cân nặng để biết cơ thể đang ở mức nào và nên bắt đầu từ lớp nào.</p>
+      <div class="bmi" style="margin-top:22px">
+        <label for="h">Chiều cao <b id="hT">165 cm</b></label>
+        <input type="range" id="h" min="140" max="200" value="165">
+        <label for="w">Cân nặng <b id="wT">62 kg</b></label>
+        <input type="range" id="w" min="35" max="130" value="62">
+        <div class="scale"><i id="mark"></i></div>
+        <div class="scale-l"><span style="width:20.5%">Thiếu cân</span><span style="width:20.5%">Bình thường</span><span style="width:9%">Thừa cân</span><span style="flex:1;text-align:right">Béo phì</span></div>
+      </div>
+    </div>
+    <div aria-live="polite">
+      <div class="bmi-out" id="bmiV">22,8 <small>BMI</small></div>
+      <p class="bmi-tip" id="bmiTip"></p>
+      <div class="gal" style="margin-top:20px">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&h=600&fit=crop&q=72" alt="Lớp tập nhóm trên thảm">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&h=600&fit=crop&q=72" alt="Tư thế yoga lúc hoàng hôn">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trial" id="tap-thu">
+  <div class="wrap trial-g">
+    <div>
+      <h2>Tập thử 3 ngày, không mất phí</h2>
+      <p style="margin-top:12px;font-size:1.05rem">Huấn luyện viên đo InBody, hướng dẫn máy và lên lịch tập 3 buổi đầu. Thích thì đăng ký, không thích cũng không sao.</p>
+    </div>
+    <form class="form" id="trialForm">
+      <label for="tName">Họ tên</label><input id="tName" required placeholder="Nguyễn Văn A">
+      <div class="row">
+        <div><label for="tPhone">Số điện thoại</label><input id="tPhone" type="tel" required placeholder="09xx xxx xxx" pattern="[0-9 ]{9,12}"></div>
+        <div><label for="tGoal">Mục tiêu</label><select id="tGoal"><option>Giảm cân, giảm mỡ</option><option>Tăng cơ</option><option>Dẻo dai, giảm đau lưng</option><option>Giữ dáng, khỏe mạnh</option></select></div>
+      </div>
+      <label for="tDate">Ngày bắt đầu tập thử</label><input type="date" id="tDate" required>
+      <button class="btn btn-coal" style="width:100%;margin-top:16px" type="submit">Nhận 3 ngày tập thử</button>
+      <div class="ok" id="trialOk" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft" style="--ft-ac:#FF5A1F">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#17191C"/><path d="M20.5 5c1 5.2 6.5 8 6.5 15.2A7 7 0 0 1 20 27a7 7 0 0 1-7-6.8c0-3.4 1.8-5.3 3.4-7 .3 2 1.2 3.3 2.4 3.8-.6-4 .3-8.2 1.7-12Z" fill="#FF5A1F"/><path d="M20 27a3.6 3.6 0 0 1-3.6-3.6c0-2 1.5-3.1 2.4-4.6.4 1.6 1.3 2.2 2.2 2.6.9-.9 1.4-1.9 1.5-3.1 1 1.2 1.1 2.9 1.1 4.1A3.6 3.6 0 0 1 20 27Z" fill="#FFD0B8"/><rect x="7" y="30.5" width="26" height="3.2" rx="1.6" fill="#F3F1EC"/><rect x="5" y="29" width="4" height="6.2" rx="1.2" fill="#F3F1EC"/><rect x="31" y="29" width="4" height="6.2" rx="1.2" fill="#F3F1EC"/></svg><span>Lửa Fitness</span></a>
+      <p>Gym, yoga, lớp nhóm mỗi ngày.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="instagram" aria-label="Instagram"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="youtube" aria-label="YouTube"></a></div>
+    </div>
+    <div><h4>Về chúng tôi</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#tap-thu">Liên hệ</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li></ul></div>
+    <div><h4>Chính sách</h4><ul><li><a href="#" data-cs="hoi-vien">Quy định hội viên</a></li><li><a href="#" data-cs="bao-luu">Bảo lưu, chuyển nhượng gói</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>120 Phạm Văn Thuận, Biên Hòa, Đồng Nai</li><li><a href="tel:02513999555">0251 3 999 555</a></li><li>5:00 – 22:00, cả Chủ nhật</li></ul></div>
+  </div>
+  <div class="wrap ft-copy"><span>© 2026 Lửa Fitness</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const vnd=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+const TY={Yoga:'#E6F4EA',HIIT:'#FFE7DC',Boxing:'#FDE2E2',Zumba:'#FFF3CC',Pilates:'#EAE6FB','Đạp xe':'#E1F0FB'};
+const CL=[['Yoga','5:30','Yoga buổi sáng','Cô Hạnh',60,20],['HIIT','6:30','HIIT đốt mỡ','Anh Long',45,16],['Pilates','9:00','Pilates cơ lõi','Cô Vy',55,14],['Đạp xe','12:00','Đạp xe trưa','Anh Phát',40,24],['Zumba','17:30','Zumba vui khỏe','Cô Trâm',50,30],['Boxing','18:30','Boxing cơ bản','Anh Sơn',60,14],['Yoga','19:00','Yoga giãn cơ','Cô Hạnh',60,20],['HIIT','20:00','HIIT tối','Anh Long',45,16]];
+const DW=['CN','T2','T3','T4','T5','T6','T7'];
+let day=0,type='Tất cả';const booked=new Set();
+const days=document.getElementById('days'),classes=document.getElementById('classes'),filters=document.getElementById('filters');
+days.innerHTML=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return `<button type="button" aria-pressed="${i===0}" data-i="${i}">${i===0?'Hôm nay':DW[d.getDay()]}<small>${d.getDate()}/${d.getMonth()+1}</small></button>`}).join('');
+filters.innerHTML=['Tất cả',...Object.keys(TY)].map(t=>`<button type="button" aria-pressed="${t==='Tất cả'}">${t}</button>`).join('');
+const draw=()=>{const d=new Date();d.setDate(d.getDate()+day);const wd=d.getDay(),h=new Date().getHours()+new Date().getMinutes()/60;
+ const list=CL.filter((c,i)=>(wd===0?i%2===0:(i+wd)%5!==0)&&(type==='Tất cả'||c[0]===type));
+ classes.innerHTML=list.length?list.map(([t,tm,n,coach,min,cap])=>{const k=day+'|'+tm+n,[a,b]=tm.split(':').map(Number),past=day===0&&a+b/60<=h,
+  taken=Math.min(cap,Math.floor(cap*.35)+((a*7+wd*3+cap)%Math.ceil(cap*.65))+(booked.has(k)?1:0)),full=taken>=cap&&!booked.has(k);
+  return `<div class="cls"><div class="tm">${tm}<small>${min} phút</small></div><div><h3>${n}<span class="tag" style="background:${TY[t]}">${t}</span></h3><p>${coach}</p></div><div class="seat">Còn ${cap-taken}/${cap} chỗ<i><b style="width:${taken/cap*100}%"></b></i></div><button type="button" class="btn btn-fire" data-k="${k}" data-n="${n}" data-tm="${tm}" aria-pressed="${booked.has(k)}" ${past||full?'disabled':''}>${past?'Đã qua':full?'Hết chỗ':booked.has(k)?'Đã giữ chỗ':'Giữ chỗ'}</button></div>`}).join(''):'<div class="empty">Ngày này không có lớp loại này. Mời bạn chọn ngày khác.</div>'};
+draw();
+days.onclick=e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;days.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+filters.onclick=e=>{const b=e.target.closest('button');if(!b)return;type=b.textContent;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+classes.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k;
+ if(booked.has(k)){booked.delete(k);toast('Đã hủy giữ chỗ lớp '+b.dataset.n)}else{booked.add(k);toast(`Đã giữ chỗ ${b.dataset.n} lúc ${b.dataset.tm}. (Bản mẫu)`)}draw()};
+
+// gói tập
+const PL=[['Gym tự do',590000,['Toàn bộ khu máy, khu tạ','Tủ đồ, khăn, nước','Đo InBody hằng tháng']],['Gym + lớp nhóm',790000,['Mọi quyền lợi gói Gym','Không giới hạn 40 lớp/tuần','Giữ chỗ lớp trước 3 ngày'],1],['Huấn luyện 1 kèm 1',3900000,['12 buổi với huấn luyện viên riêng','Thực đơn theo mục tiêu','Kèm gói Gym + lớp nhóm']]];
+const OFF={1:0,3:.1,12:.25};let per=12;
+const plans=document.getElementById('plans');
+const drawP=()=>{plans.innerHTML=PL.map(([n,p,f,hot])=>{const m=Math.round(p*(1-OFF[per])/1000)*1000,save=(p-m)*per;
+ return `<div class="plan ${hot?'hot':''}">${hot?'<span class="badge">Được chọn nhiều nhất</span>':''}<h3>${n}</h3><div class="pr">${vnd(m)}<small> / tháng</small></div><div class="save">${per>1?`Trả ${vnd(m*per)} cho ${per} tháng · tiết kiệm ${vnd(save)}`:'Trả theo từng tháng'}</div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${hot?'btn-fire':'btn-ghost'}" style="${hot?'':'color:#fff;box-shadow:inset 0 0 0 2px #fff'}" href="#tap-thu">Tập thử gói này</a></div>`}).join('')};
+drawP();
+document.getElementById('period').onclick=e=>{const b=e.target.closest('button');if(!b)return;per=+b.dataset.p;document.querySelectorAll('#period button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawP()};
+
+// BMI theo ngưỡng cho người châu Á
+const h=document.getElementById('h'),w=document.getElementById('w');
+const bmi=()=>{const v=w.value/((h.value/100)**2);document.getElementById('hT').textContent=h.value+' cm';document.getElementById('wT').textContent=w.value+' kg';
+ document.getElementById('bmiV').innerHTML=v.toFixed(1).replace('.',',')+' <small>BMI</small>';
+ document.getElementById('mark').style.left=Math.max(1,Math.min(99,(v-14)/(36-14)*100))+'%';
+ const [c,t]=v<18.5?['Thiếu cân','Nên tập tạ nhẹ kết hợp ăn đủ đạm. Gợi ý: gói Gym tự do + Pilates.']:v<23?['Bình thường','Giữ phong độ với 3 buổi/tuần. Gợi ý: Yoga, Boxing, HIIT.']:v<25?['Hơi thừa cân','Tăng vận động, bớt đồ ngọt. Gợi ý: HIIT, Đạp xe, Zumba.']:['Béo phì','Bắt đầu nhẹ, tránh chấn thương khớp. Gợi ý: huấn luyện 1 kèm 1 để có lộ trình riêng.'];
+ document.getElementById('bmiTip').innerHTML=`<b>${c}.</b> ${t}`};
+h.oninput=w.oninput=bmi;bmi();
+
+const td=document.getElementById('tDate');td.min=new Date().toISOString().slice(0,10);td.value=td.min;
+document.getElementById('trialForm').onsubmit=e=>{e.preventDefault();const o=document.getElementById('trialOk');o.style.display='block';
+ const s=new Date(td.value+'T00:00'),end=new Date(s);end.setDate(end.getDate()+2);
+ o.textContent=`Đã nhận đăng ký tập thử từ ${s.getDate()}/${s.getMonth()+1} đến ${end.getDate()}/${end.getMonth()+1}, mục tiêu: ${document.getElementById('tGoal').value.toLowerCase()}. Mã: LF${Math.floor(1000+Math.random()*9000)}. (Bản mẫu, chưa gửi đi đâu)`};
+const burger=document.querySelector('.burger'),menu=document.querySelector('.menu');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+menu.onclick=e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}};
+</script>
+<script src="../assets/chan-trang.js" defer></script>
+</body>
+</html>

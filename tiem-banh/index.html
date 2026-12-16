@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiệm bánh Mơ – Bánh kem sinh nhật, bánh mì, bánh ngọt giao tận nơi</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M8.5%2021h23l-2.6%2014.2a1.6%201.6%200%200%201-1.6%201.3H12.7a1.6%201.6%200%200%201-1.6-1.3Z%22%20fill%3D%22%235B3A29%22%2F%3E%3Cpath%20d%3D%22M14.5%2021v15.5M20%2021v15.5M25.5%2021v15.5%22%20stroke%3D%22%237A5340%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M7%2021.5c0-4.5%203-6.5%206-6.5.6-3.8%203.6-6%207-6s6.4%202.2%207%206c3%200%206%202%206%206.5Z%22%20fill%3D%22%23F7B3C0%22%2F%3E%3Cpath%20d%3D%22M7%2021.5c2%200%202-1.6%204.3-1.6s2.2%201.6%204.4%201.6%202.1-1.6%204.3-1.6%202.2%201.6%204.4%201.6%202.1-1.6%204.3-1.6S31%2021.5%2033%2021.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%226.5%22%20r%3D%223%22%20fill%3D%22%23E5566F%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mitsoft.com.vn/mau-web/tiem-banh/">
+<!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/tiem-banh/"+location.hash)</script>
+<meta name="description" content="Tiệm bánh Mơ: đặt bánh kem sinh nhật theo cỡ, cốt bánh, ghi chữ lên bánh, chọn giờ giao. Bánh mì, bánh ngọt nướng mỗi sáng, giao tận nơi tại Huế.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--berry:#E5566F;--berry-d:#C73C56;--cream:#FFF6EC;--paper:#FFFDF9;--cocoa:#5B3A29;--cocoa-2:#7A5340;--mint:#BFE3D0;--butter:#FFE3A3;--line:#F1DFCF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Quicksand',system-ui,sans-serif;font-weight:500;color:var(--cocoa);background:var(--paper);line-height:1.65;font-size:16.5px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.15}
+h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.script{font-family:'Pacifico',cursive;font-weight:400;color:var(--berry)}
+.wrap{width:min(1140px,92%);margin-inline:auto}
+section{padding:80px 0}
+.lede{color:var(--cocoa-2);max-width:38em;margin-top:8px}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.85em 1.5em;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn-berry{background:var(--berry);color:#fff}
+.btn-berry:hover{background:var(--berry-d)}
+.btn-line{background:#fff;color:var(--cocoa);box-shadow:inset 0 0 0 2px var(--cocoa)}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,253,249,.94);backdrop-filter:blur(8px);border-bottom:1px dashed var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:'Pacifico';font-size:1.6rem;color:var(--berry);text-decoration:none;line-height:1}
+.menu{display:flex;gap:26px;list-style:none;align-items:center;font-weight:600}
+.menu a{text-decoration:none}
+.menu a:not(.btn):hover{color:var(--berry)}
+.cartbtn{position:relative;background:var(--cocoa);color:#fff}
+.cartbtn b{position:absolute;top:-6px;right:-6px;background:var(--berry);color:#fff;border-radius:999px;font-size:.72rem;min-width:22px;height:22px;display:grid;place-items:center;padding:0 5px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;height:2px;background:var(--cocoa);margin:6px 8px}
+
+.hero{background:var(--cream);padding:50px 0 70px;overflow:hidden}
+.hero-g{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4rem);color:var(--cocoa)}
+.hero h1 .script{display:block;font-size:.82em;margin-top:6px}
+.hero p{margin:16px 0 26px;font-size:1.08rem;max-width:30em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero-img{position:relative}
+.hero-img img{border-radius:50% 50% 24px 24px;aspect-ratio:1/1.05;object-fit:cover;width:100%}
+.sticker{position:absolute;right:-6px;top:24px;width:118px;height:118px;border-radius:50%;background:var(--butter);display:grid;place-items:center;text-align:center;font-weight:700;font-size:.92rem;transform:rotate(10deg);box-shadow:0 10px 24px rgba(91,58,41,.15)}
+.sticker b{display:block;font-size:1.5rem;color:var(--berry)}
+
+/* đặt bánh kem */
+.build-g{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;margin-top:30px;align-items:start}
+.preview{position:sticky;top:96px;background:var(--cream);border-radius:28px;padding:22px}
+.preview .pic{position:relative;border-radius:20px;overflow:hidden}
+.preview img{aspect-ratio:1/1;object-fit:cover;width:100%;transition:opacity .3s}
+.preview .msg{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(255,255,255,.93);padding:8px 18px;border-radius:999px;font-family:'Pacifico';color:var(--berry);font-size:1.2rem;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.preview .msg:empty{display:none}
+.preview .sz{position:absolute;top:14px;left:14px;background:var(--cocoa);color:#fff;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700}
+.preview .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.preview .tot b{font-size:1.9rem;color:var(--berry)}
+.opt{margin-bottom:22px}
+.opt>span{display:block;font-weight:700;margin-bottom:10px}
+.cakes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cakes button{font:inherit;padding:0;border:3px solid transparent;border-radius:16px;overflow:hidden;cursor:pointer;background:#fff;text-align:center;font-size:.82rem;font-weight:600;color:var(--cocoa)}
+.cakes img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.cakes span{display:block;padding:6px 4px}
+.cakes button[aria-pressed=true]{border-color:var(--berry)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills button{font:inherit;font-weight:600;border:2px solid var(--line);background:#fff;border-radius:999px;padding:.5em 1em;cursor:pointer;color:var(--cocoa)}
+.pills button small{font-weight:500;color:var(--cocoa-2)}
+.pills button[aria-pressed=true]{border-color:var(--berry);background:#fdebee}
+input,select,textarea{font:inherit;width:100%;padding:.75em .9em;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--cocoa)}
+.adds label{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.adds input{width:20px;height:20px;accent-color:var(--berry)}
+.adds b{margin-left:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:.85rem;color:var(--cocoa-2);margin-top:6px}
+
+/* bánh hằng ngày */
+.daily{background:var(--cream)}
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.it{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.it img{aspect-ratio:1/.85;object-fit:cover;width:100%}
+.it div{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.it h3{font-size:1.05rem}
+.it p{font-size:.85rem;color:var(--cocoa-2)}
+.it .ft-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.it .ft-row b{color:var(--berry)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--cocoa)}
+.qty button.add{background:var(--berry);border-color:var(--berry);color:#fff}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.soldout{font-size:.8rem;font-weight:700;color:#999}
+
+/* giỏ */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper);z-index:90;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(91,58,41,.2)}
+.drawer.open{transform:none}
+.shade{position:fixed;inset:0;background:rgba(40,25,18,.4);z-index:85;display:none}
+.shade.on{display:block}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px dashed var(--line)}
+.dr-h button{font:inherit;font-size:1.5rem;background:none;border:0;cursor:pointer;color:var(--cocoa)}
+.dr-b{flex:1;overflow:auto;padding:10px 22px}
+.dr-b li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.dr-b li small{display:block;color:var(--cocoa-2)}
+.dr-f{padding:18px 22px;border-top:1px dashed var(--line)}
+.dr-f .l{display:flex;justify-content:space-between;padding:4px 0}
+.dr-f .l.t{font-size:1.25rem;font-weight:700}
+.dr-f .l.t b{color:var(--berry)}
+.dr-f select,.dr-f input{margin-top:8px}
+.ok{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:#e9f6ef;color:#1f6b45}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--cocoa);color:#fff;padding:12px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:95;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{background:var(--cocoa);color:#ecd9c9;padding:52px 0 40px;font-size:.95rem}
+
+@media (max-width:900px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:72px;left:0;right:0;background:var(--paper);flex-direction:column;padding:18px;gap:16px;border-bottom:1px dashed var(--line)}
+  .menu.open{display:flex}
+  .hero-g,.build-g{grid-template-columns:1fr}
+  .preview{position:static}
+  .items{grid-template-columns:1fr 1fr}
+  .sticker{right:8px}
+}
+@media (max-width:480px){.cakes{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.toast,.preview img{transition:none}}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
+</style>
+<link rel="stylesheet" href="../assets/chan-trang.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8.5 21h23l-2.6 14.2a1.6 1.6 0 0 1-1.6 1.3H12.7a1.6 1.6 0 0 1-1.6-1.3Z" fill="#5B3A29"/><path d="M14.5 21v15.5M20 21v15.5M25.5 21v15.5" stroke="#7A5340" stroke-width="1.6"/><path d="M7 21.5c0-4.5 3-6.5 6-6.5.6-3.8 3.6-6 7-6s6.4 2.2 7 6c3 0 6 2 6 6.5Z" fill="#F7B3C0"/><path d="M7 21.5c2 0 2-1.6 4.3-1.6s2.2 1.6 4.4 1.6 2.1-1.6 4.3-1.6 2.2 1.6 4.4 1.6 2.1-1.6 4.3-1.6S31 21.5 33 21.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="20" cy="6.5" r="3" fill="#E5566F"/></svg><span>Bánh Mơ</span></a>
+    <ul class="menu">
+      <li><a href="#banh-kem">Đặt bánh kem</a></li>
+      <li><a href="#hang-ngay">Bánh hằng ngày</a></li>
+      <li><button class="btn cartbtn" type="button" id="openCart">Giỏ bánh <b id="cnt">0</b></button></li>
+    </ul>
+    <button class="burger" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-g">
+    <div>
+      <h1>Bánh nướng mỗi sáng, <span class="script">ngọt vừa đủ thương.</span></h1>
+      <p>Bánh kem sinh nhật làm theo ý, ghi chữ, kèm nến và thiệp. Bánh mì, bánh ngọt ra lò lúc 6 giờ sáng. Giao tận nơi trong thành phố Huế.</p>
+      <div class="acts"><a class="btn btn-berry" href="#banh-kem">Đặt bánh kem</a><a class="btn btn-line" href="#hang-ngay">Xem bánh hôm nay</a></div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=1000&q=75" alt="Bánh kem kem tươi phủ dâu và việt quất">
+      <div class="sticker"><span><b>2 giờ</b>giao bánh nội thành</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="banh-kem">
+  <div class="wrap">
+    <h2>Đặt bánh kem theo ý bạn</h2>
+    <p class="lede">Chọn mẫu, cỡ, cốt bánh và chữ muốn ghi. Ảnh bên cạnh đổi ngay theo lựa chọn để bạn dễ hình dung.</p>
+    <div class="build-g">
+      <div class="preview" aria-live="polite">
+        <div class="pic"><img id="pImg" src="" alt=""><span class="sz" id="pSz"></span><span class="msg" id="pMsg"></span></div>
+        <div class="tot"><span id="pSum" style="font-size:.95rem"></span><b id="pTot">0đ</b></div>
+        <button class="btn btn-berry" style="width:100%;margin-top:14px" type="button" id="addCake">Thêm bánh kem vào giỏ</button>
+      </div>
+      <div>
+        <div class="opt"><span>1. Chọn mẫu bánh</span><div class="cakes" id="cakes"></div></div>
+        <div class="opt"><span>2. Cỡ bánh</span><div class="pills" id="sizes"></div></div>
+        <div class="opt"><span>3. Cốt bánh</span><div class="pills" id="bases"></div></div>
+        <div class="opt"><span>4. Chữ ghi trên bánh</span><input id="txt" maxlength="28" placeholder="Ví dụ: Mừng sinh nhật Bé Na"><p class="hint">Tối đa 28 ký tự, tiệm viết tay bằng sô-cô-la.</p></div>
+        <div class="opt adds" id="adds"><span>5. Thêm kèm</span></div>
+        <div class="opt"><span>6. Ngày nhận bánh</span><div class="row"><input type="date" id="cDate" aria-label="Ngày nhận"><select id="cTime" aria-label="Giờ nhận"><option>8:00 – 10:00</option><option>10:00 – 12:00</option><option>14:00 – 16:00</option><option selected>16:00 – 18:00</option><option>18:00 – 20:00</option></select></div><p class="hint">Bánh kem cần đặt trước ít nhất 1 ngày.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="daily" id="hang-ngay">
+  <div class="wrap">
+    <h2>Bánh ra lò hôm nay</h2>
+    <p class="lede">Số lượng có hạn, hết là hết. Đặt trước để tiệm để dành cho bạn.</p>
+    <div class="items" id="items"></div>
+  </div>
+</section>
+</main>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Giỏ bánh">
+  <div class="dr-h"><h3>Giỏ bánh</h3><button type="button" id="closeCart" aria-label="Đóng giỏ">×</button></div>
+  <ul class="dr-b" id="cartList"></ul>
+  <form class="dr-f" id="orderForm">
+    <div class="l"><span>Tạm tính</span><b id="sub">0đ</b></div>
+    <select id="area" aria-label="Khu vực giao"><option value="0">Đến tiệm lấy (miễn phí)</option><option value="15000">Phường trung tâm (15.000đ)</option><option value="25000">Các phường khác (25.000đ)</option><option value="40000">Huyện lân cận (40.000đ)</option></select>
+    <div class="l"><span>Phí giao</span><b id="ship">0đ</b></div>
+    <div class="l t"><span>Tổng</span><b id="total">0đ</b></div>
+    <input id="oPhone" type="tel" required placeholder="Số điện thoại nhận bánh" pattern="[0-9 ]{9,12}" aria-label="Số điện thoại">
+    <button class="btn btn-berry" style="width:100%;margin-top:12px" type="submit">Đặt bánh</button>
+    <div class="ok" id="orderOk" role="status"></div>
+  </form>
+</aside>
+
+<footer>
+  <div class="wrap ft" style="--ft-ac:#F7B3C0">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><path d="M8.5 21h23l-2.6 14.2a1.6 1.6 0 0 1-1.6 1.3H12.7a1.6 1.6 0 0 1-1.6-1.3Z" fill="#5B3A29"/><path d="M14.5 21v15.5M20 21v15.5M25.5 21v15.5" stroke="#7A5340" stroke-width="1.6"/><path d="M7 21.5c0-4.5 3-6.5 6-6.5.6-3.8 3.6-6 7-6s6.4 2.2 7 6c3 0 6 2 6 6.5Z" fill="#F7B3C0"/><path d="M7 21.5c2 0 2-1.6 4.3-1.6s2.2 1.6 4.4 1.6 2.1-1.6 4.3-1.6 2.2 1.6 4.4 1.6 2.1-1.6 4.3-1.6S31 21.5 33 21.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="20" cy="6.5" r="3" fill="#E5566F"/></svg><span>Bánh Mơ</span></a>
+      <p>Bánh nướng mỗi sáng, ngọt vừa đủ thương.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="instagram" aria-label="Instagram"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a></div>
+    </div>
+    <div><h4>Về chúng tôi</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#banh-kem">Liên hệ</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li></ul></div>
+    <div><h4>Chính sách</h4><ul><li><a href="#" data-cs="dat-banh">Đặt bánh, đổi lịch nhận</a></li><li><a href="#" data-cs="van-chuyen">Giao hàng</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>32 Nguyễn Công Trứ, TP. Huế</li><li><a href="tel:02343666888">0234 3 666 888</a></li><li>6:00 – 21:00 mỗi ngày</li></ul></div>
+  </div>
+  <div class="wrap ft-copy"><span>© 2026 Bánh Mơ</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const vnd=n=>n.toLocaleString('vi-VN')+'đ';
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+const U=(id,w=700)=>`https://images.unsplash.com/photo-${id}?w=${w}&h=${w}&fit=crop&q=72`;
+const CK=[['Dâu kem tươi','1535141192574-5d4897c12636',0],['Sô-cô-la','1578985545062-69928b1d9587',30000],['Cầu vồng','1464349095431-e9a21285b5f3',50000],['Cupcake (hộp 6)','1486427944299-d1955d23e34d',-60000]];
+const SZ=[['16cm','4 – 6 người',280000],['20cm','8 – 10 người',380000],['24cm','12 – 15 người',520000]];
+const BS=[['Vani',0],['Sô-cô-la',20000],['Trà xanh',20000],['Phô mai',40000]];
+const AD=[['Nến số + nến que',15000],['Thiệp viết tay',10000],['Mũ, đĩa, dao cho 10 người',25000]];
+let ck=0,sz=1,bs=0;
+const pills=(id,list,sel,f)=>{const el=document.getElementById(id);el.innerHTML=list.map((x,i)=>`<button type="button" aria-pressed="${i===sel}" data-i="${i}">${x[0]} ${f(x)}</button>`).join('');return el};
+document.getElementById('cakes').innerHTML=CK.map(([n,id],i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}"><img src="${U(id,240)}" alt=""><span>${n}</span></button>`).join('');
+pills('sizes',SZ,sz,x=>`<small>· ${x[1]} · ${vnd(x[2])}</small>`);
+pills('bases',BS,bs,x=>x[1]?`<small>+${vnd(x[1])}</small>`:'');
+document.getElementById('adds').insertAdjacentHTML('beforeend',AD.map(([n,p],i)=>`<label><input type="checkbox" value="${i}">${n}<b>+${vnd(p)}</b></label>`).join(''));
+const price=()=>SZ[sz][2]+CK[ck][2]+BS[bs][1]+[...document.querySelectorAll('#adds :checked')].reduce((a,x)=>a+AD[x.value][1],0);
+const pv=()=>{const im=document.getElementById('pImg');if(!im.src.includes(CK[ck][1])){im.src=U(CK[ck][1]);im.alt='Bánh '+CK[ck][0]}
+ document.getElementById('pSz').textContent=SZ[sz][0];
+ document.getElementById('pMsg').textContent=document.getElementById('txt').value.trim();
+ document.getElementById('pSum').textContent=`${CK[ck][0]} · cốt ${BS[bs][0].toLowerCase()}`;
+ document.getElementById('pTot').textContent=vnd(price())};
+const grp=(id,set)=>document.getElementById(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.i);
+ e.currentTarget.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pv()};
+grp('cakes',i=>ck=i);grp('sizes',i=>sz=i);grp('bases',i=>bs=i);
+document.getElementById('txt').oninput=pv;document.getElementById('adds').onchange=pv;
+const cd=document.getElementById('cDate'),tm=new Date();tm.setDate(tm.getDate()+1);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+cd.min=iso(tm);cd.value=cd.min;pv();
+
+// giỏ
+const cart=[];
+const IT=[['Bánh mì bơ tỏi','Giòn rụm, nhân bơ tỏi thơm','1509440159596-0249088772ff',18000,30],['Bánh mì hoa cúc','Mềm xốp, thơm bơ sữa','1517433670267-08bbd4be890f',65000,12],['Cupcake kem bạc hà','Hộp 2 cái','1486427944299-d1955d23e34d',45000,0],['Bánh sinh nhật mini','10cm, cho 1 – 2 người','1558636508-e0db3814bd1d',120000,6],['Bánh kem dâu cắt miếng','Miếng tam giác','1535141192574-5d4897c12636',39000,20],['Bánh sô-cô-la cắt miếng','Ganache đậm vị','1578985545062-69928b1d9587',42000,15],['Bánh cầu vồng cắt miếng','7 lớp màu, kem phô mai','1464349095431-e9a21285b5f3',45000,8],['Bánh mì nguyên cám','Ổ 400g, ít đường','1509440159596-0249088772ff',55000,10]];
+const qty={};
+const items=document.getElementById('items');
+const drawI=()=>{items.innerHTML=IT.map(([n,d,id,p,st],i)=>`<div class="it"><img loading="lazy" src="${U(id,420)}" alt="${n}"><div><h3>${n}</h3><p>${d}${st&&st<=10?` · còn ${st-(qty[i]||0)}`:''}</p><div class="ft-row"><b>${vnd(p)}</b>${st?`<div class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Bớt ${n}" ${qty[i]?'':'hidden'}>−</button><span ${qty[i]?'':'hidden'}>${qty[i]||0}</span><button type="button" class="add" data-i="${i}" data-d="1" aria-label="Thêm ${n}" ${(qty[i]||0)>=st?'disabled':''}>+</button></div>`:'<span class="soldout">Hết hôm nay</span>'}</div></div></div>`).join('')};
+drawI();
+const drawC=()=>{const L=[...cart,...Object.entries(qty).filter(([,q])=>q).map(([i,q])=>({n:IT[i][0],d:`${q} × ${vnd(IT[i][3])}`,p:q*IT[i][3]}))];
+ document.getElementById('cnt').textContent=cart.length+Object.values(qty).reduce((a,b)=>a+b,0);
+ document.getElementById('cartList').innerHTML=L.length?L.map(x=>`<li><span>${x.n}<small>${x.d}</small></span><b>${vnd(x.p)}</b></li>`).join(''):'<li style="border:0;color:var(--cocoa-2)">Giỏ đang trống. Mời bạn chọn bánh nhé.</li>';
+ const sub=L.reduce((a,x)=>a+x.p,0),sh=L.length?+document.getElementById('area').value:0;
+ document.getElementById('sub').textContent=vnd(sub);document.getElementById('ship').textContent=vnd(sh);document.getElementById('total').textContent=vnd(sub+sh);return L};
+items.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;qty[i]=Math.max(0,Math.min(IT[i][4],(qty[i]||0)+ +b.dataset.d));
+ if(+b.dataset.d>0)toast('Đã thêm '+IT[i][0]);drawI();drawC()};
+document.getElementById('addCake').onclick=()=>{const t=document.getElementById('txt').value.trim(),d=cd.value.split('-').reverse().join('/');
+ cart.push({n:`Bánh kem ${CK[ck][0]} ${SZ[sz][0]}`,d:`Cốt ${BS[bs][0].toLowerCase()}${t?` · chữ "${t}"`:''} · nhận ${d}, ${document.getElementById('cTime').value}`,p:price()});
+ drawC();toast('Đã thêm bánh kem vào giỏ');openC()};
+const dr=document.getElementById('drawer'),sh=document.getElementById('shade');
+const openC=()=>{dr.classList.add('open');sh.classList.add('on')},closeC=()=>{dr.classList.remove('open');sh.classList.remove('on')};
+document.getElementById('openCart').onclick=openC;document.getElementById('closeCart').onclick=closeC;sh.onclick=closeC;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeC()});
+document.getElementById('area').onchange=drawC;drawC();
+document.getElementById('orderForm').onsubmit=e=>{e.preventDefault();const o=document.getElementById('orderOk');o.style.display='block';
+ if(!drawC().length){o.textContent='Giỏ đang trống, mời bạn chọn bánh trước.';return}
+ o.textContent=`Đã nhận đơn ${document.getElementById('total').textContent}. Mã đơn: BM${Math.floor(1000+Math.random()*9000)}. Tiệm gọi lại xác nhận trong 10 phút. (Bản mẫu, chưa gửi đi đâu)`};
+const burger=document.querySelector('.burger'),menu=document.querySelector('.menu');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+menu.onclick=e=>{if(e.target.tagName==='A'||e.target.closest('#openCart')){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}};
+</script>
+<script src="../assets/chan-trang.js" defer></script>
+</body>
+</html>

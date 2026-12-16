@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phin & Gỗ – Cà phê rang mộc, pha phin chậm</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%2228%22%20height%3D%224.5%22%20rx%3D%222.2%22%20fill%3D%22%23E07B2E%22%2F%3E%3Cpath%20d%3D%22M9.5%2013.5h21l-3%2013h-15z%22%20fill%3D%22%23F1E3C8%22%2F%3E%3Cpath%20d%3D%22M13%2017.5h14%22%20stroke%3D%22%233A2519%22%20stroke-width%3D%221.6%22%20stroke-dasharray%3D%222%202.4%22%2F%3E%3Cpath%20d%3D%22M20%2028.5v2.5%22%20stroke%3D%22%23E07B2E%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M20%2033.2c1.6%200%202.2%201%202.2%201.9a2.2%202.2%200%200%201-4.4%200c0-.9.6-1.9%202.2-1.9Z%22%20fill%3D%22%23E07B2E%22%2F%3E%3C%2Fsvg%3E">
 <link rel="canonical" href="https://mitsoft.com.vn/mau-web/ca-phe/">
 <!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
 <script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/ca-phe/"+location.hash)</script>
@@ -33,11 +34,11 @@ header.solid{background:rgba(36,22,15,.94);backdrop-filter:blur(8px)}
 .dot{width:8px;height:8px;border-radius:50%;background:#7CCB5A;box-shadow:0 0 0 4px rgba(124,203,90,.25)}
 .dot.off{background:#c25;box-shadow:0 0 0 4px rgba(204,34,85,.25)}
 
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding-bottom:64px;overflow:hidden}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:116px 0 64px;overflow:hidden}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,22,15,0) 35%,var(--roast) 100%)}
 .hero .wrap{position:relative;z-index:1}
-.hero h1{font-size:clamp(3.6rem,14vw,11rem);line-height:1.05}
+.hero h1{font-size:clamp(3.6rem,min(14vw,20vh),11rem);line-height:1.05}
 .hero h1 .slow{display:block;color:var(--ember)}
 .hero-bot{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:24px}
 .hero p{max-width:34em;font-size:1.1rem}
@@ -116,12 +117,14 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 }
 @media (max-width:480px){.facts b{font-size:1.9rem}.hero{padding-bottom:40px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
 </style>
+<link rel="stylesheet" href="../assets/chan-trang.css">
 </head>
 <body>
 <header id="hd">
   <div class="wrap nav">
-    <a class="logo" href="#">Phin<span>&</span>Gỗ</a>
+    <a class="logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="28" height="4.5" rx="2.2" fill="#E07B2E"/><path d="M9.5 13.5h21l-3 13h-15z" fill="#F1E3C8"/><path d="M13 17.5h14" stroke="#3A2519" stroke-width="1.6" stroke-dasharray="2 2.4"/><path d="M20 28.5v2.5" stroke="#E07B2E" stroke-width="2.4" stroke-linecap="round"/><path d="M20 33.2c1.6 0 2.2 1 2.2 1.9a2.2 2.2 0 0 1-4.4 0c0-.9.6-1.9 2.2-1.9Z" fill="#E07B2E"/></svg><b>Phin<span>&</span>Gỗ</b></a>
     <div class="links">
       <a href="#chuyen">Câu chuyện</a><a href="#menu">Menu</a><a href="#khong-gian">Không gian</a><a href="#ghe-quan">Ghé quán</a>
       <span class="open-pill"><i class="dot" id="dot"></i><span id="openTxt">Đang mở cửa</span></span>
@@ -199,7 +202,19 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   </div>
 </section>
 </main>
-<footer><div class="wrap">© 2026 Phin & Gỗ Coffee Roasters · Instagram · Facebook · Grab · ShopeeFood</div></footer>
+<footer>
+  <div class="wrap ft" style="--ft-ac:#E07B2E">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="28" height="4.5" rx="2.2" fill="#E07B2E"/><path d="M9.5 13.5h21l-3 13h-15z" fill="#F1E3C8"/><path d="M13 17.5h14" stroke="#3A2519" stroke-width="1.6" stroke-dasharray="2 2.4"/><path d="M20 28.5v2.5" stroke="#E07B2E" stroke-width="2.4" stroke-linecap="round"/><path d="M20 33.2c1.6 0 2.2 1 2.2 1.9a2.2 2.2 0 0 1-4.4 0c0-.9.6-1.9 2.2-1.9Z" fill="#E07B2E"/></svg><span>Phin & Gỗ</span></a>
+      <p>Cà phê rang mộc, pha phin chậm.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="instagram" aria-label="Instagram"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a></div>
+    </div>
+    <div><h4>Về chúng tôi</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#ghe-quan">Liên hệ</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li></ul></div>
+    <div><h4>Chính sách</h4><ul><li><a href="#" data-cs="thanh-toan">Thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>18 Phan Đình Phùng, Tân Định, Q.1, TP.HCM</li><li><a href="tel:0283456789">028 3456 789</a></li><li>6:30 – 22:00 mỗi ngày</li></ul></div>
+  </div>
+  <div class="wrap ft-copy"><span>© 2026 Phin & Gỗ</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
 
 <div class="obar" id="obar" aria-live="polite"><div><small>Đơn mang đi</small><br><b id="osum">0 món · 0đ</b></div><button class="btn" onclick="openOrder()">Xem đơn</button></div>
 <dialog id="dlg">
@@ -255,5 +270,6 @@ const dlg=document.getElementById('dlg');
 function openOrder(){dlg.showModal()}
 dlg.addEventListener('close',()=>{if(dlg.returnValue==='ok'){for(const k in order)delete order[k];upd();alert('Quán đã nhận đơn! Tới quầy đọc số điện thoại để lấy món.')}});
 </script>
+<script src="../assets/chan-trang.js" defer></script>
 </body>
 </html>

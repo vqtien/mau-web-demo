@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lặng Spa – Massage, chăm sóc da mặt, gội đầu dưỡng sinh</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2232%22%20rx%3D%2213%22%20ry%3D%225%22%20fill%3D%22%2356644F%22%2F%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2223.5%22%20rx%3D%229.5%22%20ry%3D%224.4%22%20fill%3D%22%23B9805A%22%2F%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2216.2%22%20rx%3D%226.2%22%20ry%3D%223.3%22%20fill%3D%22%23E8D3B5%22%2F%3E%3Cpath%20d%3D%22M20.5%2012.6c0-5.2%204-8.6%209.6-8.6%200%205.2-4%208.6-9.6%208.6Z%22%20fill%3D%22%238EA07F%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mitsoft.com.vn/mau-web/spa/">
+<!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/spa/"+location.hash)</script>
+<meta name="description" content="Lặng Spa: massage body, chăm sóc da mặt, gội đầu dưỡng sinh. Tự chọn liệu trình, xem giá và thời gian, đặt lịch online, tặng thẻ quà tặng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--moss:#3F4A3C;--moss-2:#56644F;--sand:#EFE7DA;--cream:#FAF6EF;--clay:#B9805A;--ink:#262A24;--line:#E2D8C8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08}
+h2{font-size:clamp(2rem,4.4vw,3rem);color:var(--moss)}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+section{padding:80px 0}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.85em 1.6em;border-radius:6px;font:inherit;font-weight:700;text-decoration:none;border:1.5px solid var(--moss);cursor:pointer}
+.btn-fill{background:var(--moss);color:#fff}
+.btn-line{background:transparent;color:var(--moss)}
+.kick{font-size:.8rem;letter-spacing:.14em;color:var(--clay);font-weight:700;margin-bottom:10px}
+
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;color:var(--moss);text-decoration:none;font-style:italic}
+.menu{display:flex;gap:28px;list-style:none;align-items:center}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--clay)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;height:2px;background:var(--moss);margin:6px 8px}
+
+.hero{padding:0;position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,42,36,.05),rgba(38,42,36,.72))}
+.hero .wrap{position:relative;z-index:1;padding:0 0 72px}
+.hero h1{font-size:clamp(2.8rem,7vw,5.4rem);max-width:12em;font-weight:500}
+.hero h1 i{color:#E8D3B5}
+.hero p{max-width:34em;margin:18px 0 28px;font-size:1.1rem;opacity:.92}
+.hero .btn-fill{background:#fff;color:var(--moss);border-color:#fff}
+.hero .btn-line{color:#fff;border-color:#fff}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+
+/* tự chọn liệu trình */
+.builder{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;margin-top:36px;align-items:start}
+.svc{display:grid;gap:12px}
+.svc label{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:16px 18px;cursor:pointer}
+.svc label:has(input:checked){border-color:var(--moss);background:#F3F1E8}
+.svc input{width:20px;height:20px;accent-color:var(--moss)}
+.svc b{display:block;font-size:1.05rem}
+.svc small{color:#6b6f63}
+.svc .pr{font-weight:700;color:var(--moss);text-align:right;white-space:nowrap}
+.svc .pr span{display:block;font-weight:400;font-size:.85rem;color:#6b6f63}
+.sum{position:sticky;top:92px;background:var(--moss);color:#fff;border-radius:14px;padding:26px}
+.sum h3{font-size:1.7rem;margin-bottom:12px}
+.sum ul{list-style:none;min-height:60px;font-size:.95rem;opacity:.9}
+.sum li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.2)}
+.sum .tot{display:flex;justify-content:space-between;margin-top:14px;font-size:1.1rem}
+.sum .tot b{font-size:1.5rem}
+.sum .note{font-size:.88rem;color:#E8D3B5;margin-top:6px}
+.sum .btn{width:100%;margin-top:18px;background:#E8D3B5;color:var(--moss);border-color:#E8D3B5}
+
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.rooms figure{border-radius:12px;overflow:hidden;background:#fff}
+.rooms img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.rooms figcaption{padding:14px 16px;font-size:.95rem}
+.rooms figcaption b{font-family:'Cormorant Garamond';font-size:1.35rem;display:block;color:var(--moss)}
+
+/* thẻ quà tặng */
+.gift{background:var(--sand)}
+.gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:30px}
+.gift form{display:grid;gap:14px}
+.gift label{font-weight:700;font-size:.92rem;display:grid;gap:6px}
+input[type=text],input[type=tel],input[type=date],select,textarea{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;width:100%}
+.amounts{display:flex;gap:8px;flex-wrap:wrap}
+.amounts button{font:inherit;padding:8px 16px;border-radius:999px;border:1.5px solid var(--moss);background:transparent;color:var(--moss);cursor:pointer;font-weight:700}
+.amounts button[aria-pressed=true]{background:var(--moss);color:#fff}
+.card{aspect-ratio:1.6/1;border-radius:18px;padding:28px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(circle at 85% 20%,#7d8a6f 0,transparent 45%),linear-gradient(135deg,#3F4A3C,#262A24);box-shadow:0 30px 60px -30px rgba(38,42,36,.7);display:flex;flex-direction:column;justify-content:space-between}
+.card:before{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(232,211,181,.35)}
+.card .t{font-family:'Cormorant Garamond';font-style:italic;font-size:1.6rem;color:#E8D3B5}
+.card .to{font-size:.85rem;opacity:.75}
+.card .nm{font-family:'Cormorant Garamond';font-size:2rem;line-height:1.1}
+.card .msg{font-size:.95rem;opacity:.9;max-width:22em;min-height:1.6em}
+.card .val{font-size:1.6rem;font-weight:700;color:#E8D3B5}
+.card .code{font-size:.78rem;letter-spacing:.15em;opacity:.7}
+
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.reviews blockquote{background:#fff;border-radius:12px;padding:22px;border:1px solid var(--line)}
+.reviews blockquote p{font-family:'Cormorant Garamond';font-size:1.3rem;line-height:1.35}
+.reviews cite{display:block;margin-top:12px;font-style:normal;font-size:.9rem;color:#6b6f63}
+
+.book{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.book form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.book form label{font-weight:700;font-size:.92rem;display:grid;gap:6px}
+.book .full{grid-column:1/-1}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{font:inherit;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.slots button[aria-pressed=true]{border-color:var(--moss);background:var(--moss);color:#fff}
+.slots button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.ok{display:none;background:#EAF1E4;border:1px solid #b7c9a8;padding:16px;border-radius:10px;margin-top:14px}
+.info p{margin-top:10px}
+
+footer{background:var(--ink);color:#d9d6cc;padding:44px 0;font-size:.95rem}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+footer .logo{color:#E8D3B5}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .menu{position:fixed;inset:70px 0 auto 0;background:var(--cream);flex-direction:column;padding:20px;gap:16px;display:none;border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .builder,.gift-grid,.book{grid-template-columns:1fr}
+  .sum{position:static}
+  .rooms,.reviews{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  section{padding:56px 0}
+  .book form{grid-template-columns:1fr}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:60}
+  .callbar a{padding:14px;text-align:center;font-weight:700;text-decoration:none;color:#fff;background:var(--moss)}
+  .callbar a+a{background:var(--clay)}
+  body{padding-bottom:52px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
+</style>
+<link rel="stylesheet" href="../assets/chan-trang.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="32" rx="13" ry="5" fill="#56644F"/><ellipse cx="20" cy="23.5" rx="9.5" ry="4.4" fill="#B9805A"/><ellipse cx="20" cy="16.2" rx="6.2" ry="3.3" fill="#E8D3B5"/><path d="M20.5 12.6c0-5.2 4-8.6 9.6-8.6 0 5.2-4 8.6-9.6 8.6Z" fill="#8EA07F"/></svg><span>Lặng Spa</span></a>
+    <ul class="menu">
+      <li><a href="#lieu-trinh">Liệu trình</a></li>
+      <li><a href="#khong-gian">Không gian</a></li>
+      <li><a href="#qua-tang">Thẻ quà tặng</a></li>
+      <li><a class="btn btn-fill" href="#dat-lich">Đặt lịch</a></li>
+    </ul>
+    <button class="burger" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1600&q=72" alt="Phòng massage ánh sáng dịu tại Lặng Spa">
+  <div class="wrap">
+    <h1>Chín mươi phút <i>chỉ dành cho bạn.</i></h1>
+    <p>Massage body, chăm sóc da mặt và gội đầu dưỡng sinh trong không gian yên tĩnh. Tự chọn liệu trình, biết trước giá và thời gian.</p>
+    <div class="hero-cta"><a class="btn btn-fill" href="#lieu-trinh">Tự chọn liệu trình</a><a class="btn btn-line" href="#qua-tang">Tặng thẻ quà</a></div>
+  </div>
+</section>
+
+<section id="lieu-trinh">
+  <div class="wrap">
+    <p class="kick">TỰ CHỌN LIỆU TRÌNH</p>
+    <h2>Chọn những gì bạn cần hôm nay</h2>
+    <p style="max-width:38em;margin-top:10px">Tick các dịch vụ, bên phải tự cộng tiền và thời gian. Chọn từ 2 dịch vụ được giảm 10%.</p>
+    <div class="builder">
+      <div class="svc" id="svc"></div>
+      <aside class="sum" aria-live="polite">
+        <h3>Liệu trình của bạn</h3>
+        <ul id="picked"><li style="border:0;opacity:.7">Chưa chọn dịch vụ nào</li></ul>
+        <div class="tot"><span id="dur">0 phút</span><b id="total">0đ</b></div>
+        <p class="note" id="disc"></p>
+        <a class="btn" href="#dat-lich" id="toBook">Đặt lịch liệu trình này</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="khong-gian" style="background:#fff">
+  <div class="wrap">
+    <p class="kick">KHÔNG GIAN</p>
+    <h2>Ít người, nhiều yên tĩnh</h2>
+    <div class="rooms">
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700&q=70" alt="Đá nóng và tinh dầu"><figcaption><b>Phòng đá nóng</b>Massage đá bazan, tinh dầu sả chanh.</figcaption></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700&q=70" alt="Chăm sóc da mặt"><figcaption><b>Phòng chăm sóc da</b>Soi da trước khi làm, chọn sản phẩm theo da.</figcaption></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=700&q=70" alt="Khu thư giãn"><figcaption><b>Khu thư giãn</b>Trà gừng, ghế nằm, nghỉ 15 phút sau liệu trình.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="qua-tang" class="gift">
+  <div class="wrap">
+    <p class="kick">THẺ QUÀ TẶNG</p>
+    <h2>Tặng một buổi nghỉ ngơi</h2>
+    <div class="gift-grid">
+      <form id="giftForm">
+        <label>Người nhận<input type="text" id="gTo" placeholder="vd Mẹ yêu" maxlength="28"></label>
+        <label>Lời chúc<textarea id="gMsg" rows="2" maxlength="90" placeholder="vd Chúc mẹ có một ngày thật thư thái"></textarea></label>
+        <div><b style="font-size:.92rem">Mệnh giá</b><div class="amounts" id="amt" style="margin-top:6px">
+          <button type="button" data-v="500000" aria-pressed="false">500K</button>
+          <button type="button" data-v="1000000" aria-pressed="true">1 triệu</button>
+          <button type="button" data-v="2000000" aria-pressed="false">2 triệu</button>
+        </div></div>
+        <button class="btn btn-fill" type="submit">Mua thẻ quà tặng</button>
+        <p class="ok" id="giftOk"></p>
+      </form>
+      <div class="card" aria-label="Xem trước thẻ quà tặng">
+        <div><div class="t">Lặng Spa · Gift card</div></div>
+        <div><div class="to">Gửi tặng</div><div class="nm" id="cTo">Người bạn thương</div><div class="msg" id="cMsg">Chúc bạn một ngày thật thư thái.</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:end"><div class="val" id="cVal">1.000.000đ</div><div class="code">HẠN 6 THÁNG</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kick">KHÁCH NÓI GÌ</p>
+    <h2>Quay lại vì cảm giác nhẹ người</h2>
+    <div class="reviews">
+      <blockquote><p>“Kỹ thuật viên hỏi kỹ chỗ đau trước khi làm, bấm huyệt vai gáy rất đã.”</p><cite>Chị Thu · Massage body 90 phút</cite></blockquote>
+      <blockquote><p>“Biết trước giá trên web nên không bị mời thêm gói. Da mặt sạch, không đỏ.”</p><cite>Bạn Ngọc · Chăm sóc da mặt</cite></blockquote>
+      <blockquote><p>“Mua thẻ quà tặng cho mẹ, mẹ đi về khen mãi phần gội đầu dưỡng sinh.”</p><cite>Anh Huy · Thẻ quà tặng 1 triệu</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="dat-lich" style="background:#fff">
+  <div class="wrap book">
+    <div class="info">
+      <p class="kick">ĐẶT LỊCH</p>
+      <h2>Giữ chỗ trước, đến là được phục vụ</h2>
+      <p>Chọn ngày giờ còn trống. Lặng Spa gọi xác nhận trong 15 phút.</p>
+      <p><b>Địa chỉ:</b> 25 Trần Phú, Hải Châu, Đà Nẵng</p>
+      <p><b>Giờ mở cửa:</b> 9:00 – 22:00 mỗi ngày</p>
+      <p><b>Hotline:</b> 0905 123 456</p>
+    </div>
+    <form id="bookForm">
+      <label class="full">Liệu trình<input type="text" id="bSvc" placeholder="Chọn ở phần Tự chọn liệu trình, hoặc ghi vào đây" readonly></label>
+      <label>Ngày<input type="date" id="bDate" required></label>
+      <label>Số người<select id="bPax"><option>1 người</option><option>2 người</option><option>3 người</option></select></label>
+      <div class="full"><b style="font-size:.92rem">Giờ còn trống</b><div class="slots" id="slots" style="margin-top:6px"></div></div>
+      <label>Họ tên<input type="text" required placeholder="Nguyễn Minh Anh"></label>
+      <label>Số điện thoại<input type="tel" required pattern="0[0-9]{9}" placeholder="09xx xxx xxx"></label>
+      <button class="btn btn-fill full" type="submit">Đặt lịch</button>
+      <p class="ok full" id="bookOk"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft" style="--ft-ac:#E8D3B5">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="32" rx="13" ry="5" fill="#56644F"/><ellipse cx="20" cy="23.5" rx="9.5" ry="4.4" fill="#B9805A"/><ellipse cx="20" cy="16.2" rx="6.2" ry="3.3" fill="#E8D3B5"/><path d="M20.5 12.6c0-5.2 4-8.6 9.6-8.6 0 5.2-4 8.6-9.6 8.6Z" fill="#8EA07F"/></svg><span>Lặng Spa</span></a>
+      <p>Nghỉ ngơi đúng nghĩa giữa phố.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="instagram" aria-label="Instagram"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a></div>
+    </div>
+    <div><h4>Về chúng tôi</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#dat-lich">Liên hệ</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li></ul></div>
+    <div><h4>Chính sách</h4><ul><li><a href="#" data-cs="huy-lich">Đổi, hủy lịch hẹn</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán, thẻ quà tặng</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>25 Trần Phú, Hải Châu, Đà Nẵng</li><li><a href="tel:0905123456">0905 123 456</a></li><li>9:00 – 22:00 mỗi ngày</li></ul></div>
+  </div>
+  <div class="wrap ft-copy"><span>© 2026 Lặng Spa</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
+<div class="callbar"><a href="tel:0905123456">Gọi ngay</a><a href="#dat-lich">Đặt lịch</a></div>
+
+<script>
+const vnd=n=>n.toLocaleString('vi-VN')+'đ';
+const SV=[
+ ['Massage body đá nóng','Toàn thân, đá bazan, tinh dầu',90,450000],
+ ['Bấm huyệt vai gáy','Cho dân văn phòng ngồi lâu',45,250000],
+ ['Chăm sóc da mặt cơ bản','Làm sạch sâu, đắp mặt nạ',60,320000],
+ ['Gội đầu dưỡng sinh','Thảo dược, massage đầu cổ',50,180000],
+ ['Ngâm chân thảo dược','Muối khoáng, gừng, ngải cứu',30,120000],
+ ['Tẩy tế bào chết body','Muối biển, bơ hạt mỡ',40,280000]];
+const box=document.getElementById('svc');
+box.innerHTML=SV.map(([n,d,m,p],i)=>`<label><input type="checkbox" value="${i}"><span><b>${n}</b><small>${d}</small></span><span class="pr">${vnd(p)}<span>${m} phút</span></span></label>`).join('');
+let chosen='';
+box.onchange=()=>{
+ const s=[...box.querySelectorAll('input:checked')].map(x=>SV[x.value]);
+ const sub=s.reduce((a,x)=>a+x[3],0),min=s.reduce((a,x)=>a+x[2],0),off=s.length>=2?Math.round(sub*.1/1000)*1000:0;
+ document.getElementById('picked').innerHTML=s.length?s.map(x=>`<li><span>${x[0]}</span><span>${vnd(x[3])}</span></li>`).join(''):'<li style="border:0;opacity:.7">Chưa chọn dịch vụ nào</li>';
+ document.getElementById('dur').textContent=(min>=60?Math.floor(min/60)+' giờ '+(min%60?min%60+' phút':''):min+' phút');
+ document.getElementById('total').textContent=vnd(sub-off);
+ document.getElementById('disc').textContent=off?`Đã giảm 10%: -${vnd(off)}`:(s.length===1?'Chọn thêm 1 dịch vụ để được giảm 10%':'');
+ chosen=s.map(x=>x[0]).join(' + ');
+ document.getElementById('bSvc').value=chosen?`${chosen} (${vnd(sub-off)})`:'';
+};
+// thẻ quà tặng: xem trước ngay khi gõ
+let gv=1000000;
+const sync=()=>{document.getElementById('cTo').textContent=document.getElementById('gTo').value||'Người bạn thương';
+ document.getElementById('cMsg').textContent=document.getElementById('gMsg').value||'Chúc bạn một ngày thật thư thái.';
+ document.getElementById('cVal').textContent=vnd(gv)};
+['gTo','gMsg'].forEach(id=>document.getElementById(id).oninput=sync);
+document.getElementById('amt').onclick=e=>{const b=e.target.closest('button');if(!b)return;gv=+b.dataset.v;
+ document.querySelectorAll('#amt button').forEach(x=>x.setAttribute('aria-pressed',x===b));sync()};
+document.getElementById('giftForm').onsubmit=e=>{e.preventDefault();const o=document.getElementById('giftOk');o.style.display='block';
+ o.textContent=`Đã ghi nhận thẻ ${vnd(gv)} cho ${document.getElementById('gTo').value||'người nhận'}. Lặng Spa gọi lại để gửi thẻ qua Zalo. (Bản mẫu, chưa gửi đi đâu)`};
+// giờ trống: vài giờ đã kín cho giống thật
+const d=document.getElementById('bDate');d.min=new Date().toISOString().slice(0,10);d.value=d.min;
+const slots=document.getElementById('slots');
+const draw=()=>{const seed=new Date(d.value).getDate();
+ slots.innerHTML=['9:00','10:30','13:00','14:30','16:00','17:30','19:00','20:30'].map((t,i)=>`<button type="button" aria-pressed="false" ${(i*7+seed)%5===0?'disabled':''}>${t}</button>`).join('')};
+draw();d.onchange=draw;
+slots.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;slots.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+document.getElementById('bookForm').onsubmit=e=>{e.preventDefault();const t=slots.querySelector('[aria-pressed=true]');const o=document.getElementById('bookOk');o.style.display='block';
+ o.textContent=t?`Đã giữ chỗ ${t.textContent} ngày ${d.value.split('-').reverse().join('/')}. Mã lịch hẹn: LS${Math.floor(1000+Math.random()*9000)}. (Bản mẫu, chưa gửi đi đâu)`:'Mời bạn chọn một giờ còn trống.'};
+const burger=document.querySelector('.burger'),menu=document.querySelector('.menu');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+menu.onclick=e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}};
+</script>
+<script src="../assets/chan-trang.js" defer></script>
+</body>
+</html>

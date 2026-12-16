@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phòng khám Đa khoa An Tâm – Đặt lịch khám online</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%230E7C7B%22%2F%3E%3Cpath%20d%3D%22M16.8%209h6.4v7.8H31v6.4h-7.8V31h-6.4v-7.8H9v-6.4h7.8z%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2231.5%22%20cy%3D%2231.5%22%20r%3D%224.2%22%20fill%3D%22%23F6C453%22%2F%3E%3C%2Fsvg%3E">
 <link rel="canonical" href="https://mitsoft.com.vn/mau-web/phong-kham/">
 <!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
 <script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/phong-kham/"+location.hash)</script>
@@ -156,13 +157,15 @@ footer h4{color:#fff;margin-bottom:8px;font-weight:500}
 }
 @media (max-width:480px){.r2{grid-template-columns:1fr}.quick{flex-direction:column}.logo small{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
 </style>
+<link rel="stylesheet" href="../assets/chan-trang.css">
 </head>
 <body>
 <div class="emerg">Cấp cứu khẩn cấp? Gọi ngay <a href="tel:115">115</a> hoặc đường dây phòng khám <a href="tel:0283999111">028 3999 111</a></div>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#"><i>+</i><span>An Tâm<small>Phòng khám Đa khoa</small></span></a>
+    <a class="logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0E7C7B"/><path d="M16.8 9h6.4v7.8H31v6.4h-7.8V31h-6.4v-7.8H9v-6.4h7.8z" fill="#fff"/><circle cx="31.5" cy="31.5" r="4.2" fill="#F6C453"/></svg><span>An Tâm<small>Phòng khám Đa khoa</small></span></a>
     <nav><a href="#chuyen-khoa">Chuyên khoa</a><a href="#bac-si">Bác sĩ</a><a href="#bang-gia">Bảng giá</a><a href="#hoi-dap">Hỏi đáp</a></nav>
     <a class="btn" href="#dat-lich">Đặt lịch khám</a>
   </div>
@@ -251,11 +254,17 @@ footer h4{color:#fff;margin-bottom:8px;font-weight:500}
 </main>
 
 <footer>
-  <div class="wrap fg">
-    <div><h4>Phòng khám Đa khoa An Tâm</h4><p>215 Hoàng Văn Thụ, Phường 8, Quận Phú Nhuận, TP.HCM<br>Giấy phép hoạt động số 01234/HCM-GPHĐ (mẫu)</p></div>
-    <div><h4>Giờ làm việc</h4><p>Thứ Hai – Thứ Bảy: 7:00 – 20:00<br>Chủ nhật: 7:00 – 12:00</p></div>
-    <div><h4>Liên hệ</h4><p>028 3999 111<br>Zalo OA: Phòng khám An Tâm</p></div>
+  <div class="wrap ft" style="--ft-ac:#F6C453">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0E7C7B"/><path d="M16.8 9h6.4v7.8H31v6.4h-7.8V31h-6.4v-7.8H9v-6.4h7.8z" fill="#fff"/><circle cx="31.5" cy="31.5" r="4.2" fill="#F6C453"/></svg><span>Phòng khám An Tâm</span></a>
+      <p>Phòng khám đa khoa, khám nhanh, tận tâm.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a><a href="#" data-mxh="youtube" aria-label="YouTube"></a></div>
+    </div>
+    <div><h4>Về chúng tôi</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#dat-lich">Liên hệ</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li></ul></div>
+    <div><h4>Chính sách</h4><ul><li><a href="#" data-cs="quy-dinh">Quy định khám bệnh</a></li><li><a href="#" data-cs="huy-lich">Đổi, hủy lịch khám</a></li><li><a href="#" data-cs="bao-mat">Bảo mật thông tin</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>215 Hoàng Văn Thụ, Phú Nhuận, TP.HCM</li><li><a href="tel:0283999111">028 3999 111</a></li><li>T2 – T7: 7:00 – 20:00 · CN: 7:00 – 12:00</li></ul></div>
   </div>
+  <div class="wrap ft-copy"><span>© 2026 Phòng khám An Tâm</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
 </footer>
 <a class="btn mfab" href="#dat-lich">Đặt lịch khám</a>
 
@@ -342,5 +351,6 @@ render();
 document.getElementById('wait').textContent=(6+new Date().getMinutes()%9)+' phút';
 (function(){for(let d=0;d<7;d++){let i=0;for(const ts of Object.values(SLOTS))for(const t of ts){if(!busy(d,t,i++)){document.getElementById('nextSlot').textContent=(d===0?'hôm nay ':d===1?'ngày mai ':W[days[d].getDay()]+' ')+t;return}}}})();
 </script>
+<script src="../assets/chan-trang.js" defer></script>
 </body>
 </html>

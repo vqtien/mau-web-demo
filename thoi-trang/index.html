@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nắng Store – Thời trang nữ công sở và dạo phố</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20stroke%3D%22%23E86F5A%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M20%204.5v5M8.6%209.4l3.4%203.6M31.4%209.4%2028%2013M3.5%2021.5h5M31.5%2021.5h5%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M10.5%2028.5a9.5%209.5%200%200%201%2019%200z%22%20fill%3D%22%23E86F5A%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2230.5%22%20width%3D%2230%22%20height%3D%223.4%22%20rx%3D%221.7%22%20fill%3D%22%23E86F5A%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mitsoft.com.vn/mau-web/thoi-trang/">
+<!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/thoi-trang/"+location.hash)</script>
+<meta name="description" content="Nắng Store: váy, áo, quần nữ công sở và dạo phố. Gợi ý size theo chiều cao cân nặng, đổi màu xem ngay, giỏ hàng, đổi size trong 7 ngày.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B1F3B;--butter:#F6E7A6;--paper:#FBFAF6;--rose:#E86F5A;--ink:#1B1F3B;--line:#E7E3D8;--soft:#5d6078}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.05}
+h2{font-size:clamp(1.9rem,4.4vw,3rem)}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+section{padding:72px 0}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.85em 1.5em;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--navy);cursor:pointer;border-radius:0}
+.btn-fill{background:var(--navy);color:#fff}
+.btn-line{background:transparent;color:var(--navy)}
+
+.top{background:var(--navy);color:var(--butter);text-align:center;font-size:.85rem;padding:8px;font-weight:500}
+header{position:sticky;top:0;z-index:50;background:rgba(251,250,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;text-decoration:none;letter-spacing:-.02em}
+.logo i{color:var(--rose)}
+.menu{display:flex;gap:26px;list-style:none}
+.menu a{text-decoration:none;font-weight:500}
+.cartbtn{position:relative;background:none;border:2px solid var(--navy);padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.cartbtn b{position:absolute;top:-10px;right:-10px;background:var(--rose);color:#fff;border-radius:999px;min-width:22px;height:22px;font-size:.75rem;display:grid;place-items:center}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:620px;padding:0}
+.hero-txt{background:var(--butter);padding:64px 6%;display:flex;flex-direction:column;justify-content:center}
+.hero-txt small{font-weight:700;letter-spacing:.12em;font-size:.8rem}
+.hero h1{font-size:clamp(2.8rem,6.5vw,5.6rem);margin:14px 0}
+.hero h1 i{color:var(--rose)}
+.hero p{max-width:28em;margin-bottom:26px;font-size:1.05rem}
+.hero-img{position:relative;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img span{position:absolute;left:20px;bottom:20px;background:#fff;padding:10px 16px;font-weight:700}
+
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.cats button{font:inherit;padding:8px 18px;border:2px solid var(--navy);background:transparent;cursor:pointer;font-weight:700}
+.cats button[aria-pressed=true]{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.p{display:flex;flex-direction:column}
+.p .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:#eee}
+.p .ph img{width:100%;height:100%;object-fit:cover;transition:filter .3s}
+.p .tag{position:absolute;top:10px;left:10px;background:var(--rose);color:#fff;font-size:.75rem;font-weight:700;padding:3px 8px}
+.p h3{font-family:'Be Vietnam Pro';font-size:1rem;font-weight:500;margin-top:10px}
+.p .pr{font-weight:700}
+.p .pr s{color:var(--soft);font-weight:400;margin-left:6px;font-size:.9rem}
+.sw{display:flex;gap:6px;margin:8px 0}
+.sw button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--line);cursor:pointer}
+.sw button[aria-pressed=true]{outline:2px solid var(--navy)}
+.sizes{display:flex;gap:6px;margin-bottom:10px}
+.sizes button{font:inherit;font-size:.85rem;width:38px;height:32px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.sizes button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.p .add{margin-top:auto}
+
+/* gợi ý size */
+.fit{background:var(--navy);color:#fff}
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.fit h2{color:var(--butter)}
+.fit p{opacity:.85;margin:10px 0 0}
+.range{display:grid;gap:22px;margin-top:6px}
+.range label{display:grid;gap:8px;font-weight:700}
+.range output{color:var(--butter)}
+input[type=range]{width:100%;accent-color:var(--butter)}
+.result{border:2px solid var(--butter);padding:28px;text-align:center}
+.result .big{font-family:'Playfair Display';font-size:6rem;line-height:1;color:var(--butter)}
+.result p{opacity:.85}
+.chart{width:100%;margin-top:18px;border-collapse:collapse;font-size:.9rem}
+.chart th,.chart td{border:1px solid rgba(255,255,255,.2);padding:6px}
+.chart tr.on td{background:var(--butter);color:var(--navy);font-weight:700}
+
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.perks div{border:2px solid var(--navy);padding:22px}
+.perks b{font-family:'Playfair Display';font-size:1.4rem;display:block;margin-bottom:6px}
+
+.look{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.look img{aspect-ratio:1/1;object-fit:cover;width:100%}
+
+/* giỏ hàng */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(400px,100%);background:#fff;z-index:80;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.15)}
+.drawer.open{transform:none}
+.drawer header{position:static;display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
+.drawer header button{background:none;border:0;font-size:1.6rem;cursor:pointer;width:44px;height:44px}
+.items{flex:1;overflow:auto;padding:0 20px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:84px;object-fit:cover}
+.it small{color:var(--soft)}
+.it button{background:none;border:0;color:var(--rose);cursor:pointer;font:inherit}
+.drawer .foot2{padding:20px;border-top:1px solid var(--line)}
+.drawer .foot2 .row{display:flex;justify-content:space-between;margin-bottom:6px}
+.drawer .note{font-size:.85rem;color:var(--soft)}
+.veil{position:fixed;inset:0;background:rgba(27,31,59,.4);z-index:70;display:none}
+.veil.open{display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;z-index:90;display:none}
+
+footer{background:var(--navy);color:#cfd0dd;padding:44px 0;font-size:.95rem}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+footer .logo{color:#fff}
+
+@media (max-width:960px){
+  .menu{display:none}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero,.fit-grid{grid-template-columns:1fr}
+  .hero-img{height:420px}
+  .perks,.foot{grid-template-columns:1fr}
+}
+@media (max-width:420px){.grid{gap:14px}.sizes button{width:32px}}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
+</style>
+<link rel="stylesheet" href="../assets/chan-trang.css">
+</head>
+<body>
+<div class="top">Miễn phí giao hàng đơn từ 499K · Đổi size trong 7 ngày</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#E86F5A" stroke-width="3" stroke-linecap="round"><path d="M20 4.5v5M8.6 9.4l3.4 3.6M31.4 9.4 28 13M3.5 21.5h5M31.5 21.5h5"/></g><path d="M10.5 28.5a9.5 9.5 0 0 1 19 0z" fill="#E86F5A"/><rect x="5" y="30.5" width="30" height="3.4" rx="1.7" fill="#E86F5A"/></svg><span>Nắng<i>.</i></span></a>
+    <ul class="menu">
+      <li><a href="#san-pham">Sản phẩm</a></li>
+      <li><a href="#chon-size">Chọn size</a></li>
+      <li><a href="#phoi-do">Phối đồ</a></li>
+    </ul>
+    <button class="cartbtn" id="openCart" aria-label="Mở giỏ hàng">Giỏ hàng <b id="cnt">0</b></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-txt">
+    <small>BỘ SƯU TẬP MÙA NẮNG</small>
+    <h1>Mặc đẹp đi làm, <i>thoải mái</i> cả ngày.</h1>
+    <p>Váy, áo, quần nữ may vải mát, form chuẩn người Việt. Không chắc size? Nhập chiều cao cân nặng, Nắng gợi ý cho bạn.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-fill" href="#san-pham">Mua ngay</a><a class="btn btn-line" href="#chon-size">Gợi ý size</a></div>
+  </div>
+  <div class="hero-img"><img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=1100&q=72" alt="Người mẫu mặc đầm hoa đỏ bộ sưu tập mùa nắng"><span>Mới: 24 mẫu</span></div>
+</section>
+
+<section id="san-pham">
+  <div class="wrap">
+    <h2>Bán chạy tuần này</h2>
+    <div class="cats" id="cats">
+      <button data-c="all" aria-pressed="true">Tất cả</button>
+      <button data-c="vay" aria-pressed="false">Váy đầm</button>
+      <button data-c="ao" aria-pressed="false">Áo</button>
+      <button data-c="quan" aria-pressed="false">Quần</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="chon-size" class="fit">
+  <div class="wrap fit-grid">
+    <div>
+      <h2>Không biết mặc size gì?</h2>
+      <p>Kéo thanh trượt theo số đo của bạn. Size gợi ý theo bảng size của Nắng, dùng được cho mọi sản phẩm trên web.</p>
+      <div class="range" style="margin-top:26px">
+        <label>Chiều cao: <output id="hv">158 cm</output><input type="range" id="h" min="145" max="175" value="158"></label>
+        <label>Cân nặng: <output id="wv">50 kg</output><input type="range" id="w" min="38" max="75" value="50"></label>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Size gợi ý cho bạn</p>
+      <div class="big" id="size">M</div>
+      <p id="sizeNote">Vừa người, không bó.</p>
+      <table class="chart"><thead><tr><th>Size</th><th>Cân nặng</th><th>Vòng eo</th></tr></thead>
+        <tbody id="chart"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap perks">
+    <div><b>Đổi size 7 ngày</b>Còn tem mác là đổi, Nắng chịu phí ship đổi lần đầu.</div>
+    <div><b>Kiểm hàng rồi trả tiền</b>Mở gói xem trước khi thanh toán cho shipper.</div>
+    <div><b>Tư vấn qua Zalo</b>Gửi ảnh dáng người, Nắng phối đồ gợi ý miễn phí.</div>
+  </div>
+</section>
+
+<section id="phoi-do" style="padding-top:0">
+  <div class="wrap">
+    <h2>Khách mặc đồ Nắng</h2>
+    <div class="look">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600&h=600&fit=crop&q=70" alt="Khách phối áo sơ mi và chân váy">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=600&h=600&fit=crop&q=70" alt="Khách mặc đầm đi dạo phố">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&h=600&fit=crop&q=70" alt="Góc trưng bày tại cửa hàng">
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Giỏ hàng">
+  <header><h3>Giỏ hàng</h3><button id="closeCart" aria-label="Đóng giỏ hàng">×</button></header>
+  <div class="items" id="items"></div>
+  <div class="foot2">
+    <div class="row"><span>Tạm tính</span><b id="sub">0đ</b></div>
+    <div class="row"><span>Giao hàng</span><span id="ship">30.000đ</span></div>
+    <p class="note" id="freeNote"></p>
+    <button class="btn btn-fill" style="width:100%;margin-top:12px" id="checkout">Đặt hàng</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<footer>
+  <div class="wrap ft" style="--ft-ac:#F6E7A6">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#E86F5A" stroke-width="3" stroke-linecap="round"><path d="M20 4.5v5M8.6 9.4l3.4 3.6M31.4 9.4 28 13M3.5 21.5h5M31.5 21.5h5"/></g><path d="M10.5 28.5a9.5 9.5 0 0 1 19 0z" fill="#E86F5A"/><rect x="5" y="30.5" width="30" height="3.4" rx="1.7" fill="#E86F5A"/></svg><span>Nắng.</span></a>
+      <p>Thời trang nữ công sở và dạo phố.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="instagram" aria-label="Instagram"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="shopee" aria-label="Shopee"></a></div>
+    </div>
+    <div><h4>Về chúng tôi</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#chon-size">Liên hệ</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li></ul></div>
+    <div><h4>Chính sách</h4><ul><li><a href="#" data-cs="doi-tra">Đổi size 7 ngày</a></li><li><a href="#" data-cs="van-chuyen">Giao hàng</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>88 Lê Lợi, Q.1, TP.HCM</li><li><a href="tel:0938456789">0938 456 789</a></li><li>9:00 – 22:00 mỗi ngày</li></ul></div>
+  </div>
+  <div class="wrap ft-copy"><span>© 2026 Nắng.</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
+
+<script>
+const vnd=n=>n.toLocaleString('vi-VN')+'đ';
+const U=id=>`https://images.unsplash.com/photo-${id}?w=500&h=667&fit=crop&q=70`;
+// [tên, nhóm, giá, giá cũ, ảnh, tag, màu: [tên, mã, độ xoay màu ảnh]]
+const P=[
+ ['Đầm hoa cổ chéo','vay',459000,559000,'1496747611176-843222e1e57c','-18%',[['Hoa đỏ','#d9b9ae',0],['Hoa xanh','#a9bfd6',190]]],
+ ['Áo sơ mi thêu hoa','ao',329000,0,'1564257631407-4deb1f99d992','Mới',[['Trắng','#f4f1ea',0]]],
+ ['Quần jean ống suông','quan',449000,0,'1604176354204-9268737828e4','',[['Xanh nhạt','#8fb0d4',0],['Xanh đậm','#2f4a73',0]]],
+ ['Áo khoác bomber','ao',599000,699000,'1591047139829-d91aecb6caea','-14%',[['Nâu đất','#a86d4f',0],['Xanh rêu','#6f7f55',70]]],
+ ['Váy maxi xòe','vay',519000,0,'1595777457583-95e059d581b8','Bán chạy',[['Đỏ','#d22f2f',0],['Xanh lá','#3f8a5a',140],['Tím','#7a4fa8',270]]],
+ ['Áo thun in hình','ao',159000,0,'1503342217505-b0a15ec3261c','',[['Đen','#222',0]]],
+ ['Chân váy xòe','vay',279000,329000,'1583496661160-fb5886a0aaaa','-15%',[['Đen','#222',0]]],
+ ['Đầm hai dây lụa','vay',489000,0,'1539008835657-9e8e9680c956','',[['Xanh nhạt','#a9c4e6',0],['Hồng','#e8b3c4',300]]]];
+const SZ=['S','M','L','XL'];
+const grid=document.getElementById('grid');
+grid.innerHTML=P.map(([n,c,p,o,img,tag,cl],i)=>`<article class="p" data-c="${c}" data-i="${i}">
+ <div class="ph">${tag?`<span class="tag">${tag}</span>`:''}<img loading="lazy" src="${U(img)}" alt="${n}"></div>
+ <h3>${n}</h3><div class="pr">${vnd(p)}${o?`<s>${vnd(o)}</s>`:''}</div>
+ <div class="sw" aria-label="Chọn màu">${cl.map(([cn,hex,hue],k)=>`<button style="background:${hex}" data-hue="${hue}" title="${cn}" aria-label="Màu ${cn}" aria-pressed="${k===0}"></button>`).join('')}</div>
+ <div class="sizes" aria-label="Chọn size">${SZ.map((s,k)=>`<button aria-pressed="${k===1}">${s}</button>`).join('')}</div>
+ <button class="btn btn-fill add">Thêm vào giỏ</button></article>`).join('');
+const cart=[];
+grid.onclick=e=>{const card=e.target.closest('.p');if(!card)return;const b=e.target.closest('button');if(!b)return;
+ if(b.parentElement.classList.contains('sw')){b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  card.querySelector('.ph img').style.filter=+b.dataset.hue?`hue-rotate(${b.dataset.hue}deg) saturate(1.1)`:'';return}
+ if(b.parentElement.classList.contains('sizes')){b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(b.classList.contains('add')){const p=P[card.dataset.i];
+  const color=card.querySelector('.sw [aria-pressed=true]').title,size=card.querySelector('.sizes [aria-pressed=true]').textContent;
+  const same=cart.find(x=>x.n===p[0]&&x.color===color&&x.size===size);same?same.q++:cart.push({n:p[0],price:p[2],img:p[4],color,size,q:1});
+  draw();toast(`Đã thêm ${p[0]} (${color}, size ${size})`)}};
+document.getElementById('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ grid.querySelectorAll('.p').forEach(c=>c.style.display=b.dataset.c==='all'||c.dataset.c===b.dataset.c?'':'none')};
+function draw(){
+ const q=cart.reduce((a,x)=>a+x.q,0),sub=cart.reduce((a,x)=>a+x.q*x.price,0),free=sub>=499000;
+ document.getElementById('cnt').textContent=q;
+ document.getElementById('items').innerHTML=cart.length?cart.map((x,i)=>`<div class="it"><img src="${U(x.img)}" alt=""><div>${x.n}<br><small>${x.color} · Size ${x.size} · SL ${x.q}</small><br><b>${vnd(x.price*x.q)}</b></div><button data-r="${i}">Xóa</button></div>`).join(''):'<p style="padding:20px 0;color:var(--soft)">Giỏ hàng đang trống.</p>';
+ document.getElementById('sub').textContent=vnd(sub);
+ document.getElementById('ship').textContent=free||!sub?'Miễn phí':'30.000đ';
+ document.getElementById('freeNote').textContent=sub&&!free?`Mua thêm ${vnd(499000-sub)} để được miễn phí giao hàng.`:'';
+}
+document.getElementById('items').onclick=e=>{const r=e.target.dataset.r;if(r!==undefined){cart.splice(r,1);draw()}};
+const dr=document.getElementById('drawer'),veil=document.getElementById('veil');
+const open=o=>{dr.classList.toggle('open',o);veil.classList.toggle('open',o)};
+document.getElementById('openCart').onclick=()=>open(true);
+document.getElementById('closeCart').onclick=veil.onclick=()=>open(false);
+document.getElementById('checkout').onclick=()=>{if(!cart.length)return toast('Giỏ hàng đang trống.');
+ cart.length=0;draw();open(false);toast('Đã nhận đơn. Nắng gọi xác nhận trong 15 phút. (Bản mẫu, chưa gửi đi đâu)')};
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)}
+draw();
+// gợi ý size theo cân nặng, chỉnh theo chiều cao
+const CH=[['S','38 – 45 kg','62 – 66 cm'],['M','46 – 52 kg','67 – 71 cm'],['L','53 – 60 kg','72 – 76 cm'],['XL','61 – 70 kg','77 – 82 cm']];
+const h=document.getElementById('h'),w=document.getElementById('w');
+function fit(){const H=+h.value,W=+w.value;document.getElementById('hv').textContent=H+' cm';document.getElementById('wv').textContent=W+' kg';
+ let i=W<=45?0:W<=52?1:W<=60?2:3;if(H>=168&&i<3)i++;
+ document.getElementById('size').textContent=W>70?'XL+':CH[i][0];
+ document.getElementById('sizeNote').textContent=W>70?'Nhắn Zalo để Nắng tư vấn mẫu form rộng.':H>=168?'Bạn cao: lên 1 size cho đủ dài tay, dài váy.':'Vừa người, không bó.';
+ document.getElementById('chart').innerHTML=CH.map((r,k)=>`<tr class="${k===i&&W<=70?'on':''}">${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}
+h.oninput=w.oninput=fit;fit();
+</script>
+<script src="../assets/chan-trang.js" defer></script>
+</body>
+</html>

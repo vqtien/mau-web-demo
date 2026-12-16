@@ -1,0 +1,28 @@
+/* Chân trang chung cho các mẫu: logo, mạng xã hội, liên kết, chính sách. Màu nền/chữ lấy theo footer của từng mẫu; màu nhấn qua --ft-ac. */
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:28px;text-align:left;line-height:1.6}
+.ft h4{color:#fff;font-size:1rem;margin:0 0 12px;font-weight:700;letter-spacing:.02em}
+.ft ul{list-style:none;margin:0;padding:0}
+.ft li{padding:4px 0}
+.ft a{color:inherit;text-decoration:none}
+.ft a:hover{color:var(--ft-ac,#fff);text-decoration:underline;text-underline-offset:3px}
+.ft-logo{display:inline-flex;align-items:center;gap:10px;color:#fff;font-size:1.35rem;font-weight:700;line-height:1.1}
+.ft-logo:hover{text-decoration:none!important}
+.ft-logo svg{width:42px;height:42px;flex:none}
+.ft-brand p{margin:12px 0 16px;max-width:22em;opacity:.85}
+.ft-mxh{display:flex;gap:10px;flex-wrap:wrap}
+.ft .ft-mxh a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;transition:background .2s,color .2s}
+.ft .ft-mxh a:hover{background:var(--ft-ac,#fff);color:#111}
+.ft-mxh svg{width:20px;height:20px}
+.ft-copy{border-top:1px solid rgba(255,255,255,.14);margin-top:32px;padding-top:18px;font-size:.85rem;opacity:.8;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.ft-copy a{color:inherit}
+@media (max-width:900px){.ft{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ft{grid-template-columns:1fr}}
+
+dialog.cs{margin:auto;border:0;border-radius:14px;padding:0;width:min(480px,92vw);color:#1f2328;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog.cs::backdrop{background:rgba(0,0,0,.5)}
+.cs-in{padding:26px 26px 22px}
+.cs-in h3{margin:0 0 12px;font-size:1.4rem;line-height:1.2}
+.cs-in ul{margin:0 0 14px 18px;padding:0;line-height:1.6}
+.cs-in li{padding:2px 0}
+.cs-in small{display:block;color:#6a6f76;font-size:.85rem;margin-bottom:16px}
+.cs-in button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:10px 20px;cursor:pointer;background:var(--ft-ac,#222);color:#111}

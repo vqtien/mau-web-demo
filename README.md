@@ -1,6 +1,6 @@
 # Mẫu website demo – MITSOFT
 
-Bộ 6 mẫu website tĩnh (HTML/CSS/JS thuần, không cần build) để show khách hàng. Chạy thẳng trên GitHub Pages, tương thích điện thoại.
+Bộ 15 mẫu website tĩnh (HTML/CSS/JS thuần, không cần build) để show khách hàng. Chạy thẳng trên GitHub Pages, tương thích điện thoại.
 
 | Thư mục | Ngành | Tính năng nổi bật |
 |---|---|---|
@@ -10,6 +10,15 @@ Bộ 6 mẫu website tĩnh (HTML/CSS/JS thuần, không cần build) để show 
 | `vat-lieu-xay-dung/` | Vật liệu xây dựng | Bảng giá lọc được, công cụ dự toán vật liệu (đổ sàn, xây tường, lát nền), form báo giá |
 | `nha-hang/` | Nhà hàng | Thực đơn có ảnh, set menu, đặt bàn chọn ngày/giờ/số khách/khu vực |
 | `phong-kham/` | Phòng khám | Đặt lịch 4 bước (chuyên khoa → bác sĩ → giờ trống → thông tin), mã lịch hẹn |
+| `spa/` | Spa & thẩm mỹ | Tự chọn liệu trình (cộng giá, thời gian, giảm 10% từ 2 dịch vụ), thẻ quà tặng xem trước, giờ trống, thanh gọi nhanh |
+| `thoi-trang/` | Shop thời trang | Gợi ý size theo chiều cao cân nặng, đổi màu xem ngay, chọn size, giỏ hàng (miễn phí ship từ 499K) |
+| `tieng-anh/` | Trung tâm tiếng Anh | Kiểm tra trình độ 5 câu gợi ý lớp, lịch khai giảng lọc theo khóa, giữ chỗ, đăng ký học thử |
+| `homestay/` | Homestay | Lịch phòng trống, tính số đêm + phụ thu cuối tuần, lọc phòng theo số khách, giữ phòng |
+| `nha-khoa/` | Nha khoa | Bảng giá theo nhóm, tính trả góp theo tháng, kéo so sánh trước – sau, đặt lịch tư vấn |
+| `salon-toc/` | Salon tóc / Barber | Chọn kiểu tóc, tick dịch vụ cộng tiền, chọn thợ + giờ trống 7 ngày, tra điểm thành viên |
+| `gym/` | Phòng gym / Yoga | Lịch lớp theo tuần lọc theo môn, giữ chỗ, gói tháng/quý/năm, tính BMI |
+| `tiem-banh/` | Tiệm bánh | Đặt bánh kem (mẫu, cỡ, cốt, chữ xem trước trên ảnh), bánh hằng ngày, giỏ hàng, phí giao |
+| `dien-thoai/` | Điện thoại, phụ kiện | 6 danh mục (điện thoại, máy tính bảng, laptop, đồng hồ, tai nghe, phụ kiện), flash sale đếm ngược, mua kèm giảm 10%, giỏ hàng, thu cũ đổi mới, so sánh 3 máy, trả góp, tra bảo hành IMEI, hệ thống cửa hàng |
 
 `index.html` ở gốc là trang tổng hợp, xem trước từng mẫu trong khung điện thoại.
 
@@ -38,3 +47,11 @@ Vào **Settings → Pages → Source: Deploy from a branch → main / (root)**. 
 rsync -a --delete --exclude .git --exclude README.md --exclude .DS_Store "/Users/vqtien/Documents/Documents/Công ty MITSOFT/mau-web-demo/" /Users/vqtien/Documents/www/web/mitsoft/mit-web/resources/mau-web/
 ```
 - Trang mẫu mới thêm: nhớ thêm 2 dòng canonical + script chuyển trang như các trang khác.
+
+## Chân trang chung
+
+`assets/chan-trang.css` và `assets/chan-trang.js` dùng chung cho mọi mẫu: logo, biểu tượng mạng xã hội (`<a data-mxh="facebook">`), liên kết Giới thiệu / Liên hệ / Tuyển dụng và chính sách (`<a data-cs="doi-tra">` mở hộp nội dung minh họa). Mẫu mới chép khối `<footer>` của một mẫu có sẵn rồi đổi tên, địa chỉ, màu nhấn `--ft-ac`.
+
+## Biểu tượng tab (favicon)
+
+Mỗi mẫu dùng `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,...">`. Phần SVG phải mã hóa hết bằng `encodeURIComponent` (cả dấu `"` và `#`), nếu không trình duyệt hiện biểu tượng quả địa cầu.

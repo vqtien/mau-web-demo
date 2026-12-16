@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bếp Sen – Ẩm thực Việt ba miền</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M20%206c4%206%204%2014%200%2022-4-8-4-16%200-22Z%22%20fill%3D%22%23E9A3B6%22%2F%3E%3Cpath%20d%3D%22M20%2028c-6-2-11-7-13-14%207%201%2012%206%2013%2014Zm0%200c6-2%2011-7%2013-14-7%201-12%206-13%2014Z%22%20fill%3D%22%23E9A3B6%22%20opacity%3D%22.75%22%2F%3E%3Cpath%20d%3D%22M6%2030c8%204%2020%204%2028%200%22%20stroke%3D%22%23C9A15B%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E">
 <link rel="canonical" href="https://mitsoft.com.vn/mau-web/nha-hang/">
 <!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
 <script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/nha-hang/"+location.hash)</script>
@@ -163,7 +164,9 @@ footer h4{font-family:'Cormorant Garamond';font-size:1.5rem;color:#fff;margin-bo
   .r2{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
 </style>
+<link rel="stylesheet" href="../assets/chan-trang.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><symbol id="lotus" viewBox="0 0 40 40"><path d="M20 6c4 6 4 14 0 22-4-8-4-16 0-22Z" fill="#E9A3B6"/><path d="M20 28c-6-2-11-7-13-14 7 1 12 6 13 14Zm0 0c6-2 11-7 13-14-7 1-12 6-13 14Z" fill="#E9A3B6" opacity=".75"/><path d="M6 30c8 4 20 4 28 0" stroke="#C9A15B" stroke-width="2" fill="none"/></symbol></svg>
@@ -282,11 +285,17 @@ footer h4{font-family:'Cormorant Garamond';font-size:1.5rem;color:#fff;margin-bo
 </main>
 
 <footer>
-  <div class="wrap fg">
-    <div><h4>Bếp Sen</h4><p>56 Lý Tự Trọng, Phường Bến Nghé, Quận 1, TP.HCM</p></div>
-    <div><h4>Giờ mở cửa</h4><p>Trưa 10:30 – 14:00<br>Tối 17:00 – 22:00<br>Mở cửa cả lễ Tết</p></div>
-    <div><h4>Liên hệ</h4><p>028 3822 1234<br>datban@bepsen.vn<br>Facebook · Instagram</p></div>
+  <div class="wrap ft" style="--ft-ac:#C9A15B">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c4 6 4 14 0 22-4-8-4-16 0-22Z" fill="#E9A3B6"/><path d="M20 28c-6-2-11-7-13-14 7 1 12 6 13 14Zm0 0c6-2 11-7 13-14-7 1-12 6-13 14Z" fill="#E9A3B6" opacity=".75"/><path d="M6 30c8 4 20 4 28 0" stroke="#C9A15B" stroke-width="2" fill="none"/></svg><span>Bếp Sen</span></a>
+      <p>Món Việt ba miền, nấu như ở nhà.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="instagram" aria-label="Instagram"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a></div>
+    </div>
+    <div><h4>Về chúng tôi</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#dat-ban">Liên hệ</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li></ul></div>
+    <div><h4>Chính sách</h4><ul><li><a href="#" data-cs="huy-lich">Đổi, hủy đặt bàn</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>56 Lý Tự Trọng, Q.1, TP.HCM</li><li><a href="tel:02838221234">028 3822 1234</a></li><li>10:30 – 14:00 · 17:00 – 22:00</li></ul></div>
   </div>
+  <div class="wrap ft-copy"><span>© 2026 Bếp Sen</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
 </footer>
 <a class="call" href="tel:02838221234">📞 Gọi đặt bàn</a>
 
@@ -338,5 +347,6 @@ document.getElementById('rf').onsubmit=e=>{
   document.getElementById('done').classList.add('on');
 };
 </script>
+<script src="../assets/chan-trang.js" defer></script>
 </body>
 </html>
