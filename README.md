@@ -59,3 +59,11 @@ Mỗi mẫu dùng `<link rel="icon" type="image/svg+xml" href="data:image/svg+xm
 ## Thanh công cụ mẫu
 
 `assets/chan-trang.js` tự gắn thanh ở góc dưới trái mỗi mẫu: nút **Mẫu khác** (về danh sách) và nút xem giao diện **Máy tính / Máy tính bảng (820×1180) / Điện thoại (390×844)**. Khung giữ đúng chiều rộng thiết bị (cỡ chữ thật), màn hình thấp thì khung ngắn lại chứ không thu nhỏ chữ. Thanh tự ẩn khi mẫu nằm trong khung (xem trước ở trang tổng hợp, khung thiết bị). Trên màn hình dưới 900px chỉ còn nút Mẫu khác.
+
+## Đổi chan-trang.js / chan-trang.css
+
+Máy chủ cho trình duyệt giữ tệp tĩnh 30 ngày, nên các mẫu gọi tệp kèm `?v=<mã>`. Sửa hai tệp này xong, mời bạn đổi mã ở cả 15 mẫu:
+
+```bash
+V=$(cat assets/chan-trang.js assets/chan-trang.css | md5 | cut -c1-8); for f in */index.html; do sed -i '' -E "s#\.\./assets/chan-trang\.(js|css)(\?v=[a-z0-9]+)?\"#../assets/chan-trang.\1?v=$V\"#g" "$f"; done
+```

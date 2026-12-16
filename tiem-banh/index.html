@@ -130,7 +130,7 @@ footer{background:var(--cocoa);color:#ecd9c9;padding:52px 0 40px;font-size:.95re
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.toast,.preview img{transition:none}}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=e064fb35">
 </head>
 <body>
 <header>
@@ -278,6 +278,6 @@ const burger=document.querySelector('.burger'),menu=document.querySelector('.men
 burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
 menu.onclick=e=>{if(e.target.tagName==='A'||e.target.closest('#openCart')){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}};
 </script>
-<script src="../assets/chan-trang.js" defer></script>
+<script src="../assets/chan-trang.js?v=e064fb35" defer></script>
 </body>
 </html>

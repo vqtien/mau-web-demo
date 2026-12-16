@@ -159,7 +159,7 @@ footer h4{color:#fff;margin-bottom:8px;font-weight:500}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=e064fb35">
 </head>
 <body>
 <div class="emerg">Cấp cứu khẩn cấp? Gọi ngay <a href="tel:115">115</a> hoặc đường dây phòng khám <a href="tel:0283999111">028 3999 111</a></div>
@@ -351,6 +351,6 @@ render();
 document.getElementById('wait').textContent=(6+new Date().getMinutes()%9)+' phút';
 (function(){for(let d=0;d<7;d++){let i=0;for(const ts of Object.values(SLOTS))for(const t of ts){if(!busy(d,t,i++)){document.getElementById('nextSlot').textContent=(d===0?'hôm nay ':d===1?'ngày mai ':W[days[d].getDay()]+' ')+t;return}}}})();
 </script>
-<script src="../assets/chan-trang.js" defer></script>
+<script src="../assets/chan-trang.js?v=e064fb35" defer></script>
 </body>
 </html>
