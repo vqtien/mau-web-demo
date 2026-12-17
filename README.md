@@ -60,10 +60,23 @@ Mỗi mẫu dùng `<link rel="icon" type="image/svg+xml" href="data:image/svg+xm
 
 `assets/chan-trang.js` tự gắn thanh ở góc dưới trái mỗi mẫu: nút **Mẫu khác** (về danh sách) và nút xem giao diện **Máy tính / Máy tính bảng (820×1180) / Điện thoại (390×844)**. Khung giữ đúng chiều rộng thiết bị (cỡ chữ thật), màn hình thấp thì khung ngắn lại chứ không thu nhỏ chữ. Thanh tự ẩn khi mẫu nằm trong khung (xem trước ở trang tổng hợp, khung thiết bị). Trên màn hình dưới 900px chỉ còn nút Mẫu khác.
 
-## Đổi chan-trang.js / chan-trang.css
 
-Máy chủ cho trình duyệt giữ tệp tĩnh 30 ngày, nên các mẫu gọi tệp kèm `?v=<mã>`. Sửa hai tệp này xong, mời bạn đổi mã ở cả 15 mẫu:
+## Trang con (danh mục, sản phẩm, trang chính sách)
+
+- `trang.html?p=<khóa>` (cả 15 mẫu): trang Giới thiệu, Tuyển dụng, các chính sách. Link ở chân trang (`data-cs`) tự trỏ về đây; riêng biểu tượng mạng xã hội vẫn mở hộp thông báo.
+- `danh-muc.html?c=<mã danh mục>` và `san-pham.html?id=<mã>` (5 mẫu bán hàng: mỹ phẩm, thời trang, vật liệu xây dựng, tiệm bánh, điện thoại): danh sách danh mục kèm số lượng, lọc giá, lọc hãng, sắp xếp; trang sản phẩm có ảnh, lựa chọn (size, màu, dung lượng), mô tả dài, bảng thông tin, sản phẩm liên quan, giỏ hàng lưu trong máy.
+- Dữ liệu: `<mẫu>/du-lieu.js` (`window.CH`). Mã sản phẩm sinh từ tên (bỏ dấu, nối bằng `-`), nên tên trong `du-lieu.js` phải trùng tên ở `index.html`.
+- Mô tả dài = đoạn riêng của sản phẩm (`mo`) + các đoạn chung của danh mục (`noi_dung[dm].doan`, `{ten}` thay bằng tên sản phẩm) + điểm nổi bật + hướng dẫn.
+- Các trang con không chép đầu trang, chân trang: `assets/trang-con.js` tải `index.html` cùng thư mục rồi mượn đầu trang, chân trang, CSS, phông, màu nhấn (`--ft-ac`). Sửa trang chủ là trang con đổi theo.
+
+## Mã phiên bản
+
+Máy chủ cho trình duyệt giữ tệp .js/.css 30 ngày, nên các trang gọi tệp dùng chung và `du-lieu.js` kèm `?v=<mã>`. Sửa các tệp này xong, mời bạn chạy:
 
 ```bash
-V=$(cat assets/chan-trang.js assets/chan-trang.css | md5 | cut -c1-8); for f in */index.html; do sed -i '' -E "s#\.\./assets/chan-trang\.(js|css)(\?v=[a-z0-9]+)?\"#../assets/chan-trang.\1?v=$V\"#g" "$f"; done
+./cap-nhat-phien-ban.sh
 ```
+
+## Nút báo giá
+
+`assets/bao-gia.js`: phần tử có `data-quote="web"` (kèm `data-mau="<thư mục mẫu>"`) mở form báo giá của web công ty (`/bao-gia?loai=web&mau=…`) trong khung nổi. Có trên trang danh sách (nút Nhận báo giá, Báo giá mẫu này ở từng thẻ, khối liên hệ) và thanh công cụ của mọi mẫu. Ngoài mitsoft.com.vn thì mở trang báo giá ở tab mới.

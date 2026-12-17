@@ -8,8 +8,18 @@
     zalo: '<path fill="currentColor" d="M12 3C6.8 3 2.7 6.6 2.7 11c0 2.4 1.2 4.6 3.2 6.1L5 21l4.2-2.2c.9.2 1.8.3 2.8.3 5.2 0 9.3-3.6 9.3-8.1S17.2 3 12 3Z"/><text x="12" y="13.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.2" font-weight="700" fill="#111">Zalo</text>',
     shopee: '<path fill="currentColor" d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 12.3c-.6-.5-1.3-.7-2-.7-1 0-1.7.5-1.7 1.2 0 1.6 3.6.9 3.6 2.7 0 .8-.8 1.4-1.9 1.4-.8 0-1.6-.3-2.2-.8" fill="none" stroke="#111" stroke-width="1.3" stroke-linecap="round"/>'
   };
+  const ME = document.currentScript;
   // thanh công cụ mẫu (ẩn khi mẫu đang nằm trong khung xem trước hoặc khung thiết bị)
   if (window.self === window.top) {
+    // thư mục mẫu (tiem-banh, my-pham…) cho nút Báo giá mẫu này; form mở bằng assets/bao-gia.js (cùng mã phiên bản)
+    const MAU = (location.pathname.match(/([^/]+)\/(?:[^/]*\.html)?$/) || [])[1] || '';
+    if (ME && ME.src) {
+      const u = new URL(ME.src);
+      const bg = document.createElement('script');
+      bg.src = new URL('bao-gia.js' + u.search, u).href;
+      bg.defer = true;
+      document.head.appendChild(bg);
+    }
     const ic = {
       back: '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
       pc: '<rect x="2.5" y="4" width="19" height="12.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
@@ -21,7 +31,7 @@
     bar.className = 'mau-bar';
     bar.setAttribute('role', 'toolbar');
     bar.setAttribute('aria-label', 'Công cụ xem mẫu');
-    bar.innerHTML = `<a href="../" aria-label="Quay về danh sách mẫu website">${svg('back')}Mẫu khác</a><span class="sep"></span>` +
+    bar.innerHTML = `<a href="../" aria-label="Quay về danh sách mẫu website">${svg('back')}Mẫu khác</a><a class="mau-bg" href="https://mitsoft.com.vn/bao-gia?loai=web&amp;mau=${MAU}" data-quote="web" data-mau="${MAU}">Báo giá mẫu này</a><span class="sep"></span>` +
       `<button type="button" data-dev="pc" aria-pressed="true" title="Xem trên máy tính">${svg('pc')}Máy tính</button>` +
       `<button type="button" data-dev="tab" aria-pressed="false" title="Xem trên máy tính bảng">${svg('tab')}Máy tính bảng</button>` +
       `<button type="button" data-dev="dt" aria-pressed="false" title="Xem trên điện thoại">${svg('dt')}Điện thoại</button>`;
@@ -88,6 +98,9 @@
     'bao-hanh-may': ['Bảo hành, đổi trả', ['Bảo hành chính hãng 12 tháng, tra cứu bằng số IMEI.', 'Lỗi nhà sản xuất trong 30 ngày đầu: đổi máy mới cùng loại.', 'Dán cường lực miễn phí trọn đời máy.']],
     'mxh': ['Mạng xã hội', ['Khi làm website thật, mỗi biểu tượng sẽ mở đúng trang Facebook, Zalo, TikTok, Instagram… của cửa hàng bạn.']]
   };
+  window.CT_TEXT = T;
+  // link Giới thiệu, Tuyển dụng, Chính sách… mở trang riêng (trang.html trong thư mục mẫu); riêng mạng xã hội vẫn mở hộp thông báo
+  document.querySelectorAll('a[data-cs]').forEach(a => { if (a.dataset.cs !== 'mxh') a.setAttribute('href', 'trang.html?p=' + a.dataset.cs); });
   let dlg;
   function show(k) {
     const [t, list] = T[k] || ['Thông tin', []];
@@ -104,6 +117,6 @@
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-cs]');
-    if (a) { e.preventDefault(); show(a.dataset.cs); }
+    if (a && (a.dataset.cs === 'mxh' || a.tagName !== 'A')) { e.preventDefault(); show(a.dataset.cs); }
   });
 })();

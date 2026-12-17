@@ -245,8 +245,9 @@ footer{background:var(--navy);color:#c9d3ea;padding:48px 0 40px;font-size:.95rem
 section{scroll-margin-top:120px}
 @media (max-width:860px){.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tabs button{flex:none}}
 .p .pr s{display:inline-block}.p h3,.fc h3{overflow-wrap:anywhere}
+.xem-tat-ca{display:inline-block;padding:.7em 1.5em;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:700;text-decoration:none;color:inherit}.xem-tat-ca:hover{opacity:.75}.sp-link{color:inherit;text-decoration:none}.sp-link:hover{text-decoration:underline;text-underline-offset:3px}a.sp-img{display:block}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css?v=e064fb35">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=85294f3c">
 </head>
 <body>
 <div class="topbar"><div class="wrap"><span>Thu cũ đổi mới · trợ giá đến <b>2.000.000đ</b> · Giao 2 giờ nội thành</span><span>Hotline 0274 3 888 666 · 8:00 – 21:30</span></div></div>
@@ -300,7 +301,7 @@ section{scroll-margin-top:120px}
   <div class="wrap">
     <div class="head">
       <div><h2 id="catTitle">Điện thoại</h2><p class="lede" id="catLede">Tick "So sánh" tối đa 3 máy để xem thông số cạnh nhau.</p></div>
-      <select id="sort" aria-label="Sắp xếp"><option value="hot">Nổi bật</option><option value="asc">Giá thấp đến cao</option><option value="desc">Giá cao đến thấp</option></select>
+      <div style="display:flex;gap:12px;align-items:center"><a class="more" id="xtc" href="danh-muc.html?c=dt">Xem tất cả</a><select id="sort" aria-label="Sắp xếp"><option value="hot">Nổi bật</option><option value="asc">Giá thấp đến cao</option><option value="desc">Giá cao đến thấp</option></select></div>
     </div>
     <div class="tabs" id="tabs"></div>
     <div class="brands" id="brands"></div>
@@ -436,6 +437,7 @@ section{scroll-margin-top:120px}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+const SLUG=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const vnd=n=>n.toLocaleString('vi-VN')+'đ';
 const IMG=(id,w=420)=>`https://images.unsplash.com/photo-${id}?w=${w}&h=${w}&fit=crop&q=72`;
 const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
@@ -488,14 +490,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(
 // flash sale: đếm ngược đến 24:00
 const FL=[[20,74],[16,41],[23,88],[1,63],[14,52]];
 document.getElementById('flash').innerHTML=FL.map(([i,s])=>{const [v,p,o]=PR[i][4][0],fp=Math.round(p*.85/10000)*10000;
- return `<div class="fc"><img loading="lazy" src="${IMG(PR[i][3],300)}" alt="${PR[i][0]}"><h3>${PR[i][0]}</h3><div class="pr"><b>${vnd(fp)}</b><s>${vnd(o)}</s></div><div class="sold"><i style="width:${s}%"></i><span>${s>=85?'Sắp hết':'Đã bán '+s+'%'}</span></div><button class="btn btn-blue" type="button" data-add="${i}" data-fp="${fp}">Mua ngay</button></div>`}).join('');
+ return `<div class="fc"><a class="sp-img" href="san-pham.html?id=${SLUG(PR[i][0])}"><img loading="lazy" src="${IMG(PR[i][3],300)}" alt="${PR[i][0]}"></a><h3><a class="sp-link" href="san-pham.html?id=${SLUG(PR[i][0])}">${PR[i][0]}</a></h3><div class="pr"><b>${vnd(fp)}</b><s>${vnd(o)}</s></div><div class="sold"><i style="width:${s}%"></i><span>${s>=85?'Sắp hết':'Đã bán '+s+'%'}</span></div><button class="btn btn-blue" type="button" data-add="${i}" data-fp="${fp}">Mua ngay</button></div>`}).join('');
 const tick=()=>{const n=new Date(),e=new Date(n);e.setHours(24,0,0,0);let t=Math.floor((e-n)/1000);
  [['hh',3600],['mm',60],['ss',1]].forEach(([id,u])=>{document.getElementById(id).textContent=String(Math.floor(t/u)).padStart(2,'0');t%=u})};
 tick();setInterval(tick,1000);
 
 // danh sách sản phẩm
 const tabs=document.getElementById('tabs'),brands=document.getElementById('brands'),grid=document.getElementById('grid');
-const drawTabs=()=>{tabs.innerHTML=CAT.map(([k,n])=>`<button type="button" aria-pressed="${k===cat}" data-t="${k}">${n}</button>`).join('');
+const drawTabs=()=>{document.getElementById('xtc').href='danh-muc.html?c='+cat;tabs.innerHTML=CAT.map(([k,n])=>`<button type="button" aria-pressed="${k===cat}" data-t="${k}">${n}</button>`).join('');
  const bs=['Tất cả',...new Set(PR.filter(p=>p[1]===cat).map(p=>p[2]))];
  brands.innerHTML=bs.length>2?bs.map(b=>`<button type="button" aria-pressed="${b===brand}">${b}</button>`).join(''):'';
  const n=CAT.find(c=>c[0]===cat)[1];document.getElementById('catTitle').textContent=n;
@@ -503,7 +505,7 @@ const drawTabs=()=>{tabs.innerHTML=CAT.map(([k,n])=>`<button type="button" aria-
 const draw=()=>{let L=PR.map((p,i)=>i).filter(i=>q?PR[i][0].toLowerCase().includes(q)||PR[i][2].toLowerCase().includes(q):PR[i][1]===cat&&(brand==='Tất cả'||PR[i][2]===brand));
  if(sort==='asc')L.sort((a,b)=>cur(a)[1]-cur(b)[1]);else if(sort==='desc')L.sort((a,b)=>cur(b)[1]-cur(a)[1]);else L.sort((a,b)=>PR[b][6]-PR[a][6]);
  grid.innerHTML=L.length?L.map(i=>{const [n,c,,img,vs,spec]=PR[i],[v,p,o]=cur(i);
-  return `<article class="p"><span class="off">-${Math.round((1-p/o)*100)}%</span><img loading="lazy" src="${IMG(img)}" alt="${n}"><h3>${n}${vs.length>1||c==='dt'?' '+v:''}</h3><div class="caps">${vs.length>1?vs.map((x,k)=>`<button type="button" data-i="${i}" data-k="${k}" aria-pressed="${k===sel[i]}">${x[0]}</button>`).join(''):''}</div><div class="pr"><b>${vnd(p)}</b><s>${vnd(o)}</s></div><div class="inst">${p>=3000000?`Trả góp từ ${vnd(Math.ceil(p*.8/12/1000)*1000)}/tháng`:'Mua kèm máy giảm thêm 10%'}</div><div class="acts"><button class="btn btn-blue" type="button" data-add="${i}">Thêm vào giỏ</button>${spec?`<label class="cmp"><input type="checkbox" data-c="${i}" ${cmp.has(i)?'checked':''}>So sánh</label>`:''}</div>${p>=3000000?`<div class="sub"><span style="color:var(--mute)">Còn hàng tại 3 cửa hàng</span><a data-inst="${i}">Tính trả góp</a></div>`:''}</article>`}).join(''):'<div class="none">Không tìm thấy sản phẩm phù hợp. Mời bạn thử từ khóa khác.</div>'};
+  return `<article class="p"><span class="off">-${Math.round((1-p/o)*100)}%</span><a class="sp-img" href="san-pham.html?id=${SLUG(n)}"><img loading="lazy" src="${IMG(img)}" alt="${n}"></a><h3><a class="sp-link" href="san-pham.html?id=${SLUG(n)}">${n}${vs.length>1||c==='dt'?' '+v:''}</a></h3><div class="caps">${vs.length>1?vs.map((x,k)=>`<button type="button" data-i="${i}" data-k="${k}" aria-pressed="${k===sel[i]}">${x[0]}</button>`).join(''):''}</div><div class="pr"><b>${vnd(p)}</b><s>${vnd(o)}</s></div><div class="inst">${p>=3000000?`Trả góp từ ${vnd(Math.ceil(p*.8/12/1000)*1000)}/tháng`:'Mua kèm máy giảm thêm 10%'}</div><div class="acts"><button class="btn btn-blue" type="button" data-add="${i}">Thêm vào giỏ</button>${spec?`<label class="cmp"><input type="checkbox" data-c="${i}" ${cmp.has(i)?'checked':''}>So sánh</label>`:''}</div>${p>=3000000?`<div class="sub"><span style="color:var(--mute)">Còn hàng tại 3 cửa hàng</span><a data-inst="${i}">Tính trả góp</a></div>`:''}</article>`}).join(''):'<div class="none">Không tìm thấy sản phẩm phù hợp. Mời bạn thử từ khóa khác.</div>'};
 drawTabs();draw();
 tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.t;brand='Tất cả';q='';document.getElementById('q').value='';drawTabs();draw()};
 brands.onclick=e=>{const b=e.target.closest('button');if(!b)return;brand=b.textContent;drawTabs();draw()};
@@ -596,6 +598,6 @@ const burger=document.querySelector('.burger'),menu=document.querySelector('.men
 burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
 menu.onclick=e=>{if(e.target.tagName==='A'||e.target.closest('#openCart')){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}};
 </script>
-<script src="../assets/chan-trang.js?v=e064fb35" defer></script>
+<script src="../assets/chan-trang.js?v=85294f3c" defer></script>
 </body>
 </html>

@@ -158,8 +158,9 @@ footer h4{color:#fff;font-family:'Barlow Condensed';font-size:1.3rem;margin-bott
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
+.xem-tat-ca{display:inline-block;padding:.7em 1.5em;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:700;text-decoration:none;color:inherit}.xem-tat-ca:hover{opacity:.75}.sp-link{color:inherit;text-decoration:none}.sp-link:hover{text-decoration:underline;text-underline-offset:3px}a.sp-img{display:block}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css?v=e064fb35">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=85294f3c">
 </head>
 <body>
 <div class="util"><div class="wrap"><span>Giá cập nhật: <b id="today"></b></span><span>Giao tận công trình trong ngày · Bán kính 30 km</span></div></div>
@@ -194,12 +195,12 @@ footer h4{color:#fff;font-family:'Barlow Condensed';font-size:1.3rem;margin-bott
   <div class="wrap">
     <div class="sh"><h2>Danh mục sản phẩm</h2><p>Hàng chính hãng từ nhà máy, có chứng chỉ chất lượng CO/CQ theo từng lô.</p></div>
     <div class="cats">
-      <a class="cat" href="#bang-gia"><span class="ic">🧱</span><h3>Gạch xây</h3><small>Ống, đặc, block, AAC</small></a>
-      <a class="cat" href="#bang-gia"><span class="ic">🏗️</span><h3>Sắt thép</h3><small>Hòa Phát, Pomina, Việt Nhật</small></a>
-      <a class="cat" href="#bang-gia"><span class="ic">🪨</span><h3>Cát đá</h3><small>Cát vàng, cát xây, đá 1x2</small></a>
-      <a class="cat" href="#bang-gia"><span class="ic">🧰</span><h3>Xi măng</h3><small>Hà Tiên, INSEE, Holcim</small></a>
-      <a class="cat" href="#bang-gia"><span class="ic">🔲</span><h3>Gạch ốp lát</h3><small>Viglacera, Đồng Tâm, Prime</small></a>
-      <a class="cat" href="#bang-gia"><span class="ic">🚿</span><h3>Thiết bị vệ sinh</h3><small>TOTO, Inax, Caesar</small></a>
+      <a class="cat" href="danh-muc.html?c=gach-xay"><span class="ic">🧱</span><h3>Gạch xây</h3><small>Ống, đặc, block, AAC</small></a>
+      <a class="cat" href="danh-muc.html?c=sat-thep"><span class="ic">🏗️</span><h3>Sắt thép</h3><small>Hòa Phát, Pomina, Việt Nhật</small></a>
+      <a class="cat" href="danh-muc.html?c=cat-da"><span class="ic">🪨</span><h3>Cát đá</h3><small>Cát vàng, cát xây, đá 1x2</small></a>
+      <a class="cat" href="danh-muc.html?c=xi-mang"><span class="ic">🧰</span><h3>Xi măng</h3><small>Hà Tiên, INSEE, Holcim</small></a>
+      <a class="cat" href="danh-muc.html?c=gach-op-lat"><span class="ic">🔲</span><h3>Gạch ốp lát</h3><small>Viglacera, Đồng Tâm, Prime</small></a>
+      <a class="cat" href="danh-muc.html"><span class="ic">🚿</span><h3>Thiết bị vệ sinh</h3><small>TOTO, Inax, Caesar</small></a>
     </div>
   </div>
 </section>
@@ -212,6 +213,7 @@ footer h4{color:#fff;font-family:'Barlow Condensed';font-size:1.3rem;margin-bott
       <select id="pc" aria-label="Lọc danh mục"><option value="">Tất cả danh mục</option><option>Xi măng</option><option>Sắt thép</option><option>Cát đá</option><option>Gạch xây</option><option>Gạch ốp lát</option></select>
     </div>
     <div class="ptable-wrap"><table><thead><tr><th>Sản phẩm</th><th>Danh mục</th><th>Đơn vị</th><th>Đơn giá</th><th>So với tuần trước</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <p style="margin-top:18px"><a class="xem-tat-ca" href="danh-muc.html">Xem chi tiết từng sản phẩm</a></p>
     <p class="note">Giá có thể thay đổi theo thị trường thép và xi măng. Gọi 0912 345 678 để chốt giá ngày giao hàng.</p>
   </div>
 </section>
@@ -300,6 +302,7 @@ footer h4{color:#fff;font-family:'Barlow Condensed';font-size:1.3rem;margin-bott
 <div class="mbar"><a href="tel:0912345678">📞 GỌI NGAY</a><a href="#bao-gia">NHẬN BÁO GIÁ</a></div>
 
 <script>
+const SLUG=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 document.getElementById('today').textContent=new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
 const PR=[
  ['Xi măng Hà Tiên PCB40','Xi măng','bao 50kg',92000,0],['Xi măng INSEE Đa Dụng','Xi măng','bao 50kg',90000,1000],['Xi măng Holcim','Xi măng','bao 50kg',88000,0],
@@ -311,7 +314,7 @@ const PR=[
 const v=n=>n.toLocaleString('vi-VN')+'đ';
 function drawT(){const s=document.getElementById('ps').value.toLowerCase(),c=document.getElementById('pc').value;
  const rows=PR.filter(r=>r[0].toLowerCase().includes(s)&&(!c||r[1]===c));
- document.getElementById('tb').innerHTML=rows.length?rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="num">${v(r[3])}</td><td>${r[4]>0?`<span class="up">▲ ${v(r[4])}</span>`:r[4]<0?`<span class="dn">▼ ${v(-r[4])}</span>`:'<span style="opacity:.6">Không đổi</span>'}</td></tr>`).join(''):'<tr><td colspan="5">Không có sản phẩm phù hợp. Gọi hotline để hỏi hàng đặt riêng.</td></tr>';}
+ document.getElementById('tb').innerHTML=rows.length?rows.map(r=>`<tr><td><b><a class="sp-link" href="san-pham.html?id=${SLUG(r[0])}">${r[0]}</a></b></td><td>${r[1]}</td><td>${r[2]}</td><td class="num">${v(r[3])}</td><td>${r[4]>0?`<span class="up">▲ ${v(r[4])}</span>`:r[4]<0?`<span class="dn">▼ ${v(-r[4])}</span>`:'<span style="opacity:.6">Không đổi</span>'}</td></tr>`).join(''):'<tr><td colspan="5">Không có sản phẩm phù hợp. Gọi hotline để hỏi hàng đặt riêng.</td></tr>';}
 document.getElementById('ps').oninput=drawT;document.getElementById('pc').onchange=drawT;drawT();
 
 // calculator
@@ -336,6 +339,6 @@ document.getElementById('area').oninput=calc;setMode('san');
 document.getElementById('toQuote').onclick=()=>{document.getElementById('qm').value='Theo dự toán: '+window._est};
 document.getElementById('qf').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.querySelector('button').disabled=true};
 </script>
-<script src="../assets/chan-trang.js?v=e064fb35" defer></script>
+<script src="../assets/chan-trang.js?v=85294f3c" defer></script>
 </body>
 </html>

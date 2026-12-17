@@ -129,8 +129,9 @@ footer{background:var(--cocoa);color:#ecd9c9;padding:52px 0 40px;font-size:.95re
 @media (max-width:480px){.cakes{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.toast,.preview img{transition:none}}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
+.xem-tat-ca{display:inline-block;padding:.7em 1.5em;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:700;text-decoration:none;color:inherit}.xem-tat-ca:hover{opacity:.75}.sp-link{color:inherit;text-decoration:none}.sp-link:hover{text-decoration:underline;text-underline-offset:3px}a.sp-img{display:block}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css?v=e064fb35">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=85294f3c">
 </head>
 <body>
 <header>
@@ -171,7 +172,7 @@ footer{background:var(--cocoa);color:#ecd9c9;padding:52px 0 40px;font-size:.95re
         <button class="btn btn-berry" style="width:100%;margin-top:14px" type="button" id="addCake">Thêm bánh kem vào giỏ</button>
       </div>
       <div>
-        <div class="opt"><span>1. Chọn mẫu bánh</span><div class="cakes" id="cakes"></div></div>
+        <div class="opt"><span>1. Chọn mẫu bánh <a class="sp-link" href="danh-muc.html?c=kem" style="font-weight:400;font-size:.9em;opacity:.8;margin-left:6px">Xem mô tả từng loại</a></span><div class="cakes" id="cakes"></div></div>
         <div class="opt"><span>2. Cỡ bánh</span><div class="pills" id="sizes"></div></div>
         <div class="opt"><span>3. Cốt bánh</span><div class="pills" id="bases"></div></div>
         <div class="opt"><span>4. Chữ ghi trên bánh</span><input id="txt" maxlength="28" placeholder="Ví dụ: Mừng sinh nhật Bé Na"><p class="hint">Tối đa 28 ký tự, tiệm viết tay bằng sô-cô-la.</p></div>
@@ -187,6 +188,7 @@ footer{background:var(--cocoa);color:#ecd9c9;padding:52px 0 40px;font-size:.95re
     <h2>Bánh ra lò hôm nay</h2>
     <p class="lede">Số lượng có hạn, hết là hết. Đặt trước để tiệm để dành cho bạn.</p>
     <div class="items" id="items"></div>
+    <p style="text-align:center;margin-top:28px"><a class="xem-tat-ca" href="danh-muc.html">Xem tất cả các loại bánh</a></p>
   </div>
 </section>
 </main>
@@ -222,6 +224,7 @@ footer{background:var(--cocoa);color:#ecd9c9;padding:52px 0 40px;font-size:.95re
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+const SLUG=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const vnd=n=>n.toLocaleString('vi-VN')+'đ';
 const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
 const U=(id,w=700)=>`https://images.unsplash.com/photo-${id}?w=${w}&h=${w}&fit=crop&q=72`;
@@ -254,7 +257,7 @@ const cart=[];
 const IT=[['Bánh mì bơ tỏi','Giòn rụm, nhân bơ tỏi thơm','1509440159596-0249088772ff',18000,30],['Bánh mì hoa cúc','Mềm xốp, thơm bơ sữa','1517433670267-08bbd4be890f',65000,12],['Cupcake kem bạc hà','Hộp 2 cái','1486427944299-d1955d23e34d',45000,0],['Bánh sinh nhật mini','10cm, cho 1 – 2 người','1558636508-e0db3814bd1d',120000,6],['Bánh kem dâu cắt miếng','Miếng tam giác','1535141192574-5d4897c12636',39000,20],['Bánh sô-cô-la cắt miếng','Ganache đậm vị','1578985545062-69928b1d9587',42000,15],['Bánh cầu vồng cắt miếng','7 lớp màu, kem phô mai','1464349095431-e9a21285b5f3',45000,8],['Bánh mì nguyên cám','Ổ 400g, ít đường','1509440159596-0249088772ff',55000,10]];
 const qty={};
 const items=document.getElementById('items');
-const drawI=()=>{items.innerHTML=IT.map(([n,d,id,p,st],i)=>`<div class="it"><img loading="lazy" src="${U(id,420)}" alt="${n}"><div><h3>${n}</h3><p>${d}${st&&st<=10?` · còn ${st-(qty[i]||0)}`:''}</p><div class="ft-row"><b>${vnd(p)}</b>${st?`<div class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Bớt ${n}" ${qty[i]?'':'hidden'}>−</button><span ${qty[i]?'':'hidden'}>${qty[i]||0}</span><button type="button" class="add" data-i="${i}" data-d="1" aria-label="Thêm ${n}" ${(qty[i]||0)>=st?'disabled':''}>+</button></div>`:'<span class="soldout">Hết hôm nay</span>'}</div></div></div>`).join('')};
+const drawI=()=>{items.innerHTML=IT.map(([n,d,id,p,st],i)=>`<div class="it"><a class="sp-img" href="san-pham.html?id=${SLUG(n)}"><img loading="lazy" src="${U(id,420)}" alt="${n}"></a><div><h3><a class="sp-link" href="san-pham.html?id=${SLUG(n)}">${n}</a></h3><p>${d}${st&&st<=10?` · còn ${st-(qty[i]||0)}`:''}</p><div class="ft-row"><b>${vnd(p)}</b>${st?`<div class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Bớt ${n}" ${qty[i]?'':'hidden'}>−</button><span ${qty[i]?'':'hidden'}>${qty[i]||0}</span><button type="button" class="add" data-i="${i}" data-d="1" aria-label="Thêm ${n}" ${(qty[i]||0)>=st?'disabled':''}>+</button></div>`:'<span class="soldout">Hết hôm nay</span>'}</div></div></div>`).join('')};
 drawI();
 const drawC=()=>{const L=[...cart,...Object.entries(qty).filter(([,q])=>q).map(([i,q])=>({n:IT[i][0],d:`${q} × ${vnd(IT[i][3])}`,p:q*IT[i][3]}))];
  document.getElementById('cnt').textContent=cart.length+Object.values(qty).reduce((a,b)=>a+b,0);
@@ -278,6 +281,6 @@ const burger=document.querySelector('.burger'),menu=document.querySelector('.men
 burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
 menu.onclick=e=>{if(e.target.tagName==='A'||e.target.closest('#openCart')){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}};
 </script>
-<script src="../assets/chan-trang.js?v=e064fb35" defer></script>
+<script src="../assets/chan-trang.js?v=85294f3c" defer></script>
 </body>
 </html>

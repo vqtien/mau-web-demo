@@ -35,6 +35,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(245,248,242,.92);backdro
 .logo img{height:46px;width:auto}
 .nav nav{display:flex;gap:clamp(16px,1.8vw,26px);font-weight:500;color:var(--ink-soft);white-space:nowrap}
 .nav .call,.nav .btn{white-space:nowrap}
+.nav .btn{padding:9px 18px;font-size:.92rem;border-radius:9px}
 .logo{flex:none}
 .nav nav a:hover,.nav nav a.on{color:var(--brand)}
 .nav nav a.on{font-weight:600}
@@ -88,17 +89,25 @@ header{position:sticky;top:0;z-index:50;background:rgba(245,248,242,.92);backdro
 .filters button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .card{background:#fff;border-radius:22px;padding:18px;display:flex;flex-direction:column;border:1px solid var(--line)}
-.stage{border-radius:16px;height:440px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.phone{width:206px;height:420px;border-radius:30px;background:#111;padding:8px;box-shadow:0 30px 50px -24px rgba(0,0,0,.55);position:relative;flex:none}
-.phone::before{content:"";position:absolute;top:13px;left:50%;transform:translateX(-50%);width:56px;height:14px;background:#111;border-radius:10px;z-index:2}
-.screen{width:100%;height:100%;border-radius:23px;overflow:hidden;background:#fff}
-.screen iframe{width:390px;height:780px;border:0;transform:scale(.4974);transform-origin:0 0;pointer-events:none}
+.stage{border-radius:16px;height:400px;position:relative;overflow:hidden;padding:26px 22px 0}
+/* khung trình duyệt máy tính: trang mẫu dựng ở bề rộng 1280px rồi thu nhỏ vừa khung (--k do script tính) */
+.bw{height:100%;background:#fff;border-radius:10px 10px 0 0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 50px -20px rgba(0,0,0,.45)}
+.bw-bar{flex:none;height:24px;background:#eceeea;display:flex;align-items:center;gap:5px;padding:0 10px}
+.bw-bar i{width:8px;height:8px;border-radius:50%;background:#d3d6d0}
+.bw-bar i:first-child{background:#ee6a5f}.bw-bar i:nth-child(2){background:#f5bd4f}.bw-bar i:nth-child(3){background:#61c454}
+.bw-bar span{flex:1;margin-left:8px;height:14px;border-radius:7px;background:#fff;font-size:9px;line-height:14px;color:#8a8f88;padding:0 8px;overflow:hidden;white-space:nowrap}
+.bw-scr{flex:1;position:relative;overflow:hidden}
+.bw-scr iframe{position:absolute;top:0;left:0;width:1296px;height:calc(var(--h,600px) / var(--k,.25));border:0;transform:scale(var(--k,.25));transform-origin:0 0;pointer-events:none}
+/* điện thoại nhỏ ở góc, không có tai thỏ để không che đầu trang */
+.mini{position:absolute;right:14px;bottom:14px;width:100px;height:204px;border-radius:18px;background:#141414;padding:5px;box-shadow:0 18px 34px -12px rgba(0,0,0,.6)}
+.mini .scr{width:100%;height:100%;border-radius:13px;overflow:hidden;background:#fff;position:relative}
+.mini iframe{position:absolute;top:0;left:0;width:406px;height:829px;border:0;transform:scale(.2308);transform-origin:0 0;pointer-events:none}
 .card h3{font-size:1.35rem;font-weight:800;margin-top:16px}
 .card p{color:var(--ink-soft);margin:6px 0 14px}
 .feat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .feat span{font-size:.8rem;font-weight:500;background:var(--brand-wash);color:var(--brand-deep);border-radius:999px;padding:3px 10px}
 .acts{display:flex;gap:10px;margin-top:auto}
-.acts a{flex:1;text-align:center;padding:12px;border-radius:10px;font-weight:700;border:1.5px solid var(--brand);color:var(--brand)}
+.acts a{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 10px;border-radius:10px;font-size:.92rem;font-weight:700;line-height:1.2;white-space:nowrap;border:1.5px solid var(--brand);color:var(--brand)}
 .acts a.p{background:var(--brand);color:#fff}
 
 /* quy trình */
@@ -121,6 +130,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(245,248,242,.92);backdro
 .contact-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .contact-btns a{border-radius:14px;padding:16px;text-align:center;font-weight:700;line-height:1.3}
 .contact-btns small{display:block;font-weight:400;font-size:.88rem;opacity:.85}
+.cb-form{grid-column:1/-1;background:#fc6d03;color:#fff}
+.cb-form:hover{background:#e25c00}
 .cb-call{background:#fff;color:var(--brand)}
 .cb-zalo{background:#0068FF;color:#fff}
 .cb-mail{grid-column:1/-1;border:1.5px solid rgba(255,255,255,.4);color:#fff}
@@ -139,13 +150,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 100px;color:var(--ink-sof
 @media (max-width:1180px){.nav nav a:first-child{display:none}}
 @media (max-width:1100px){.nav nav{display:none}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){
-  .nav{height:64px}.logo img{height:36px}.nav .call{display:none}.nav .btn{padding:10px 14px;font-size:.92rem}
+  .nav{height:64px}.logo img{height:36px}.nav .call{display:none}.nav .btn{padding:8px 12px;font-size:.88rem}
   .hero{padding:56px 0 52px}.frame{display:none}
   .facts{grid-template-columns:1fr 1fr;gap:14px 0;padding:16px 6px}
   .facts div:nth-child(3){border-left:0}
   .facts div{padding:0 14px}.facts b{font-size:1.15rem}.facts span{font-size:.8rem;line-height:1.4;display:block}
   .grid,.steps{grid-template-columns:1fr}
-  .stage{height:400px}.phone{transform:scale(.92)}
+  .stage{height:360px}
   .samples,.steps-sec{padding:56px 0}
   .contact{grid-template-columns:1fr;padding:30px 22px}
 }
@@ -166,7 +177,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 100px;color:var(--ink-sof
     </nav>
     <div class="right">
       <a class="call" href="tel:0963799155">0963 799 155</a>
-      <a class="btn btn-brand" href="#lien-he">Nhận báo giá</a>
+      <a class="btn btn-brand" href="#lien-he" data-quote="web">Nhận báo giá</a>
     </div>
   </div>
 </header>
@@ -183,7 +194,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 100px;color:var(--ink-sof
     <p class="lede">Mười lăm mẫu cho tiệm nail, spa, salon tóc, nha khoa, phòng khám, phòng gym, mỹ phẩm, thời trang, điện thoại, vật liệu xây dựng, cà phê, nhà hàng, tiệm bánh, trung tâm tiếng Anh và homestay. Bấm thử như khách của bạn: chọn màu sơn, gợi ý size, tính trả góp, đặt bánh, đặt lịch, xem phòng trống.</p>
     <div class="hero-ctas">
       <a class="btn btn-grad" href="#mau">Xem các mẫu</a>
-      <a class="btn btn-line" href="#lien-he">Nhận báo giá</a>
+      <a class="btn btn-line" href="#lien-he" data-quote="web">Nhận báo giá</a>
     </div>
     <div class="facts">
       <div><b>15 ngành</b><span>có mẫu dùng thử ngay</span></div>
@@ -226,6 +237,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 100px;color:var(--ink-sof
       <p>Tư vấn và báo giá miễn phí. Gửi mẫu bạn thích, MITSOFT gọi lại trong ngày.</p>
     </div>
     <div class="contact-btns">
+      <a class="cb-form" href="https://mitsoft.com.vn/bao-gia?loai=web" data-quote="web">Điền form nhận báo giá<small>Chọn vài ý, để lại số điện thoại, khoảng 1 phút</small></a>
       <a class="cb-call" href="tel:0963799155">Gọi tư vấn<small>0963 799 155</small></a>
       <a class="cb-zalo" href="https://zalo.me/3976730376049280833" target="_blank" rel="noopener">Nhắn Zalo<small>Zalo MITSOFT</small></a>
       <a class="cb-mail" href="mailto:contact@mitsoft.com.vn?subject=Tư%20vấn%20làm%20website">Gửi email<small>contact@mitsoft.com.vn</small></a>
@@ -266,25 +278,37 @@ const S=[
 ];
 const g=document.getElementById('g');
 g.innerHTML=S.map(([d,n,grp,c,desc,ft])=>`<article class="card" data-g="${grp}">
- <div class="stage" style="background:${c}"><div class="phone"><div class="screen"><iframe src="${d}/" title="Xem trước ${n}" loading="lazy" tabindex="-1"></iframe></div></div></div>
+ <div class="stage" style="background:${c}"><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><span>${d}</span></div><div class="bw-scr"><iframe src="${d}/" title="Xem trước ${n} trên máy tính" loading="lazy" tabindex="-1"></iframe></div></div><div class="mini" aria-hidden="true"><div class="scr"><iframe src="${d}/" title="Xem trước ${n} trên điện thoại" loading="lazy" tabindex="-1"></iframe></div></div></div>
  <h3>${n}</h3><p>${desc}</p><div class="feat">${ft.map(x=>`<span>${x}</span>`).join('')}</div>
- <div class="acts"><a class="p" href="${d}/">Mở mẫu</a><a href="${d}/" target="_blank" rel="noopener">Tab mới</a></div></article>`).join('');
+ <div class="acts"><a class="p" href="${d}/">Mở mẫu</a><a href="https://mitsoft.com.vn/bao-gia?loai=web&amp;mau=${d}" data-quote="web" data-mau="${d}">Báo giá mẫu này</a></div></article>`).join('');
 document.getElementById('f').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  document.querySelectorAll('#f button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- g.querySelectorAll('.card').forEach(c=>c.style.display=(b.dataset.g==='all'||c.dataset.g===b.dataset.g)?'':'none')};
-// rê chuột vào thẻ: màn hình điện thoại tự cuộn xuống như đang lướt xem; rời chuột: cuộn về đầu trang
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(hover: hover)').matches){
- const run=(c,down)=>{const f=c.querySelector('iframe');let w;try{w=f.contentWindow;w.document.documentElement.style.scrollBehavior='auto'}catch(e){return}
-  cancelAnimationFrame(c._raf);const d=w.document.documentElement,max=d.scrollHeight-w.innerHeight;if(max<=0)return;
+ g.querySelectorAll('.card').forEach(c=>c.style.display=(b.dataset.g==='all'||c.dataset.g===b.dataset.g)?'':'none');fitBw()};
+// khung máy tính: tính tỉ lệ thu nhỏ theo bề rộng thật của khung
+const fitBw=()=>g.querySelectorAll('.bw-scr').forEach(b=>{const w=b.clientWidth;if(!w)return;const k=w/1280;b.style.setProperty('--k',k);b.style.setProperty('--h',b.clientHeight+'px')});
+fitBw();addEventListener('resize',fitBw);
+// máy tính: rê chuột vào thẻ thì hai màn hình tự cuộn xuống như đang lướt xem, rời chuột thì cuộn về đầu trang
+// điện thoại: thẻ nằm giữa màn hình thì tự cuộn, chạm vào khung để dừng hoặc chạy lại
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const run=(f,down)=>{let w;try{w=f.contentWindow;w.document.documentElement.style.scrollBehavior='auto'}catch(e){return}
+  cancelAnimationFrame(f._raf);const d=w.document.documentElement,max=d.scrollHeight-w.innerHeight;if(max<=0)return;
   const from=w.scrollY,to=down?max:0,dist=Math.abs(to-from);if(!dist)return;
-  const dur=down?Math.min(22000,Math.max(5000,dist*2.2)):Math.min(900,300+dist*.05),t0=performance.now();
-  const ease=down?(x=>x<.06?x*x/.12:x-.03):(x=>1-Math.pow(1-x,3)); // xuống: đều tay sau khi bắt đầu nhẹ; lên: nhanh rồi chậm lại
-  const step=t=>{const x=Math.min(1,(t-t0)/dur);w.scrollTo(0,from+(to-from)*Math.min(1,ease(x)/(down?.97:1)));if(x<1)c._raf=requestAnimationFrame(step)};
-  c._raf=requestAnimationFrame(step)};
+  const dur=down?Math.min(22000,Math.max(6000,dist*2.2)):Math.min(900,300+dist*.05),t0=performance.now();
+  const ease=down?(x=>x<.06?x*x/.12:x-.03):(x=>1-Math.pow(1-x,3));
+  const step=t=>{const x=Math.min(1,(t-t0)/dur);w.scrollTo(0,from+(to-from)*Math.min(1,ease(x)/(down?.97:1)));if(x<1)f._raf=requestAnimationFrame(step)};
+  f._raf=requestAnimationFrame(step)};
+ const hover=matchMedia('(hover: hover)').matches;
+ const go=(c,down)=>{clearTimeout(c._t);c._on=down;const fs=c.querySelectorAll('.stage iframe');if(down)c._t=setTimeout(()=>fs.forEach(f=>run(f,true)),hover?250:400);else fs.forEach(f=>run(f,false))};
+ const stop=c=>{clearTimeout(c._t);c._on=false;c.querySelectorAll('.stage iframe').forEach(f=>cancelAnimationFrame(f._raf))};
  g.querySelectorAll('.card').forEach(c=>{const st=c.querySelector('.stage');
-  st.addEventListener('mouseenter',()=>{clearTimeout(c._t);c._t=setTimeout(()=>run(c,true),250)});
-  st.addEventListener('mouseleave',()=>{clearTimeout(c._t);run(c,false)})});
+  if(hover){st.addEventListener('mouseenter',()=>go(c,true));st.addEventListener('mouseleave',()=>go(c,false))}
+  else st.addEventListener('click',()=>c._on?stop(c):go(c,true))});
+ if(!hover&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target.closest('.card');if(e.isIntersecting)go(c,true);else if(c._on!==undefined)go(c,false)}),{rootMargin:'-30% 0px -30% 0px'});
+  g.querySelectorAll('.card').forEach(c=>io.observe(c.querySelector('.stage')))
+ }
 }
 </script>
+<script src="assets/bao-gia.js?v=85294f3c" defer></script>
 </body>
 </html>

@@ -32,6 +32,8 @@ dialog.cs::backdrop{background:rgba(0,0,0,.5)}
 .mau-bar a,.mau-bar button{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:0;border-radius:10px;background:none;color:#e9eee9;font:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
 .mau-bar a{background:#2f7d32;color:#fff}
 .mau-bar a:hover{background:#3a9a3e}
+.mau-bar a.mau-bg{background:#fc6d03;margin-left:4px}
+.mau-bar a.mau-bg:hover{background:#e25c00}
 .mau-bar button{padding:0 10px}
 .mau-bar button:hover{background:rgba(255,255,255,.1)}
 .mau-bar button[aria-pressed=true]{background:#fff;color:#1b231d}

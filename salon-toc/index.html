@@ -66,7 +66,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(20,20,20,.94);backdrop-f
 
 /* dịch vụ + đặt lịch */
 .book{background:var(--ink-2)}
-.book-g{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+.book-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
 .svc{list-style:none;margin-top:24px}
 .svc label{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line);cursor:pointer}
 .svc input{width:20px;height:20px;accent-color:var(--red)}
@@ -123,7 +123,7 @@ footer{background:#0c0c0c;color:var(--mute);padding:52px 0 40px;font-size:.95rem
   .menu{display:none;position:absolute;top:74px;left:0;right:0;background:var(--ink);flex-direction:column;padding:18px;gap:16px;border-bottom:1px solid var(--line)}
   .menu.open{display:flex}
   .styles{grid-template-columns:1fr 1fr}
-  .book-g,.member-g{grid-template-columns:1fr}
+  .book-g,.member-g{grid-template-columns:minmax(0,1fr)}
   .revs{grid-template-columns:1fr}
   .callbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:60}
   .callbar a{padding:15px;text-align:center;text-decoration:none;font-weight:700;background:var(--ink-3);color:var(--cream)}
@@ -134,7 +134,7 @@ footer{background:#0c0c0c;color:var(--mute);padding:52px 0 40px;font-size:.95rem
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pole{animation:none}.st img{transition:none}}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css?v=e064fb35">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=85294f3c">
 </head>
 <body>
 <header>
@@ -301,6 +301,6 @@ const burger=document.querySelector('.burger'),menu=document.querySelector('.men
 burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
 menu.onclick=e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}};
 </script>
-<script src="../assets/chan-trang.js?v=e064fb35" defer></script>
+<script src="../assets/chan-trang.js?v=85294f3c" defer></script>
 </body>
 </html>
