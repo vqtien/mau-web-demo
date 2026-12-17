@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mộc Farm – Rau củ, thịt cá sạch giao tận nhà mỗi sáng</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2218%22%20fill%3D%22%231f3b24%22%2F%3E%3Cpath%20d%3D%22M20%2031V17%22%20stroke%3D%22%23f2c14e%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M20%2020c-6%200-9-4-9-9%206%200%209%204%209%209Z%22%20fill%3D%22%237cc16a%22%2F%3E%3Cpath%20d%3D%22M20%2024c5%200%208-3.5%208-8-5%200-8%203.5-8%208Z%22%20fill%3D%22%23a6d98d%22%2F%3E%3Cpath%20d%3D%22M12%2031h16%22%20stroke%3D%22%23f2c14e%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mitsoft.com.vn/mau-web/thuc-pham-sach/">
+<!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/thuc-pham-sach/"+location.hash)</script>
+<meta name="description" content="Mộc Farm: rau củ VietGAP, trái cây, thịt cá, gạo sạch. Hộp rau theo tuần, tra nguồn gốc theo mã lô, giao sáng trước 11 giờ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f4ec;--leaf:#3e7c3a;--deep:#1f3b24;--soil:#5a3e2b;--sun:#f2c14e;--tomato:#d4563b;--ink:#1f2a1f;--soft:#6b6f63;--line:#e3dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2,h3{font-family:'Lora',Georgia,serif;line-height:1.15;font-weight:600}
+
+.topbar{background:var(--deep);color:#e9efe3;font-size:.86rem;padding:8px 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.topbar b{color:var(--sun)}
+header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:70px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:'Lora',serif;font-weight:700;font-size:1.5rem;color:var(--deep)}
+.logo .lg{width:40px;height:40px;flex:none}
+.nav nav{display:flex;gap:22px;margin-left:16px;font-weight:500}
+.nav nav a:hover{color:var(--leaf)}
+.search{flex:1;max-width:300px;margin-left:auto;display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search input{border:0;background:none;padding:10px 6px;width:100%;outline:none}
+.cart-btn{background:var(--leaf);color:#fff;border:0;border-radius:12px;padding:10px 16px;display:flex;gap:8px;align-items:center;font-weight:700}
+.cart-btn .n{background:var(--sun);color:var(--deep);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.8rem}
+
+.hero{position:relative;min-height:540px;display:flex;align-items:flex-end;color:#fff;padding:0}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,38,22,.86) 0%,rgba(20,38,22,.55) 50%,rgba(20,38,22,.05) 100%);z-index:1}
+.hero .wrap{position:relative;z-index:2;padding:72px 0 56px}
+.hero small{display:inline-block;background:var(--sun);color:var(--deep);font-weight:700;border-radius:8px;padding:4px 10px;margin-bottom:16px}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.4rem);max-width:12em}
+.hero p{font-size:1.12rem;max-width:32em;margin:18px 0 26px;opacity:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;border:2px solid var(--leaf);font-weight:700;background:var(--leaf);color:#fff}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--deep)}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.slot{background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;display:inline-flex;gap:12px;align-items:center;margin-top:28px;font-size:.95rem}
+.slot .dot{width:12px;height:12px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 5px rgba(62,124,58,.18);flex:none}
+.slot.off .dot{background:var(--tomato);box-shadow:0 0 0 5px rgba(212,86,59,.18)}
+
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:#fff}
+.trust div{padding:20px 3%;border-right:1px solid var(--line);font-size:.92rem;color:var(--soft)}
+.trust div:last-child{border:0}
+.trust b{display:block;color:var(--ink);font-size:1rem}
+
+section{padding:76px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.sh h2{font-size:clamp(1.9rem,3.6vw,2.9rem);color:var(--deep)}
+.sh p{max-width:32em;color:var(--soft)}
+
+/* sản phẩm */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card .im{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9e4d6}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .im img{transform:scale(1.05)}
+.tag{position:absolute;top:10px;left:10px;background:var(--tomato);color:#fff;font-size:.76rem;font-weight:700;border-radius:6px;padding:3px 8px}
+.cert{position:absolute;bottom:10px;left:10px;background:rgba(255,255,255,.94);color:var(--leaf);font-size:.72rem;font-weight:700;border-radius:6px;padding:3px 8px}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.card .br{font-size:.8rem;color:var(--soft)}
+.card h3{font-family:'Be Vietnam Pro',sans-serif;font-size:1rem;font-weight:700;margin:2px 0 6px}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.price{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.price b{font-size:1.1rem;color:var(--leaf)}
+.price small{color:var(--soft);font-size:.8rem}
+.price s{color:var(--soft);font-size:.82rem}
+.add{flex:none;width:40px;height:40px;border-radius:10px;border:0;background:var(--sun);color:var(--deep);font-size:1.4rem;font-weight:700;line-height:1}
+.add:active{transform:scale(.9)}
+
+/* hộp rau tuần */
+.box{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.box-l{padding:40px}
+.box-l h2{font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--deep)}
+.box-l .lead{color:var(--soft);margin:10px 0 22px}
+.fld{margin-bottom:18px}
+.fld>span{display:block;font-weight:700;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 14px}
+.seg button[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.box-r{background:var(--deep);color:#fff;padding:40px;display:flex;flex-direction:column}
+.box-r .pr{font-family:'Lora',serif;font-size:3rem;color:var(--sun);line-height:1}
+.box-r .pr small{font-size:1rem;color:#cfdccb;font-family:'Be Vietnam Pro',sans-serif}
+.box-r ul{list-style:none;margin:20px 0;display:grid;gap:8px}
+.box-r li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(255,255,255,.2);padding-bottom:8px}
+.box-r .inside{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.box-r .inside span{background:rgba(255,255,255,.1);border-radius:8px;padding:4px 10px;font-size:.88rem}
+.box-r .btn{margin-top:auto;background:var(--sun);border-color:var(--sun);color:var(--deep)}
+
+/* truy xuất */
+.trace{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:center}
+.trace form{display:flex;gap:10px;margin:18px 0 10px}
+.trace input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff;text-transform:uppercase}
+.trace .hint{font-size:.88rem;color:var(--soft)}
+.trace .hint button{background:none;border:0;color:var(--leaf);font-weight:700;text-decoration:underline;padding:0}
+.lot{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;min-height:260px}
+.lot .ph{display:grid;grid-template-columns:160px 1fr}
+.lot .ph img{width:100%;height:100%;object-fit:cover;min-height:200px}
+.lot .info{padding:20px 22px}
+.lot .info h3{font-size:1.35rem;color:var(--deep)}
+.lot dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:12px;font-size:.94rem}
+.lot dt{color:var(--soft)}
+.lot dd{font-weight:600}
+.steps{display:flex;border-top:1px solid var(--line)}
+.steps div{flex:1;padding:12px 14px;font-size:.84rem;border-right:1px solid var(--line)}
+.steps div:last-child{border:0}
+.steps b{display:block;color:var(--leaf)}
+.lot .empty{padding:60px 24px;text-align:center;color:var(--soft)}
+
+/* vườn + đánh giá */
+.farms{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.farm{position:relative;border-radius:20px;overflow:hidden;min-height:320px;display:flex;align-items:flex-end;color:#fff}
+.farm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.farm::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(15,30,17,.85))}
+.farm div{position:relative;z-index:1;padding:20px}
+.farm small{color:var(--sun);font-weight:700}
+.farm h3{font-size:1.35rem}
+.farm .go{font-weight:700;color:var(--sun);text-decoration:underline;text-underline-offset:3px}
+.farm div p{margin-bottom:8px}
+.farm:hover img{transform:scale(1.04)}
+.farm img{transition:transform .5s}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.rev .st{color:#c58b00}
+.rev p{margin:10px 0 14px}
+.rev b{display:block}
+.rev small{color:var(--soft)}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(20,30,20,.5);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.cart-open .overlay{opacity:1;pointer-events:auto}
+.cart-open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:1.4rem;color:var(--deep)}
+.x{background:none;border:0;font-size:1.6rem;width:40px;height:40px}
+.items{flex:1;overflow:auto;padding:12px 24px}
+.it{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.it img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.it .q{display:flex;align-items:center;gap:8px;margin-top:6px}
+.it .q button{width:28px;height:28px;border-radius:8px;border:1px solid var(--leaf);background:#fff}
+.empty{text-align:center;padding:60px 0;color:var(--soft)}
+.df{padding:20px 24px;border-top:1px solid var(--line)}
+.df select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px;background:#fff}
+.ship{font-size:.88rem;margin-bottom:12px}
+.ship .bar{height:6px;background:#ece6d6;border-radius:6px;margin-top:6px;overflow:hidden}
+.ship .bar i{display:block;height:100%;background:var(--leaf)}
+.total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:700;margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--deep);color:#fff;padding:12px 20px;border-radius:12px;z-index:95;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+footer{background:var(--deep);color:#c9d6c4;padding:56px 0 40px;font-size:.95rem}
+.mobile-nav{display:none}
+@media (max-width:960px){
+  .nav nav,.search{display:none}
+  .cart-btn{margin-left:auto}
+  .hero{min-height:520px}
+  .hero::before{background:linear-gradient(0deg,rgba(20,38,22,.92) 10%,rgba(20,38,22,.4) 100%)}
+  .trust{grid-template-columns:1fr 1fr}
+  .trust div{border-bottom:1px solid var(--line)}
+  .trust div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .box,.trace{grid-template-columns:1fr}
+  .box-l,.box-r{padding:28px 20px}
+  .farms,.revs{grid-template-columns:1fr}
+  .farm{min-height:240px}
+  section{padding:52px 0}
+  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:70;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+  .mobile-nav a,.mobile-nav button{background:none;border:0;color:inherit;display:flex;flex-direction:column;align-items:center;font-size:.75rem;gap:2px;min-width:60px}
+  .mobile-nav span{font-size:1.25rem}
+  footer{padding-bottom:90px}
+}
+@media (max-width:480px){
+  .card .bd{padding:10px}
+  .card h3{font-size:.92rem}
+  .price b{font-size:1rem}
+  .add{width:36px;height:36px}
+  .lot .ph{grid-template-columns:1fr}
+  .lot .ph img{min-height:0;aspect-ratio:16/9}
+  .steps{flex-wrap:wrap}
+  .steps div{flex:1 1 50%;border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.xem-tat-ca{display:inline-block;padding:.7em 1.5em;border-radius:12px;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:700;color:var(--deep)}.xem-tat-ca:hover{opacity:.75}.sp-link:hover{text-decoration:underline;text-underline-offset:3px}a.sp-img{display:block;height:100%}
+</style>
+<link rel="stylesheet" href="../assets/chan-trang.css?v=16cb50ce">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Đặt trước <b>21:00</b> giao sáng mai · Miễn phí giao đơn từ <b>300K</b></span><span>Hotline 0912 345 678</span></div></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#1f3b24"/><path d="M20 31V17" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round"/><path d="M20 20c-6 0-9-4-9-9 6 0 9 4 9 9Z" fill="#7cc16a"/><path d="M20 24c5 0 8-3.5 8-8-5 0-8 3.5-8 8Z" fill="#a6d98d"/><path d="M12 31h16" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round"/></svg><span>Mộc Farm</span></a>
+    <nav><a href="#san-pham">Thực phẩm</a><a href="#hop-rau">Hộp rau tuần</a><a href="#nguon-goc">Tra nguồn gốc</a><a href="#nong-trai">Nông trại</a></nav>
+    <label class="search"><span aria-hidden="true">🔍</span><input id="q" placeholder="Tìm rau, thịt, gạo…" aria-label="Tìm thực phẩm"></label>
+    <button class="cart-btn" onclick="openCart()" aria-label="Giỏ hàng">Giỏ <span class="n" id="cn">0</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1800&q=75" alt="Sạp rau củ quả tươi">
+  <div class="wrap">
+    <small>Rau thu hoạch lúc 4 giờ sáng</small>
+    <h1>Bữa cơm nhà ngon hơn từ rau sạch biết rõ nguồn gốc.</h1>
+    <p>Rau củ VietGAP từ 12 nông trại Đà Lạt, Mộc Châu, Củ Chi. Thịt cá có giấy kiểm dịch, gạo mới xay mỗi tuần. Mỗi túi rau có mã lô để bạn tự tra nơi trồng.</p>
+    <div class="btns"><a class="btn sun" href="#san-pham">Đi chợ online</a><a class="btn ghost" href="#hop-rau">Đặt hộp rau tuần</a></div>
+    <div class="slot" id="slot"><span class="dot"></span><span id="slotT"></span></div>
+  </div>
+</section>
+<div class="trust">
+  <div><b>VietGAP, hữu cơ</b>Giấy chứng nhận công khai từng vườn</div>
+  <div><b>Mã lô trên mỗi túi</b>Tra nơi trồng, ngày thu hoạch</div>
+  <div><b>Đổi ngay nếu dập úng</b>Chụp ảnh gửi Zalo là xong</div>
+  <div><b>Túi giấy, hộp bã mía</b>Hạn chế ni lông</div>
+</div>
+
+<section id="san-pham">
+  <div class="wrap">
+    <div class="sh"><h2>Chợ sáng nay</h2><p>Giá theo ngày, có thể lên xuống theo mùa. Rau ăn lá đóng túi 300 – 500 g.</p></div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+    <p style="text-align:center;margin-top:28px"><a class="xem-tat-ca" id="xtc" href="danh-muc.html">Xem tất cả thực phẩm</a></p>
+  </div>
+</section>
+
+<section id="hop-rau" style="padding-top:0">
+  <div class="wrap">
+    <div class="box">
+      <div class="box-l">
+        <h2>Hộp rau theo tuần, khỏi nghĩ hôm nay ăn gì</h2>
+        <p class="lead">Mộc Farm chọn rau đúng mùa, giao 1 hoặc 2 lần mỗi tuần. Bạn có thể bỏ tuần, đổi món qua Zalo trước 1 ngày.</p>
+        <div class="fld"><span>Nhà bạn có mấy người?</span><div class="seg" id="hNguoi"><button data-v="2" aria-pressed="false">2 người</button><button data-v="3" aria-pressed="true">3 – 4 người</button><button data-v="5" aria-pressed="false">5 – 6 người</button></div></div>
+        <div class="fld"><span>Loại hộp</span><div class="seg" id="hLoai"><button data-v="rau" aria-pressed="true">Rau củ quả</button><button data-v="man" aria-pressed="false">Rau + thịt cá</button><button data-v="chay" aria-pressed="false">Ăn chay</button></div></div>
+        <div class="fld"><span>Giao mấy lần mỗi tuần?</span><div class="seg" id="hLan"><button data-v="1" aria-pressed="false">1 lần (thứ Hai)</button><button data-v="2" aria-pressed="true">2 lần (thứ Hai, thứ Năm)</button></div></div>
+      </div>
+      <div class="box-r" aria-live="polite" id="hRes"></div>
+    </div>
+  </div>
+</section>
+
+<section id="nguon-goc" style="padding-top:0">
+  <div class="wrap trace">
+    <div>
+      <div class="sh" style="margin-bottom:0"><h2>Tra nguồn gốc bằng mã lô</h2></div>
+      <p style="color:var(--soft);margin-top:10px">Mỗi túi rau, khay thịt đều có tem mã lô. Nhập mã để xem nông trại, ngày thu hoạch, kết quả kiểm tra dư lượng thuốc.</p>
+      <form id="trace"><input id="lotIn" placeholder="Ví dụ: MOC-2412" aria-label="Mã lô" maxlength="12"><button class="btn">Tra cứu</button></form>
+      <p class="hint">Thử mã mẫu: <button type="button" data-lot="MOC-2412">MOC-2412</button> · <button type="button" data-lot="MOC-3307">MOC-3307</button> · <button type="button" data-lot="MOC-5150">MOC-5150</button></p>
+    </div>
+    <div class="lot" id="lot" aria-live="polite"><div class="empty">Nhập mã lô in trên tem để xem thông tin.</div></div>
+  </div>
+</section>
+
+<section id="nong-trai" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2>Nông trại của Mộc Farm</h2><p>Đội ngũ đến vườn mỗi tháng, lấy mẫu kiểm tra ngẫu nhiên tại phòng thí nghiệm độc lập.</p></div>
+    <div class="farms">
+      <a class="farm" href="trang.html?p=vuon-co-lan"><img loading="lazy" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&h=700&fit=crop&q=70" alt="Rau củ Đà Lạt"><div><small>Đà Lạt · VietGAP</small><h3>Vườn rau cô Lan</h3><p>Xà lách, cải bó xôi, cà rốt. Trồng nhà kính, tưới nhỏ giọt.</p><span class="go">Xem nông trại</span></div></a>
+      <a class="farm" href="trang.html?p=vuon-sau-tam"><img loading="lazy" src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&h=700&fit=crop&q=70" alt="Trái cây miền Tây"><div><small>Bến Tre · Hữu cơ</small><h3>Vườn trái cây Sáu Tâm</h3><p>Bưởi da xanh, xoài cát, chuối. Không phun thuốc kích chín.</p><span class="go">Xem nông trại</span></div></a>
+      <a class="farm" href="trang.html?p=htx-lua-thom"><img loading="lazy" src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&h=700&fit=crop&q=70" alt="Gạo mới xay"><div><small>Sóc Trăng · ST25</small><h3>Hợp tác xã Lúa Thơm</h3><p>Gạo ST25 xay mỗi tuần, đóng túi hút chân không 5 kg.</p><span class="go">Xem nông trại</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="danh-gia" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2>Khách quen nói gì</h2><p>4,8/5 từ hơn 3.400 đơn hàng có đánh giá.</p></div>
+    <div class="revs">
+      <div class="rev"><span class="st">★★★★★</span><p>Rau để tủ lạnh được 5 ngày vẫn tươi. Tra mã lô thấy đúng ngày thu hoạch hôm trước, rất yên tâm cho con ăn.</p><b>Chị Hạnh</b><small>Hộp rau 3 – 4 người · Quận 7</small></div>
+      <div class="rev"><span class="st">★★★★★</span><p>Đặt 9 giờ tối, 7 giờ sáng đã có hàng trước cửa. Thịt heo thơm, không bị ra nước khi chiên.</p><b>Anh Tuấn</b><small>Khách đi chợ online · Thủ Đức</small></div>
+      <div class="rev"><span class="st">★★★★☆</span><p>Có lần bị dập 2 quả cà chua, nhắn Zalo là được hoàn tiền ngay trong ngày. Giao bằng túi giấy rất thích.</p><b>Cô Mai</b><small>Hộp rau chay · Bình Thạnh</small></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft" style="--ft-ac:#f2c14e;--tc-ac:#3e7c3a">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#1f3b24"/><path d="M20 31V17" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round"/><path d="M20 20c-6 0-9-4-9-9 6 0 9 4 9 9Z" fill="#7cc16a"/><path d="M20 24c5 0 8-3.5 8-8-5 0-8 3.5-8 8Z" fill="#a6d98d"/><path d="M12 31h16" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round"/></svg><span>Mộc Farm</span></a>
+      <p>Rau củ, thịt cá sạch biết rõ nguồn gốc, giao tận nhà mỗi sáng.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="youtube" aria-label="YouTube"></a></div>
+    </div>
+    <div><h4>Về chúng tôi</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#nong-trai">Nông trại</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li></ul></div>
+    <div><h4>Chính sách</h4><ul><li><a href="#" data-cs="doi-tra">Chính sách đổi trả</a></li><li><a href="#" data-cs="van-chuyen">Giao hàng</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Cửa hàng</h4><ul><li>102 Nguyễn Thị Thập, Quận 7, TP.HCM</li><li><a href="tel:0912345678">0912 345 678</a></li><li>6:00 – 20:00 mỗi ngày</li></ul></div>
+  </div>
+  <div class="wrap ft-copy"><span>© 2026 Mộc Farm</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
+
+<nav class="mobile-nav">
+  <a href="#"><span>🏠</span>Trang chủ</a>
+  <a href="#san-pham"><span>🥬</span>Thực phẩm</a>
+  <a href="#nguon-goc"><span>🔎</span>Mã lô</a>
+  <button onclick="openCart()"><span>🧺</span><i style="font-style:normal">Giỏ (<b id="cn2">0</b>)</i></button>
+</nav>
+
+<div class="overlay" onclick="closeCart()"></div>
+<aside class="drawer" aria-label="Giỏ hàng">
+  <div class="dh"><h3>Giỏ đi chợ</h3><button class="x" onclick="closeCart()" aria-label="Đóng">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <select id="when" aria-label="Khung giờ giao"></select>
+    <div class="ship" id="ship"></div>
+    <div class="total"><span>Tạm tính</span><span id="tt">0đ</span></div>
+    <button class="btn" style="width:100%" onclick="checkout()">Đặt hàng</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const SLUG=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const U=(id,w=600)=>`https://images.unsplash.com/photo-${id}?w=${w}&h=${Math.round(w*.75)}&fit=crop&q=70`;
+const P=[
+ {id:1,n:'Xà lách thủy canh Đà Lạt',b:'Vườn cô Lan',p:28000,o:0,u:'túi 300g',c:'rau',img:'1540420773420-3366772f4999',t:'',cert:'VietGAP'},
+ {id:2,n:'Cà chua cherry',b:'Vườn cô Lan',p:45000,o:55000,u:'hộp 500g',c:'cu',img:'1567306301408-9b74779a11af',t:'-18%',cert:'VietGAP'},
+ {id:3,n:'Cà rốt Đà Lạt',b:'HTX Xuân Thọ',p:32000,o:0,u:'kg',c:'cu',img:'1471193945509-9ad0617afabf',t:'',cert:'VietGAP'},
+ {id:4,n:'Trái cây mix theo mùa',b:'Vườn Sáu Tâm',p:189000,o:0,u:'giỏ 2kg',c:'traicay',img:'1610832958506-aa56368176cf',t:'Bán chạy',cert:'Hữu cơ'},
+ {id:5,n:'Thịt ba chỉ heo quế',b:'Trang trại Quế Lâm',p:189000,o:0,u:'kg',c:'thit',img:'1607623814075-e51df1bdc82f',t:'',cert:'Kiểm dịch'},
+ {id:6,n:'Gạo ST25 mới xay',b:'HTX Lúa Thơm',p:185000,o:210000,u:'túi 5kg',c:'gao',img:'1586201375761-83865001e31c',t:'-12%',cert:'Hữu cơ'},
+ {id:7,n:'Rau củ nấu canh tổng hợp',b:'Mộc Farm',p:35000,o:0,u:'khay 500g',c:'rau',img:'1518843875459-f738682238a6',t:'Tiện nấu',cert:'VietGAP'},
+ {id:8,n:'Cơm gạo lứt rau củ ăn liền',b:'Bếp Mộc',p:55000,o:0,u:'hộp',c:'gao',img:'1584269600464-37b1b58a9fe7',t:'Mới',cert:'Làm trong ngày'}
+];
+const CATS=[['all','Tất cả'],['rau','Rau ăn lá'],['cu','Củ quả'],['traicay','Trái cây'],['thit','Thịt, cá'],['gao','Gạo, đồ khô']];
+const fmt=n=>n.toLocaleString('vi-VN')+'đ';
+let cat='all',kw='';
+const fEl=document.getElementById('filters');
+fEl.innerHTML=CATS.map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+fEl.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;fEl.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()};
+document.getElementById('q').oninput=e=>{kw=e.target.value.toLowerCase();draw();document.getElementById('san-pham').scrollIntoView()};
+function draw(){
+  document.getElementById('xtc').href='danh-muc.html'+(cat==='all'?'':'?c='+cat);
+  const list=P.filter(p=>(cat==='all'||p.c===cat)&&p.n.toLowerCase().includes(kw));
+  document.getElementById('grid').innerHTML=list.length?list.map(p=>`
+  <article class="card"><div class="im"><a class="sp-img" href="san-pham.html?id=${SLUG(p.n)}"><img loading="lazy" src="${U(p.img)}" alt="${p.n}"></a>${p.t?`<span class="tag">${p.t}</span>`:''}<span class="cert">✓ ${p.cert}</span></div>
+  <div class="bd"><span class="br">${p.b}</span><h3><a class="sp-link" href="san-pham.html?id=${SLUG(p.n)}">${p.n}</a></h3>
+  <div class="row"><span class="price"><b>${fmt(p.p)}</b><small>/ ${p.u}${p.o?` · <s>${fmt(p.o)}</s>`:''}</small></span><button class="add" onclick="add(${p.id})" aria-label="Thêm ${p.n} vào giỏ">+</button></div></div></article>`).join(''):'<p>Chưa có món phù hợp. Mời bạn thử từ khóa hoặc nhóm khác.</p>';
+}
+draw();
+
+// khung giờ giao: đặt trước 21:00 giao sáng mai; trước 9:00 còn kịp giao chiều nay
+function slotInfo(){const h=new Date().getHours();return h<9?['Còn kịp giao chiều nay 15:00 – 18:00','on']:h<21?['Đặt trước 21:00, giao sáng mai 6:30 – 10:30','on']:['Đã qua 21:00: đơn mới giao sáng ngày kia','off']}
+const [st,sc]=slotInfo();document.getElementById('slotT').textContent=st;document.getElementById('slot').classList.toggle('off',sc==='off');
+document.getElementById('when').innerHTML=['Sáng mai 6:30 – 8:30','Sáng mai 8:30 – 10:30','Chiều mai 16:00 – 18:00'].map(x=>`<option>${x}</option>`).join('');
+
+// giỏ hàng
+let cart=JSON.parse(localStorage.getItem('mocCart')||'{}');
+function save(){localStorage.setItem('mocCart',JSON.stringify(cart));drawCart()}
+function add(id){cart[id]=(cart[id]||0)+1;save();toast('Đã thêm vào giỏ')}
+function qty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];save()}
+function drawCart(){
+  const ids=Object.keys(cart).filter(id=>P.some(x=>x.id==id));let n=0,t=0;
+  document.getElementById('items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id==id);n+=cart[id];t+=p.p*cart[id];
+    return `<div class="it"><img src="${U(p.img,160)}" alt=""><div style="flex:1"><b>${p.n}</b><br><small>${fmt(p.p)} / ${p.u}</small><div class="q"><button onclick="qty(${id},-1)" aria-label="Giảm">−</button>${cart[id]}<button onclick="qty(${id},1)" aria-label="Tăng">+</button></div></div></div>`}).join(''):'<div class="empty">Giỏ đang trống.<br>Mời bạn chọn rau, thịt cho bữa mai.</div>';
+  document.getElementById('cn').textContent=n;document.getElementById('cn2').textContent=n;
+  document.getElementById('tt').textContent=fmt(t);
+  const left=300000-t;
+  document.getElementById('ship').innerHTML=(left>0?`Mua thêm <b>${fmt(left)}</b> để được miễn phí giao hàng`:'Đơn của bạn được <b>miễn phí giao hàng</b>')+`<div class="bar"><i style="width:${Math.min(100,t/3000)}%"></i></div>`;
+}
+drawCart();
+function openCart(){document.body.classList.add('cart-open')}
+function closeCart(){document.body.classList.remove('cart-open')}
+function checkout(){if(!Object.keys(cart).length){toast('Giỏ đang trống');return}const w=document.getElementById('when').value;cart={};save();closeCart();toast(`Đặt hàng thành công! Giao ${w.toLowerCase()}.`)}
+let tt;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2800)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+
+// hộp rau tuần
+const H={nguoi:'3',loai:'rau',lan:'2'};
+const seg=(id,key)=>{const el=document.getElementById(id);el.onclick=e=>{const b=e.target.closest('button');if(!b)return;H[key]=b.dataset.v;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));hop()}};
+seg('hNguoi','nguoi');seg('hLoai','loai');seg('hLan','lan');
+const IN={rau:['Xà lách','Cải ngọt','Bí đỏ','Cà rốt','Cà chua','Dưa leo','Rau thơm','Trái cây mùa'],man:['Rau ăn lá 3 loại','Củ quả 3 loại','Thịt heo quế 500g','Cá basa phi lê','Trứng gà ta 10 quả','Trái cây mùa'],chay:['Rau ăn lá 4 loại','Nấm 2 loại','Đậu hũ non','Củ quả 3 loại','Đậu gà','Trái cây mùa']};
+function hop(){
+  const ng=+H.nguoi,lan=+H.lan,base={rau:90000,man:210000,chay:120000}[H.loai],kg={rau:2.5,man:3.2,chay:2.8}[H.loai];
+  const he=ng===2?.6:ng===3?1:1.45,per=Math.round(base*he/1000)*1000,week=per*lan,save=Math.round(week*.08/1000)*1000;
+  document.getElementById('hRes').innerHTML=`<p style="color:#cfdccb">Mỗi tuần</p><div class="pr">${fmt(week-save)}<small> · tiết kiệm ${fmt(save)} so với mua lẻ</small></div>
+  <ul><li><span>Mỗi lần giao</span><b>~${(kg*he).toFixed(1).replace('.',',')} kg · ${fmt(per)}</b></li><li><span>Ngày giao</span><b>${lan===2?'Thứ Hai, thứ Năm':'Thứ Hai'}, 6:30 – 10:30</b></li><li><span>Đủ dùng cho</span><b>${ng===2?'2 người':ng===3?'3 – 4 người':'5 – 6 người'}, ${lan===2?'7':'3 – 4'} ngày</b></li></ul>
+  <p style="font-weight:700;margin-bottom:8px">Tuần này trong hộp có</p><div class="inside">${IN[H.loai].map(x=>`<span>${x}</span>`).join('')}</div>
+  <button class="btn" onclick="toast('Đã đăng ký hộp rau tuần. Mộc Farm gọi xác nhận trong 15 phút.')">Đăng ký hộp rau</button>`;
+}
+hop();
+
+// tra mã lô (dữ liệu mẫu)
+const LOT={'MOC-2412':{n:'Xà lách thủy canh',f:'Vườn cô Lan, Phường 7, Đà Lạt',c:'VietGAP số VG-2251',d:'Hôm qua, 4:30 sáng',t:'Không phát hiện dư lượng (12 chỉ tiêu)',img:'1540420773420-3366772f4999'},
+ 'MOC-3307':{n:'Bưởi da xanh',f:'Vườn Sáu Tâm, Chợ Lách, Bến Tre',c:'Hữu cơ PGS số 0417',d:'3 ngày trước',t:'Không phát hiện dư lượng (18 chỉ tiêu)',img:'1610832958506-aa56368176cf'},
+ 'MOC-5150':{n:'Thịt ba chỉ heo quế',f:'Trang trại Quế Lâm, Phú Thọ',c:'Giấy kiểm dịch số 2215/KD',d:'Giết mổ 2:00 sáng nay',t:'Đạt kiểm tra vi sinh, không chất cấm',img:'1607623814075-e51df1bdc82f'}};
+function trace(code){code=code.trim().toUpperCase();const el=document.getElementById('lot'),l=LOT[code];
+  if(!code){el.innerHTML='<div class="empty">Nhập mã lô in trên tem để xem thông tin.</div>';return}
+  if(!l){el.innerHTML=`<div class="empty">Chưa tìm thấy mã <b>${code.replace(/[<>&"]/g,'')}</b>. Mời bạn kiểm tra lại các chữ số trên tem.</div>`;return}
+  el.innerHTML=`<div class="ph"><img src="${U(l.img,400)}" alt=""><div class="info"><small style="color:var(--leaf);font-weight:700">Mã lô ${code}</small><h3>${l.n}</h3><dl><dt>Nguồn gốc</dt><dd>${l.f}</dd><dt>Chứng nhận</dt><dd>${l.c}</dd><dt>Thời gian</dt><dd>${l.d}</dd><dt>Kiểm tra</dt><dd>${l.t}</dd></dl></div></div>
+  <div class="steps"><div><b>✓ Thu hoạch</b>${l.d.replace(/^Giết mổ /,'')}</div><div><b>✓ Sơ chế</b>Kho Thủ Đức</div><div><b>✓ Kiểm tra</b>Lấy mẫu ngẫu nhiên</div><div><b>✓ Giao</b>Xe lạnh 4 – 8°C</div></div>`;
+}
+document.getElementById('trace').onsubmit=e=>{e.preventDefault();trace(document.getElementById('lotIn').value)};
+document.querySelectorAll('[data-lot]').forEach(b=>b.onclick=()=>{document.getElementById('lotIn').value=b.dataset.lot;trace(b.dataset.lot)});
+</script>
+<script src="../assets/chan-trang.js?v=16cb50ce" defer></script>
+</body>
+</html>

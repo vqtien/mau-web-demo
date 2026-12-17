@@ -94,6 +94,8 @@
     'tra-gop': ['Mua trả góp', ['Trả góp 0% lãi qua thẻ tín dụng hoặc công ty tài chính.', 'Chỉ cần CCCD, duyệt hồ sơ khoảng 15 phút.', 'Trả trước từ 0đ, kỳ hạn 6 – 24 tháng tùy gói.']],
     'hoi-vien': ['Quy định thành viên', ['Mỗi 10.000đ chi tiêu được 1 điểm, tra điểm bằng số điện thoại.', 'Điểm có hạn dùng 12 tháng kể từ lần sử dụng gần nhất.', 'Thẻ chỉ dùng cho chính chủ, không quy đổi thành tiền mặt.']],
     'bao-luu': ['Bảo lưu, chuyển nhượng gói', ['Gói 3 tháng trở lên được bảo lưu 1 lần, tối đa 30 ngày.', 'Chuyển nhượng gói cho người thân, phí 200.000đ.', 'Không hoàn tiền gói đã kích hoạt.']],
+    'moi-gioi': ['Phí môi giới', ['Người mua, người thuê không mất phí xem nhà và tư vấn.', 'Phí môi giới chỉ thu khi giao dịch hoàn tất, ghi rõ trong hợp đồng ký gửi.', 'Hỗ trợ miễn phí thủ tục công chứng, sang tên, hồ sơ vay ngân hàng.']],
+    'boi-thuong': ['Bồi thường hàng hóa', ['Hàng hư hỏng, mất mát do lỗi vận chuyển được bồi thường theo giá trị khai báo.', 'Mua thêm bảo hiểm hàng hóa để được bồi thường đến 100% giá trị.', 'Báo sự cố trong 24 giờ kể từ khi nhận hàng, kèm ảnh chụp và biên bản giao nhận.']],
     'dat-banh': ['Đặt bánh, đổi lịch nhận', ['Bánh kem đặt trước ít nhất 1 ngày, cọc 50% qua chuyển khoản.', 'Đổi ngày, giờ nhận miễn phí nếu báo trước 12 tiếng.', 'Bánh lỗi do tiệm: làm lại hoặc hoàn tiền 100%.']],
     'bao-hanh-may': ['Bảo hành, đổi trả', ['Bảo hành chính hãng 12 tháng, tra cứu bằng số IMEI.', 'Lỗi nhà sản xuất trong 30 ngày đầu: đổi máy mới cùng loại.', 'Dán cường lực miễn phí trọn đời máy.']],
     'mxh': ['Mạng xã hội', ['Khi làm website thật, mỗi biểu tượng sẽ mở đúng trang Facebook, Zalo, TikTok, Instagram… của cửa hàng bạn.']]

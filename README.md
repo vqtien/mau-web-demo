@@ -1,6 +1,6 @@
 # Mẫu website demo – MITSOFT
 
-Bộ 15 mẫu website tĩnh (HTML/CSS/JS thuần, không cần build) để show khách hàng. Chạy thẳng trên GitHub Pages, tương thích điện thoại.
+Bộ 20 mẫu website tĩnh (HTML/CSS/JS thuần, không cần build) để show khách hàng. Chạy thẳng trên GitHub Pages, tương thích điện thoại.
 
 | Thư mục | Ngành | Tính năng nổi bật |
 |---|---|---|
@@ -19,6 +19,11 @@ Bộ 15 mẫu website tĩnh (HTML/CSS/JS thuần, không cần build) để show
 | `gym/` | Phòng gym / Yoga | Lịch lớp theo tuần lọc theo môn, giữ chỗ, gói tháng/quý/năm, tính BMI |
 | `tiem-banh/` | Tiệm bánh | Đặt bánh kem (mẫu, cỡ, cốt, chữ xem trước trên ảnh), bánh hằng ngày, giỏ hàng, phí giao |
 | `dien-thoai/` | Điện thoại, phụ kiện | 6 danh mục (điện thoại, máy tính bảng, laptop, đồng hồ, tai nghe, phụ kiện), flash sale đếm ngược, mua kèm giảm 10%, giỏ hàng, thu cũ đổi mới, so sánh 3 máy, trả góp, tra bảo hành IMEI, hệ thống cửa hàng |
+| `thu-cung/` | Thú cưng, pet shop | Lọc chó / mèo, tính khẩu phần ăn theo cân nặng, bảng giá spa theo cân nặng + đặt lịch tắm tỉa, giỏ hàng |
+| `thuc-pham-sach/` | Thực phẩm sạch | Chợ online theo nhóm, hộp rau theo tuần (số người, loại hộp, số lần giao), tra nguồn gốc mã lô, khung giờ giao |
+| `me-va-be/` | Mẹ và bé | Lọc theo tuổi bé, chọn size tã theo cân nặng + số bịch mỗi tháng, danh sách đồ đi sinh lưu localStorage |
+| `cong-ty/` | Web giới thiệu công ty (vận tải) | Tuyến chạy mỗi ngày, tính cước ghép xe / nguyên xe, năng lực; dịch vụ, dự án, tin tức có trang chi tiết; tuyển dụng, form báo giá |
+| `bat-dong-san/` | Bất động sản | Lọc mua / thuê, khu vực, giá, phòng ngủ, sắp xếp; khu vực nổi bật; tính khoản vay; đặt lịch xem nhà; ký gửi |
 
 `index.html` ở gốc là trang tổng hợp, xem trước từng mẫu trong khung điện thoại.
 
@@ -47,6 +52,7 @@ Vào **Settings → Pages → Source: Deploy from a branch → main / (root)**. 
 rsync -a --delete --exclude .git --exclude README.md --exclude .DS_Store "/Users/vqtien/Documents/Documents/Công ty MITSOFT/mau-web-demo/" /Users/vqtien/Documents/www/web/mitsoft/mit-web/resources/mau-web/
 ```
 - Trang mẫu mới thêm: nhớ thêm 2 dòng canonical + script chuyển trang như các trang khác.
+- Trang chi tiết riêng (dịch vụ, tin tức, căn nhà, bài viết…): khai báo `window.TRANG = { 'khoa': {nhom, ve, nho, ten, anh, tom, nut, html} }` trong `du-lieu.js` của mẫu, link `trang.html?p=khoa` (trang.html phải nạp `du-lieu.js`). Màu nút ở trang con lấy `--tc-ac` trên `.ft`, không có thì `--ft-ac`.
 
 ## Chân trang chung
 

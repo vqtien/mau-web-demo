@@ -68,7 +68,9 @@
     }
     // ô ngày hôm nay ở thanh trên cùng (trang chủ tự điền bằng script riêng)
     document.querySelectorAll('#today').forEach(e => { if (!e.textContent.trim()) e.textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }); });
-    const ac = document.querySelector('.ft')?.style.getPropertyValue('--ft-ac');
+    // --tc-ac (nếu mẫu khai báo) dùng cho nút, mục đang chọn ở trang con; không có thì lấy màu nhấn chân trang
+    const ftEl = document.querySelector('.ft');
+    const ac = ftEl?.style.getPropertyValue('--tc-ac') || ftEl?.style.getPropertyValue('--ft-ac');
     if (ac) main.style.setProperty('--ac', ac.trim());
     // chữ trên nền màu nhấn: màu nhấn sáng thì chữ tối
     const m = (ac || '').trim().match(/^#?([0-9a-f]{6})$/i);
@@ -271,6 +273,9 @@
     const ft = site.footer;
     site.desc = ft?.querySelector('.ft-brand p')?.textContent.trim() || '';
     let title, body;
+    // trang chi tiết riêng của mẫu (dịch vụ, tin tức, căn nhà…): window.TRANG trong du-lieu.js
+    const P = (window.TRANG || {})[k];
+    if (P) return pageDetail(site, k, P);
     if (R[k]) { title = R[k][0]; body = R[k][1](site).join(''); }
     else {
       const [t, list] = T[k] || ['Thông tin', []];
@@ -286,6 +291,18 @@
       <aside class="tc-side"><div class="tc-box"><h3>Thông tin</h3><ul class="tc-cats">${links.map(([x, t]) => `<li><a href="trang.html?p=${x}" ${x === k ? 'aria-current="page"' : ''}>${esc(t)}</a></li>`).join('')}</ul></div>
       ${contact ? `<div class="tc-box"><h3>Liên hệ</h3><ul class="tc-contact">${contact}</ul></div>` : ''}
       ${D ? `<a class="tc-btn" href="danh-muc.html">Xem sản phẩm</a>` : `<a class="tc-btn" href="./">Về trang chủ</a>`}</aside></div>`;
+  }
+
+  function pageDetail(site, k, P) {
+    const TR = window.TRANG;
+    const hero = P.anh ? `<img class="tc-hero" src="https://images.unsplash.com/photo-${P.anh}?w=1300&h=650&fit=crop&q=72" alt="${esc(P.ten)}">` : '';
+    const sib = Object.entries(TR).filter(([, x]) => x.nhom === P.nhom);
+    document.title = `${P.ten} – ${site.name}`;
+    main.innerHTML = bc([['Trang chủ', './'], ...(P.nhom ? [[P.nhom, P.ve || './']] : []), [P.ten, '']]) +
+      `<div class="tc-page"><div class="tc-text">${P.nho ? `<small class="tc-kick">${esc(P.nho)}</small>` : ''}<h1>${esc(P.ten)}</h1>${P.tom ? `<p class="tc-lead">${esc(P.tom)}</p>` : ''}${hero}${P.html}<p class="tc-note">Nội dung minh họa cho website mẫu. Khi làm website thật, MITSOFT điền theo thông tin của bạn.</p></div>
+      <aside class="tc-side">${P.nut ? `<a class="tc-btn" href="${P.nut[1]}">${esc(P.nut[0])}</a>` : ''}
+      ${sib.length > 1 ? `<div class="tc-box"><h3>${esc(P.nhom)}</h3><ul class="tc-cats">${sib.map(([x, t]) => `<li><a href="trang.html?p=${x}" ${x === k ? 'aria-current="page"' : ''}>${esc(t.ten)}</a></li>`).join('')}</ul></div>` : ''}
+      <a class="tc-btn tc-line" href="${P.ve || './'}">Về ${esc((P.nhom || 'trang chủ').toLowerCase())}</a></aside></div>`;
   }
 
   // ---------- chạy ----------

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tân Việt Logistics – Vận tải, kho bãi, giao hàng toàn quốc</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%230d1b2a%22%2F%3E%3Cpath%20d%3D%22M7%2027h26%22%20stroke%3D%22%23ffc300%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%225%203%22%2F%3E%3Cpath%20d%3D%22M8%2011h15l-4%2011h-4l3-8H6Z%22%20fill%3D%22%23ffc300%22%2F%3E%3Cpath%20d%3D%22M24%2011h10l-3%2011h-4l2-7h-6Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mitsoft.com.vn/mau-web/cong-ty/">
+<!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/cong-ty/"+location.hash)</script>
+<meta name="description" content="Tân Việt Logistics: vận tải đường bộ Bắc – Nam, kho bãi, giao hàng chặng cuối cho doanh nghiệp. Tính cước ngay, tra vận đơn, nhận báo giá trong 30 phút.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1b2a;--navy2:#1b2d45;--lane:#ffc300;--steel:#e3e8ee;--paper:#f5f7fa;--ink:#101820;--soft:#5d6b7a;--line:#d5dde6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.6;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+:focus-visible{outline:3px solid var(--lane);outline-offset:3px}
+h1,h2,h3{font-family:'Barlow Condensed',system-ui,sans-serif;line-height:1.02;font-weight:700;letter-spacing:.005em}
+
+.topbar{background:var(--navy);color:#b9c6d4;font-size:.86rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:7px 0;flex-wrap:wrap}
+.topbar a{color:#fff;font-weight:600}
+header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.65rem;color:var(--navy);line-height:1}
+.logo .lg{width:42px;height:42px;flex:none}
+.logo small{display:block;font-family:'Barlow',sans-serif;font-size:.66rem;font-weight:600;letter-spacing:.08em;color:var(--soft)}
+.nav nav{display:flex;gap:24px;margin-left:auto;font-weight:600}
+.nav nav a:hover{color:#b58a00}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border:2px solid var(--lane);font-weight:700;background:var(--lane);color:var(--navy);border-radius:4px}
+.btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--navy) 30%,rgba(13,27,42,.35) 75%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;padding:84px 0 92px;align-items:center}
+.hero .kick{display:flex;gap:10px;align-items:center;font-weight:600;color:var(--lane);margin-bottom:18px}
+.hero .kick::before{content:"";width:36px;height:3px;background:var(--lane)}
+.hero h1{font-size:clamp(2.8rem,6vw,5.2rem);text-transform:uppercase}
+.hero p{font-size:1.15rem;color:#cdd7e2;max-width:32em;margin:20px 0 30px}
+.road{position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--lane) 0 40px,transparent 40px 70px);z-index:1}
+
+.routes{background:#fff;color:var(--ink);border-radius:6px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.routes h3{font-size:1.7rem;color:var(--navy)}
+.routes>p{color:var(--soft);font-size:.92rem;margin:2px 0 12px}
+.routes ul{list-style:none;display:grid;gap:0;margin-bottom:16px}
+.routes li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.routes li b{font-weight:700}
+.routes li span{color:var(--soft);font-size:.88rem}
+.routes li em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:700;background:var(--paper);border-radius:4px;padding:4px 10px;font-size:.9rem}
+.routes .btn{width:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--lane)}
+.stats div{padding:26px 3%;border-right:1px solid rgba(13,27,42,.15)}
+.stats div:last-child{border:0}
+.stats b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:2.8rem;line-height:1;color:var(--navy)}
+.stats span{font-weight:600;color:var(--navy2)}
+
+section{padding:88px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.sh h2{font-size:clamp(2.2rem,4.4vw,3.6rem);text-transform:uppercase;color:var(--navy)}
+.sh p{max-width:34em;color:var(--soft)}
+
+/* dịch vụ */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line)}
+.svc article{border-right:1px solid var(--line);display:flex;flex-direction:column}
+.svc article:last-child{border:0}
+.svc img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.svc div{padding:22px}
+.svc small{font-weight:700;color:#9a7400}
+.svc h3{font-size:1.7rem;color:var(--navy);margin:4px 0 8px}
+.svc p{color:var(--soft);font-size:.96rem}
+.svc ul{margin:12px 0 0 18px;font-size:.94rem}
+.svc div{display:flex;flex-direction:column;flex:1}
+.svc h3 a:hover{text-decoration:underline}
+.svc .more{margin-top:auto;padding-top:14px;font-weight:700;color:#8a6800}
+.svc .more:hover{text-decoration:underline}
+.svc-im{display:block;overflow:hidden}
+
+/* tính cước */
+.quote{background:var(--paper);}
+.qbox{display:grid;grid-template-columns:1.25fr 1fr;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.qf{padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;align-content:start}
+.qf .full{grid-column:1/-1}
+.qf label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
+.qf input,.qf select{border:1.5px solid var(--line);border-radius:4px;padding:11px 12px;background:#fff;font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:4px;padding:9px 14px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.qr{background:var(--navy);color:#fff;padding:34px;display:flex;flex-direction:column}
+.qr .big{font-family:'Barlow Condensed',sans-serif;font-size:3.4rem;color:var(--lane);line-height:1}
+.qr ul{list-style:none;margin:18px 0;display:grid;gap:9px}
+.qr li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(255,255,255,.2);padding-bottom:8px;font-size:.96rem}
+.qr .note{font-size:.84rem;color:#9fb0c2;margin-bottom:18px}
+.qr .btn{margin-top:auto}
+
+/* quy trình + khách hàng */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.steps div{border-top:4px solid var(--navy);padding-top:18px;counter-increment:s}
+.steps div::before{content:counter(s,decimal-leading-zero);font-family:'Barlow Condensed',sans-serif;font-size:2.4rem;font-weight:800;color:var(--lane);line-height:1}
+.steps h3{font-size:1.5rem;color:var(--navy);margin:6px 0}
+.steps p{color:var(--soft);font-size:.96rem}
+.clients{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);margin-top:56px}
+.clients span{padding:26px 10px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;font-weight:700;color:#8a97a6;border-right:1px solid var(--line)}
+.clients span:last-child{border:0}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:56px;background:var(--navy);color:#fff}
+.case img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.case>div{padding:44px}
+.case small{color:var(--lane);font-weight:700}
+.case h3{font-size:2.2rem;text-transform:uppercase;margin:8px 0 14px}
+.case p{color:#cdd7e2}
+.case .nums{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+.case .nums b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:2.4rem;color:var(--lane);line-height:1}
+
+/* tin tức, tuyển dụng */
+.cols{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.news{display:grid;gap:18px}
+.news a{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.news img{aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.news small{color:var(--soft)}
+.news h3{font-family:'Barlow',sans-serif;font-size:1.1rem;font-weight:700;line-height:1.35}
+.news a:hover h3{text-decoration:underline}
+.jobs details{border-bottom:1px solid var(--line)}
+.jobs summary{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:16px 0;cursor:pointer;font-weight:700}
+.jobs summary::-webkit-details-marker{display:none}
+.jobs summary span{font-weight:500;color:var(--soft);font-size:.92rem}
+.jobs summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--navy)}
+.jobs details[open] summary::after{content:"−"}
+.jobs .jd{padding:0 0 16px;color:var(--soft);font-size:.96rem}
+.jobs .jd button{margin-top:10px;background:none;border:0;padding:0;color:#9a7400;font-weight:700;text-decoration:underline}
+
+/* liên hệ */
+.contact{background:var(--navy);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px}
+.contact h2{font-size:clamp(2.2rem,4.4vw,3.4rem);text-transform:uppercase}
+.contact p{color:#cdd7e2;margin:14px 0 22px}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+.contact dt{color:var(--lane);font-weight:700}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cform .full{grid-column:1/-1}
+.cform input,.cform select,.cform textarea{width:100%;border:0;border-radius:4px;padding:13px;background:#fff;color:var(--ink)}
+.cform textarea{min-height:110px;resize:vertical}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--navy);color:#fff;padding:13px 20px;border-radius:4px;border-left:4px solid var(--lane);z-index:95;transition:transform .3s;max-width:92vw}
+.toast.show{transform:translate(-50%,0)}
+.callbar{display:none}
+footer{background:var(--navy);color:#b9c6d4;padding:56px 0 40px;font-size:.95rem}
+
+@media (max-width:960px){
+  .nav nav{display:none}
+  .nav .btn{margin-left:auto;padding:10px 14px}
+  .hero .wrap{grid-template-columns:1fr;padding:56px 0 64px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(2){border-right:0}
+  .stats div{border-bottom:1px solid rgba(13,27,42,.15)}
+  .svc{grid-template-columns:1fr 1fr}
+  .svc article:nth-child(2){border-right:0}
+  .svc article:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .qbox,.case,.cols,.contact .wrap{grid-template-columns:1fr}
+  .qf{padding:24px 18px}
+  .qr,.case>div{padding:28px 20px}
+  .steps{grid-template-columns:1fr 1fr}
+  .clients{grid-template-columns:repeat(3,1fr)}
+  .clients span:nth-child(3){border-right:0}
+  .clients span:nth-child(-n+3){border-bottom:1px solid var(--line)}
+  section{padding:60px 0}
+  .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--navy);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .callbar a{flex:1;text-align:center;padding:11px;border-radius:4px;font-weight:700;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  .callbar a.y{background:var(--lane);border-color:var(--lane);color:var(--navy)}
+  footer{padding-bottom:80px}
+}
+@media (max-width:560px){
+  .svc,.steps{grid-template-columns:1fr}
+  .svc article{border-right:0!important;border-bottom:1px solid var(--line)}
+  .qf,.cform{grid-template-columns:1fr}
+  .news a{grid-template-columns:110px 1fr;gap:12px}
+  .stats b{font-size:2.2rem}
+  .logo small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="../assets/chan-trang.css?v=16cb50ce">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Thứ Hai – thứ Bảy 7:00 – 19:00 · Điều phối xe 24/7</span><span>Hotline <a href="tel:19006868">1900 6868</a> · <a href="mailto:kinhdoanh@tanvietlogistics.vn">kinhdoanh@tanvietlogistics.vn</a></span></div></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#0d1b2a"/><path d="M7 27h26" stroke="#ffc300" stroke-width="3" stroke-dasharray="5 3"/><path d="M8 11h15l-4 11h-4l3-8H6Z" fill="#ffc300"/><path d="M24 11h10l-3 11h-4l2-7h-6Z" fill="#fff"/></svg><span>TÂN VIỆT<small>LOGISTICS · VẬN TẢI · KHO BÃI</small></span></a>
+    <nav><a href="#dich-vu">Dịch vụ</a><a href="#tinh-cuoc">Tính cước</a><a href="#nang-luc">Năng lực</a><a href="#tin-tuc">Tin tức</a><a href="#tuyen-dung">Tuyển dụng</a><a href="#lien-he">Liên hệ</a></nav>
+    <a class="btn" href="#lien-he">Nhận báo giá</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1800&q=70" alt="Xe tải trên đường cao tốc">
+  <div class="wrap">
+    <div>
+      <span class="kick">Đối tác vận tải của hơn 1.200 doanh nghiệp</span>
+      <h1>Hàng đi đúng giờ, chủ hàng yên tâm làm việc khác.</h1>
+      <p>Vận tải đường bộ Bắc – Nam, kho bãi và giao hàng chặng cuối cho nhà sản xuất, nhà phân phối, shop online. Báo giá trong 30 phút, có ảnh giao hàng và đối soát mỗi tuần.</p>
+      <div class="btns"><a class="btn" href="#tinh-cuoc">Tính cước ngay</a><a class="btn ghost" href="#dich-vu">Xem dịch vụ</a></div>
+    </div>
+    <div class="routes">
+      <h3>Tuyến chạy mỗi ngày</h3>
+      <p>Xe xuất bến cố định, nhận hàng ghép đến 16:00 hôm trước.</p>
+      <ul>
+        <li><b>Bình Dương ⇄ Hà Nội</b><span>Xuất bến 18:00 hằng ngày</span><em>48 – 60 giờ</em></li>
+        <li><b>TP.HCM ⇄ Đà Nẵng</b><span>Xuất bến 20:00 hằng ngày</span><em>24 – 30 giờ</em></li>
+        <li><b>Hà Nội ⇄ Hải Phòng, Bắc Ninh</b><span>3 chuyến mỗi ngày</span><em>Trong ngày</em></li>
+        <li><b>Cảng Cát Lái ⇄ KCN Bình Dương</b><span>Kéo container theo lịch tàu</span><em>4 – 6 giờ</em></li>
+      </ul>
+      <a class="btn dark" href="#tinh-cuoc">Tính cước tuyến của bạn</a>
+    </div>
+  </div>
+  <div class="road"></div>
+</section>
+<div class="stats" id="nang-luc">
+  <div><b>18 năm</b><span>vận chuyển từ 2008</span></div>
+  <div><b>240 xe</b><span>tải 1,5 – 30 tấn, xe lạnh</span></div>
+  <div><b>32.000 m²</b><span>kho tại Hà Nội, Đà Nẵng, Bình Dương</span></div>
+  <div><b>98,6%</b><span>đơn giao đúng hẹn năm 2025</span></div>
+</div>
+
+<section id="dich-vu">
+  <div class="wrap">
+    <div class="sh"><h2>Dịch vụ</h2><p>Một đầu mối cho cả chuỗi: lấy hàng tại nhà máy, lưu kho, chia đơn và giao đến tay khách cuối.</p></div>
+    <div class="svc">
+      <article><a class="svc-im" href="trang.html?p=dv-van-tai"><img loading="lazy" src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600&h=450&fit=crop&q=70" alt="Xe đầu kéo"></a><div><small>Đường bộ</small><h3><a href="trang.html?p=dv-van-tai">Vận tải Bắc – Nam</a></h3><p>Hàng nguyên xe và ghép xe, tuyến cố định mỗi ngày.</p><ul><li>Hà Nội ⇄ TP.HCM: 48 – 60 giờ</li><li>Xe lạnh 2 – 8°C</li></ul><a class="more" href="trang.html?p=dv-van-tai">Xem chi tiết</a></div></article>
+      <article><a class="svc-im" href="trang.html?p=dv-kho-bai"><img loading="lazy" src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&h=450&fit=crop&q=70" alt="Kho hàng nhiều tầng kệ"></a><div><small>Kho bãi</small><h3><a href="trang.html?p=dv-kho-bai">Lưu kho, chia đơn</a></h3><p>Kho có kệ nhiều tầng, quản lý tồn bằng mã vạch.</p><ul><li>Nhận, đóng gói, dán nhãn</li><li>Báo cáo tồn hằng ngày</li></ul><a class="more" href="trang.html?p=dv-kho-bai">Xem chi tiết</a></div></article>
+      <article><a class="svc-im" href="trang.html?p=dv-chang-cuoi"><img loading="lazy" src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=600&h=450&fit=crop&q=70" alt="Giao kiện hàng tận tay"></a><div><small>Chặng cuối</small><h3><a href="trang.html?p=dv-chang-cuoi">Giao hàng tận nơi</a></h3><p>Giao cho đại lý, cửa hàng, khách lẻ trong 63 tỉnh.</p><ul><li>Thu hộ tiền hàng (COD)</li><li>Ảnh chụp khi giao</li></ul><a class="more" href="trang.html?p=dv-chang-cuoi">Xem chi tiết</a></div></article>
+      <article><a class="svc-im" href="trang.html?p=dv-container"><img loading="lazy" src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=600&h=450&fit=crop&q=70" alt="Cảng container"></a><div><small>Xuất nhập khẩu</small><h3><a href="trang.html?p=dv-container">Container, thủ tục</a></h3><p>Kéo container từ cảng Hải Phòng, Cát Lái về kho.</p><ul><li>Khai báo hải quan</li><li>Cược vỏ, hạ bãi</li></ul><a class="more" href="trang.html?p=dv-container">Xem chi tiết</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="tinh-cuoc" class="quote">
+  <div class="wrap">
+    <div class="sh"><h2>Tính cước nhanh</h2><p>Giá tham khảo theo bảng giá công khai. Hàng đi thường xuyên được giảm theo sản lượng tháng.</p></div>
+    <div class="qbox">
+      <div class="qf">
+        <label>Lấy hàng tại<select id="qFrom"></select></label>
+        <label>Giao đến<select id="qTo"></select></label>
+        <div class="full"><span style="font-weight:600;font-size:.92rem;display:block;margin-bottom:6px">Hình thức</span><div class="seg" id="qKind"><button data-v="ghep" aria-pressed="true">Ghép xe (tính theo kg)</button><button data-v="xe" aria-pressed="false">Nguyên xe</button></div></div>
+        <label id="lKg">Khối lượng (kg)<input id="qKg" type="number" min="1" max="20000" value="350" inputmode="numeric"></label>
+        <label id="lM3">Thể tích (m³)<input id="qM3" type="number" min="0" max="80" step="0.1" value="1.2" inputmode="decimal"></label>
+        <label id="lXe" class="full" hidden>Loại xe<select id="qXe"><option value="0">Xe 1,5 tấn (thùng 4,3 m)</option><option value="1">Xe 5 tấn (thùng 6,2 m)</option><option value="2" selected>Xe 8 tấn (thùng 7,5 m)</option><option value="3">Xe 15 tấn (thùng 9,6 m)</option><option value="4">Container 40 feet</option></select></label>
+        <div class="full"><span style="font-weight:600;font-size:.92rem;display:block;margin-bottom:6px">Thêm</span><div class="seg" id="qAdd"><button data-v="lanh" aria-pressed="false">Xe lạnh</button><button data-v="boc" aria-pressed="false">Bốc xếp 2 đầu</button><button data-v="bh" aria-pressed="false">Bảo hiểm hàng hóa</button></div></div>
+      </div>
+      <div class="qr" aria-live="polite" id="qRes"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh"><h2>Cách chúng tôi làm việc</h2><p>Mỗi lô hàng có một điều phối viên phụ trách từ lúc nhận yêu cầu đến khi đối soát xong.</p></div>
+    <div class="steps">
+      <div><h3>Nhận yêu cầu</h3><p>Gửi điểm đi, điểm đến, khối lượng. Báo giá chi tiết trong 30 phút giờ hành chính.</p></div>
+      <div><h3>Lấy hàng</h3><p>Xe đến đúng giờ hẹn, kiểm đếm, chụp ảnh tình trạng hàng, ký biên bản giao nhận.</p></div>
+      <div><h3>Vận chuyển</h3><p>Theo dõi định vị từng xe. Điều phối viên báo tin cho chủ hàng khi xe qua mỗi trạm.</p></div>
+      <div><h3>Giao và đối soát</h3><p>Ảnh giao hàng, chữ ký người nhận gửi ngay. Đối soát cước và tiền thu hộ mỗi tuần.</p></div>
+    </div>
+    <div class="clients" aria-label="Khách hàng tiêu biểu"><span>MINH PHÁT</span><span>AN KHANG</span><span>VINA FOOD</span><span>HOÀNG GIA</span><span>SAO MAI</span><span>ĐẠI NAM</span></div>
+    <div class="case">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=900&h=700&fit=crop&q=70" alt="Kho hàng đang chia đơn">
+      <div>
+        <small>Dự án tiêu biểu</small>
+        <h3>Phân phối hàng tiêu dùng cho 1.800 đại lý</h3>
+        <p>Nhận hàng từ nhà máy Bình Dương, lưu kho, chia đơn theo tuyến và giao đến đại lý ở 22 tỉnh miền Trung, miền Nam. Khách xem tồn kho và tình trạng giao trên cùng một trang.</p>
+        <p style="margin-top:14px"><a href="trang.html?p=du-an-phan-phoi" style="color:var(--lane);font-weight:700;text-decoration:underline">Xem chi tiết dự án</a></p>
+        <div class="nums"><div><b>-18%</b>chi phí vận chuyển</div><div><b>24 giờ</b>giao nội vùng</div><div><b>99,1%</b>đúng hẹn</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tin-tuc" style="padding-top:0">
+  <div class="wrap cols">
+    <div>
+      <div class="sh"><h2>Tin tức</h2></div>
+      <div class="news">
+        <a href="trang.html?p=tin-kho-da-nang"><img loading="lazy" src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=320&h=240&fit=crop&q=70" alt=""><div><small>12/12/2026 · Tin công ty</small><h3>Tân Việt mở thêm kho 8.000 m² tại Đà Nẵng phục vụ miền Trung</h3></div></a>
+        <a href="trang.html?p=tin-dong-goi-hang-de-vo"><img loading="lazy" src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=320&h=240&fit=crop&q=70" alt=""><div><small>28/11/2026 · Cẩm nang</small><h3>Đóng gói hàng dễ vỡ đi xa: 6 điều chủ hàng nên biết</h3></div></a>
+        <a href="trang.html?p=tin-lich-chay-tet"><img loading="lazy" src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=320&h=240&fit=crop&q=70" alt=""><div><small>15/11/2026 · Thông báo</small><h3>Lịch chạy xe dịp Tết Nguyên đán 2027 và hạn chốt hàng</h3></div></a>
+      </div>
+    </div>
+    <div class="jobs" id="tuyen-dung">
+      <div class="sh"><h2>Tuyển dụng</h2></div>
+      <details open><summary>Tài xế xe tải 8 – 15 tấn <span>Bình Dương · 18 – 25 triệu</span></summary><div class="jd">Bằng C trở lên, 2 năm chạy tuyến dài. Lương chuyến, phụ cấp ăn ở, đóng bảo hiểm đầy đủ.<br><button type="button" onclick="apply(this)">Ứng tuyển vị trí này</button></div></details>
+      <details><summary>Nhân viên điều phối vận tải <span>Hà Nội · 12 – 16 triệu</span></summary><div class="jd">Sắp xếp lịch xe, theo dõi lô hàng, xử lý sự cố. Ưu tiên biết Excel, giao tiếp tốt.<br><button type="button" onclick="apply(this)">Ứng tuyển vị trí này</button></div></details>
+      <details><summary>Nhân viên kho <span>Đà Nẵng · 9 – 11 triệu</span></summary><div class="jd">Nhận hàng, soạn đơn bằng máy quét mã vạch. Làm ca, có xe nâng thì phụ cấp thêm.<br><button type="button" onclick="apply(this)">Ứng tuyển vị trí này</button></div></details>
+      <details><summary>Nhân viên kinh doanh dịch vụ <span>TP.HCM · lương + hoa hồng</span></summary><div class="jd">Tìm khách doanh nghiệp, tư vấn giải pháp vận tải và kho. Có sẵn danh sách khách cũ.<br><button type="button" onclick="apply(this)">Ứng tuyển vị trí này</button></div></details>
+    </div>
+  </div>
+</section>
+
+<section id="lien-he" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Nhận báo giá trong 30 phút</h2>
+      <p>Để lại thông tin lô hàng, điều phối viên gọi lại báo giá chi tiết và lịch xe phù hợp.</p>
+      <dl><dt>Trụ sở</dt><dd>Lô B4, KCN Sóng Thần, Dĩ An, Bình Dương</dd><dt>Hà Nội</dt><dd>Km 12 Quốc lộ 5, Gia Lâm</dd><dt>Đà Nẵng</dt><dd>KCN Hòa Khánh, Liên Chiểu</dd><dt>Hotline</dt><dd><a href="tel:19006868">1900 6868</a></dd></dl>
+    </div>
+    <form class="cform" id="cform">
+      <input required placeholder="Họ tên" aria-label="Họ tên">
+      <input required placeholder="Công ty" aria-label="Công ty">
+      <input required type="tel" pattern="[0-9 ]{9,12}" placeholder="Số điện thoại" aria-label="Số điện thoại">
+      <select aria-label="Dịch vụ cần"><option>Vận tải Bắc – Nam</option><option>Lưu kho, chia đơn</option><option>Giao hàng chặng cuối</option><option>Container, xuất nhập khẩu</option></select>
+      <textarea class="full" id="cMsg" placeholder="Hàng gì, đi từ đâu đến đâu, khoảng bao nhiêu kg mỗi tháng?" aria-label="Nội dung"></textarea>
+      <button class="btn full">Gửi yêu cầu báo giá</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft" style="--ft-ac:#ffc300;--tc-ac:#0d1b2a">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#0d1b2a"/><path d="M7 27h26" stroke="#ffc300" stroke-width="3" stroke-dasharray="5 3"/><path d="M8 11h15l-4 11h-4l3-8H6Z" fill="#ffc300"/><path d="M24 11h10l-3 11h-4l2-7h-6Z" fill="#fff"/></svg><span>Tân Việt Logistics</span></a>
+      <p>Công ty CP Vận tải Tân Việt · MST 0312345678 · Vận tải, kho bãi, giao hàng toàn quốc.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a><a href="#" data-mxh="youtube" aria-label="YouTube"></a></div>
+    </div>
+    <div><h4>Công ty</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#nang-luc">Năng lực</a></li><li><a href="#tuyen-dung">Tuyển dụng</a></li></ul></div>
+    <div><h4>Chính sách</h4><ul><li><a href="#" data-cs="van-chuyen">Quy định vận chuyển</a></li><li><a href="#" data-cs="boi-thuong">Bồi thường hàng hóa</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán, đối soát</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>Lô B4, KCN Sóng Thần, Bình Dương</li><li><a href="tel:19006868">1900 6868</a></li><li>Điều phối xe 24/7</li></ul></div>
+  </div>
+  <div class="wrap ft-copy"><span>© 2026 Tân Việt Logistics</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
+
+<div class="callbar"><a href="tel:19006868">Gọi 1900 6868</a><a class="y" href="#tinh-cuoc">Tính cước</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const fmt=n=>Math.round(n/1000)*1000;const vnd=n=>fmt(n).toLocaleString('vi-VN')+'đ';
+let tt;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3000)}
+
+// tính cước: khối lượng tính cước = max(kg, m³ × 250); giá/kg theo vùng; nguyên xe theo km
+const CITY=[['Hà Nội','B',0],['Hải Phòng','B',105],['Bắc Ninh','B',35],['Nghệ An','T',295],['Đà Nẵng','T',765],['Khánh Hòa','T',1250],['Đắk Lắk','T',1360],['Bình Dương','N',1690],['TP.HCM','N',1710],['Cần Thơ','N',1880]];
+const sel=(id,v)=>{document.getElementById(id).innerHTML=CITY.map(([n],i)=>`<option value="${i}" ${i===v?'selected':''}>${n}</option>`).join('')};
+sel('qFrom',7);sel('qTo',0);
+const Q={kind:'ghep',add:new Set()};
+document.getElementById('qKind').onclick=e=>{const b=e.target.closest('button');if(!b)return;Q.kind=b.dataset.v;document.querySelectorAll('#qKind button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const xe=Q.kind==='xe';document.getElementById('lXe').hidden=!xe;document.getElementById('lKg').hidden=xe;document.getElementById('lM3').hidden=xe;calc()};
+document.getElementById('qAdd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;Q.add.has(v)?Q.add.delete(v):Q.add.add(v);b.setAttribute('aria-pressed',Q.add.has(v));calc()};
+['qFrom','qTo','qKg','qM3','qXe'].forEach(id=>document.getElementById(id).oninput=calc);
+function calc(){
+  const a=CITY[+qFrom.value],b=CITY[+qTo.value],km=Math.max(15,Math.abs(a[2]-b[2])),same=a===b;
+  const box=document.getElementById('qRes');
+  if(same){box.innerHTML='<p>Mời bạn chọn điểm giao khác điểm lấy hàng.</p>';return}
+  const lines=[];let base,days,unit;
+  if(Q.kind==='ghep'){
+    const kg=Math.max(1,+qKg.value||0),m3=Math.max(0,+qM3.value||0),cw=Math.max(kg,m3*250);
+    const rate=km<150?1800:km<500?2600:km<1000?3400:3900;base=Math.max(150000,cw*rate);
+    lines.push(['Khối lượng tính cước',`${Math.round(cw).toLocaleString('vi-VN')} kg`],['Đơn giá',`${rate.toLocaleString('vi-VN')}đ/kg`]);
+    days=km<150?'Trong ngày':km<500?'1 – 2 ngày':km<1000?'2 – 3 ngày':'3 – 4 ngày';unit=cw;
+  }else{
+    const xe=+qXe.value,perKm=[14000,19000,23000,30000,38000][xe],cap=[1500,5000,8000,15000,26000][xe];
+    base=Math.max(1200000,km*perKm*(km>300?1:1.3));lines.push(['Quãng đường',`~${km.toLocaleString('vi-VN')} km`],['Tải trọng tối đa',`${cap.toLocaleString('vi-VN')} kg`]);
+    days=km<150?'Trong ngày':km<600?'1 ngày':km<1200?'2 ngày':'2 – 3 ngày';unit=cap;
+  }
+  let extra=0;
+  if(Q.add.has('lanh')){const v=base*.3;extra+=v;lines.push(['Xe lạnh 2 – 8°C','+'+vnd(v)])}
+  if(Q.add.has('boc')){const v=Math.max(100000,unit*120);extra+=v;lines.push(['Bốc xếp 2 đầu','+'+vnd(v)])}
+  if(Q.add.has('bh')){const v=Math.max(50000,base*.05);extra+=v;lines.push(['Bảo hiểm hàng hóa','+'+vnd(v)])}
+  const total=base+extra;
+  box.innerHTML=`<p style="color:#9fb0c2">${a[0]} → ${b[0]} · ${Q.kind==='ghep'?'ghép xe':'nguyên xe'}</p><div class="big">${vnd(total)}</div>
+  <ul><li><span>Cước vận chuyển</span><b>${vnd(base)}</b></li>${lines.map(([x,y])=>`<li><span>${x}</span><b>${y}</b></li>`).join('')}<li><span>Thời gian</span><b>${days}</b></li></ul>
+  <p class="note">Giá chưa gồm VAT, áp dụng hàng thông thường. Hàng cồng kềnh, hàng nguy hiểm hoặc đi tỉnh lẻ sẽ được báo giá riêng.</p>
+  <a class="btn" href="#lien-he" onclick="document.getElementById('cMsg').value='${a[0]} → ${b[0]}, ${Q.kind==='ghep'?(qKg.value+' kg, '+qM3.value+' m³'):qXe.options[qXe.selectedIndex].text}. Giá tham khảo ${vnd(total)}.'">Đặt xe với giá này</a>`;
+}
+calc();
+
+document.getElementById('cform').onsubmit=e=>{e.preventDefault();toast('Đã nhận yêu cầu. Điều phối viên gọi lại trong 30 phút giờ hành chính.');e.target.reset()};
+function apply(b){const job=b.closest('details').querySelector('summary').firstChild.textContent.trim();document.getElementById('cMsg').value='Ứng tuyển: '+job+'. ';location.hash='lien-he';toast('Mời bạn để lại họ tên, số điện thoại ở form bên dưới')}
+</script>
+<script src="../assets/chan-trang.js?v=16cb50ce" defer></script>
+</body>
+</html>

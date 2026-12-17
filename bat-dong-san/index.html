@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Cư Land – Mua bán, cho thuê nhà phố, căn hộ, đất nền</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230f5257%22%2F%3E%3Cpath%20d%3D%22M8%2020%2020%209l12%2011%22%20stroke%3D%22%23b08d57%22%20stroke-width%3D%222.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12%2018v13h16V18%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20x%3D%2217.5%22%20y%3D%2223%22%20width%3D%225%22%20height%3D%228%22%20fill%3D%22%23b08d57%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mitsoft.com.vn/mau-web/bat-dong-san/">
+<!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/bat-dong-san/"+location.hash)</script>
+<meta name="description" content="An Cư Land: nhà phố, căn hộ, biệt thự, đất nền đã kiểm tra pháp lý. Lọc theo khu vực, giá, số phòng ngủ; tính khoản vay; đặt lịch xem nhà; ký gửi bất động sản.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--teal:#0f5257;--teal2:#14707a;--brass:#b08d57;--stone:#f3f1ec;--sand:#e8e1d3;--soft:#5f6676;--line:#dcd6ca}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--stone);color:var(--ink);line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1240px,92%);margin-inline:auto}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.08}
+
+header{position:sticky;top:0;z-index:40;background:rgba(243,241,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--teal)}
+.logo .lg{width:40px;height:40px;flex:none}
+.nav nav{display:flex;gap:26px;margin-left:auto;font-weight:600}
+.nav nav a:hover{color:var(--teal2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;border:1.5px solid var(--teal);font-weight:700;background:var(--teal);color:#fff}
+.btn.brass{background:var(--brass);border-color:var(--brass)}
+.btn.line{background:transparent;color:var(--teal)}
+.nav .btn{padding:10px 16px}
+
+/* hero + tìm kiếm */
+.hero{position:relative;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,40,.15) 0%,rgba(10,22,40,.75) 100%);z-index:1}
+.hero .wrap{position:relative;z-index:2;padding:0 0 40px}
+.hero h1{font-size:clamp(2.6rem,6vw,5rem);max-width:13em}
+.hero p{font-size:1.1rem;max-width:34em;margin:14px 0 28px;opacity:.92}
+.finder{background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 24px 60px rgba(10,22,40,.3);overflow:hidden}
+.ftabs{display:flex;border-bottom:1px solid var(--line)}
+.ftabs button{flex:0 0 auto;border:0;background:none;padding:14px 22px;font-weight:800;color:var(--soft);border-bottom:3px solid transparent}
+.ftabs button[aria-selected="true"]{color:var(--teal);border-color:var(--teal)}
+.fbody{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:12px;padding:16px;align-items:end}
+.fbody label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700;color:var(--soft)}
+.fbody select{border:1.5px solid var(--line);border-radius:10px;padding:11px 10px;background:#fff;color:var(--ink);font-weight:600;font-size:.95rem}
+.fbody .btn{height:46px}
+
+.facts{display:flex;justify-content:space-between;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.facts div{display:flex;gap:12px;align-items:baseline}
+.facts b{font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--teal);font-weight:400;line-height:1}
+.facts span{color:var(--soft);max-width:12em;line-height:1.35}
+
+section{padding:76px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.sh h2{font-size:clamp(2rem,4vw,3.2rem);color:var(--ink)}
+.sh p{max-width:32em;color:var(--soft)}
+
+/* tin đăng */
+.result{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.result select{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-weight:600}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.home{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.home .im{position:relative;aspect-ratio:4/3;overflow:hidden}
+.home .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.home:hover .im img{transform:scale(1.04)}
+.home .tg{position:absolute;top:12px;left:12px;display:flex;gap:6px}
+.home .tg span{background:rgba(255,255,255,.95);color:var(--ink);font-size:.75rem;font-weight:800;border-radius:6px;padding:3px 8px}
+.home .tg span.rent{background:var(--brass);color:#fff}
+.home .pr{position:absolute;left:12px;bottom:12px;background:var(--ink);color:#fff;border-radius:8px;padding:6px 12px;font-weight:800;font-size:1.05rem}
+.home .pr small{font-weight:600;opacity:.8;font-size:.78rem}
+.home .bd{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.home h3 a:hover{text-decoration:underline}
+.home .im a{display:block;height:100%}
+.home h3{font-family:'Manrope',sans-serif;font-size:1.06rem;font-weight:800;line-height:1.35}
+.home .loc{color:var(--soft);font-size:.9rem;margin:4px 0 12px}
+.specs{display:flex;gap:16px;font-size:.88rem;font-weight:700;color:var(--teal);border-top:1px solid var(--line);padding-top:12px;margin-top:auto;flex-wrap:wrap}
+.specs span{display:flex;gap:5px;align-items:center}
+.home .acts{display:flex;gap:8px;margin-top:14px}
+.home .acts button{flex:1;border-radius:8px;padding:9px;font-weight:700;border:1.5px solid var(--teal);background:#fff;color:var(--teal)}
+.home .acts button.p{background:var(--teal);color:#fff}
+.home .acts button.saved{background:var(--sand);border-color:var(--brass);color:var(--ink)}
+.none{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:16px;padding:40px;text-align:center;color:var(--soft)}
+
+/* khu vực */
+.areas{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:16px}
+.area{position:relative;border-radius:16px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;border:0;text-align:left;padding:0;background:var(--ink)}
+.area:first-child{grid-row:1/3}
+.area img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;transition:transform .6s}
+.area:hover img{transform:scale(1.05)}
+.area div{position:relative;z-index:1;padding:18px 20px;background:linear-gradient(transparent,rgba(10,22,40,.85));width:100%}
+.area h3{font-size:1.6rem}
+.area small{font-size:.9rem;opacity:.9}
+
+/* vay */
+.loan{display:grid;grid-template-columns:1.1fr 1fr;background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.loan-l{padding:36px}
+.loan-l h2{font-size:clamp(1.9rem,3.4vw,2.7rem)}
+.loan-l .lead{color:var(--soft);margin:8px 0 22px}
+.rg{margin-bottom:18px}
+.rg>span{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.rg>span b{color:var(--teal)}
+.rg input[type=range]{width:100%;accent-color:var(--teal)}
+.rg input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:700}
+.loan-r{background:var(--teal);color:#fff;padding:36px;display:flex;flex-direction:column}
+.loan-r .big{font-family:'DM Serif Display',serif;font-size:3rem;line-height:1;color:#f4dcb0}
+.loan-r ul{list-style:none;margin:18px 0;display:grid;gap:9px}
+.loan-r li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(255,255,255,.25);padding-bottom:8px}
+.split{height:14px;border-radius:8px;overflow:hidden;display:flex;margin:6px 0 6px}
+.split i{display:block;height:100%}
+.legend{display:flex;gap:16px;font-size:.84rem;opacity:.9}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:currentColor}
+.loan-r .note{font-size:.84rem;opacity:.8;margin:14px 0 18px}
+
+/* đặt lịch + ký gửi */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px}
+.panel h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:6px}
+.panel>p{color:var(--soft);margin-bottom:18px}
+.panel.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel.dark>p{color:#c3cad8}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .full{grid-column:1/-1}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;font-weight:700}
+.form input,.form select,.form textarea{border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);font-weight:500}
+.form textarea{min-height:80px;resize:vertical}
+.panel,.form>*,.loan>*{min-width:0}
+.form input,.form select,.form textarea{width:100%;min-width:0}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.days button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;text-align:center;font-weight:700;line-height:1.2;font-size:.85rem}
+.days button small{display:block;font-weight:500;color:var(--soft)}
+.days button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.days button[aria-pressed="true"] small{color:#d6ecee}
+.steps{list-style:none;display:grid;gap:10px;margin:4px 0 18px;counter-reset:k}
+.steps li{display:flex;gap:12px;align-items:flex-start;counter-increment:k}
+.steps li::before{content:counter(k);flex:none;width:28px;height:28px;border-radius:50%;background:var(--brass);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:10px;z-index:95;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.callbar{display:none}
+footer{background:var(--ink);color:#c3cad8;padding:56px 0 40px;font-size:.95rem}
+
+@media (max-width:1000px){
+  .nav nav{display:none}
+  .nav .btn{margin-left:auto}
+  .hero{min-height:auto;padding-top:180px}
+  .fbody{grid-template-columns:1fr 1fr}
+  .fbody label:first-child,.fbody .btn{grid-column:1/-1}
+  .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .areas{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px}
+  .area:first-child{grid-row:auto;grid-column:1/-1}
+  .loan,.duo{grid-template-columns:1fr}
+  .loan-l,.loan-r{padding:26px 20px}
+  .panel{padding:24px 18px}
+  section{padding:56px 0}
+  .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .callbar a{flex:1;text-align:center;padding:11px;border-radius:10px;font-weight:800;border:1.5px solid var(--teal);color:var(--teal)}
+  .callbar a.p{background:var(--teal);color:#fff}
+  footer{padding-bottom:80px}
+}
+@media (max-width:620px){
+  .list{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr}
+  .facts{display:grid;grid-template-columns:1fr 1fr}
+  .facts div{flex-direction:column;gap:2px}
+  .ftabs button{padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="../assets/chan-trang.css?v=16cb50ce">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0f5257"/><path d="M8 20 20 9l12 11" stroke="#b08d57" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18v13h16V18" stroke="#fff" stroke-width="2.4" fill="none" stroke-linejoin="round"/><rect x="17.5" y="23" width="5" height="8" fill="#b08d57"/></svg><span>An Cư Land</span></a>
+    <nav><a href="#nha-dat">Nhà đất</a><a href="#khu-vuc">Khu vực</a><a href="#tinh-vay">Tính khoản vay</a><a href="#dat-lich">Đặt lịch xem</a><a href="#ky-gui">Ký gửi</a></nav>
+    <a class="btn" href="tel:0912345678">0912 345 678</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:0">
+  <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1900&q=72" alt="Nhà phố hiện đại có hồ bơi">
+  <div class="wrap">
+    <h1>Tìm đúng căn nhà cho gia đình, pháp lý rõ ràng.</h1>
+    <p>Hơn 600 căn nhà phố, căn hộ, biệt thự, đất nền ở TP.HCM và Bình Dương. Mỗi căn đều được kiểm tra sổ, quy hoạch trước khi đăng.</p>
+    <div class="finder" id="tim">
+      <div class="ftabs" role="tablist"><button role="tab" data-m="ban" aria-selected="true">Mua</button><button role="tab" data-m="thue" aria-selected="false">Thuê</button></div>
+      <div class="fbody">
+        <label>Khu vực<select id="fArea"></select></label>
+        <label>Loại nhà<select id="fType"><option value="">Tất cả</option><option>Căn hộ</option><option>Nhà phố</option><option>Biệt thự</option><option>Đất nền</option></select></label>
+        <label>Mức giá<select id="fPrice"></select></label>
+        <label>Phòng ngủ<select id="fBed"><option value="0">Bất kỳ</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+        <button class="btn brass" id="fGo">Tìm nhà</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap facts">
+  <div><b>620</b><span>căn đang giao dịch</span></div>
+  <div><b>12 năm</b><span>môi giới tại TP.HCM</span></div>
+  <div><b>100%</b><span>căn đăng đã kiểm tra pháp lý</span></div>
+  <div><b>4.800+</b><span>gia đình đã nhận nhà</span></div>
+</div>
+
+<section id="nha-dat">
+  <div class="wrap">
+    <div class="sh"><h2>Nhà đất đang giao dịch</h2><p>Giá chủ nhà đưa ra, có thể thương lượng. Bấm "Đặt lịch xem" để chọn giờ đi xem cùng chuyên viên.</p></div>
+    <div class="result"><b id="count"></b><label>Sắp xếp <select id="sort"><option value="new">Mới đăng</option><option value="lo">Giá thấp đến cao</option><option value="hi">Giá cao đến thấp</option><option value="m2">Diện tích lớn nhất</option></select></label></div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section id="khu-vuc" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2>Khu vực được tìm nhiều</h2><p>Bấm vào khu vực để xem các căn đang có.</p></div>
+    <div class="areas" id="areas"></div>
+  </div>
+</section>
+
+<section id="tinh-vay" style="padding-top:0">
+  <div class="wrap">
+    <div class="loan">
+      <div class="loan-l">
+        <h2>Tính khoản vay mua nhà</h2>
+        <p class="lead">Ước tính số tiền trả mỗi tháng theo cách trả góp đều (gốc + lãi bằng nhau mỗi tháng).</p>
+        <div class="rg"><span>Giá căn nhà (triệu đồng)</span><input type="number" id="lPrice" min="300" max="100000" step="50" value="4500" inputmode="numeric"></div>
+        <div class="rg"><span>Tỷ lệ vay <b id="lPctV">60%</b></span><input type="range" id="lPct" min="10" max="80" step="5" value="60"></div>
+        <div class="rg"><span>Thời hạn vay <b id="lYrV">20 năm</b></span><input type="range" id="lYr" min="5" max="30" step="1" value="20"></div>
+        <div class="rg"><span>Lãi suất <b id="lRateV">8,5%/năm</b></span><input type="range" id="lRate" min="5" max="14" step="0.1" value="8.5"></div>
+      </div>
+      <div class="loan-r" aria-live="polite" id="loanR"></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap duo">
+    <div class="panel" id="dat-lich">
+      <h2>Đặt lịch xem nhà</h2>
+      <p>Chuyên viên đón bạn tại căn nhà, mang theo bản sao sổ và bản vẽ để bạn xem trực tiếp.</p>
+      <form class="form" id="bookF">
+        <label class="full">Căn muốn xem<select id="bHome"></select></label>
+        <div class="full"><span style="font-size:.84rem;font-weight:700;display:block;margin-bottom:4px">Ngày xem</span><div class="days" id="days"></div></div>
+        <label>Giờ<select id="bTime"><option>8:30</option><option>10:00</option><option>14:00</option><option>16:00</option><option>18:00</option></select></label>
+        <label>Họ tên<input required placeholder="Nguyễn Văn A"></label>
+        <label class="full">Số điện thoại<input required type="tel" pattern="[0-9 ]{9,12}" placeholder="0912 345 678"></label>
+        <button class="btn full">Đặt lịch xem</button>
+      </form>
+    </div>
+    <div class="panel dark" id="ky-gui">
+      <h2>Ký gửi bán, cho thuê</h2>
+      <p>Bạn có nhà cần bán hoặc cho thuê? An Cư Land định giá miễn phí, chụp ảnh đẹp và đăng tin trên các kênh.</p>
+      <ol class="steps"><li>Gửi thông tin căn nhà, chuyên viên gọi lại trong 2 giờ</li><li>Khảo sát, định giá theo giá giao dịch thực tế khu vực</li><li>Chụp ảnh, quay video, đăng tin và dẫn khách xem</li><li>Hỗ trợ đặt cọc, công chứng, sang tên. Phí chỉ thu khi giao dịch xong</li></ol>
+      <form class="form" id="consF">
+        <label>Nhu cầu<select><option>Cần bán</option><option>Cho thuê</option></select></label>
+        <label>Loại nhà<select><option>Nhà phố</option><option>Căn hộ</option><option>Biệt thự</option><option>Đất nền</option></select></label>
+        <label class="full">Địa chỉ (quận, phường)<input required placeholder="Ví dụ: Phường Thảo Điền, TP. Thủ Đức"></label>
+        <label>Giá mong muốn<input placeholder="Ví dụ: 6,5 tỷ"></label>
+        <label>Số điện thoại<input required type="tel" pattern="[0-9 ]{9,12}" placeholder="0912 345 678"></label>
+        <button class="btn brass full">Gửi ký gửi</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft" style="--ft-ac:#b08d57;--tc-ac:#0f5257">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0f5257"/><path d="M8 20 20 9l12 11" stroke="#b08d57" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18v13h16V18" stroke="#fff" stroke-width="2.4" fill="none" stroke-linejoin="round"/><rect x="17.5" y="23" width="5" height="8" fill="#b08d57"/></svg><span>An Cư Land</span></a>
+      <p>Công ty TNHH Bất động sản An Cư · Môi giới mua bán, cho thuê nhà đất tại TP.HCM và Bình Dương.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a><a href="#" data-mxh="youtube" aria-label="YouTube"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a></div>
+    </div>
+    <div><h4>An Cư Land</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#ky-gui">Ký gửi nhà đất</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển chuyên viên</a></li></ul></div>
+    <div><h4>Chính sách</h4><ul><li><a href="#" data-cs="moi-gioi">Phí môi giới</a></li><li><a href="#" data-cs="thanh-toan">Đặt cọc, thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Văn phòng</h4><ul><li>88 Nguyễn Văn Hưởng, Thảo Điền, TP. Thủ Đức</li><li><a href="tel:0912345678">0912 345 678</a></li><li>8:00 – 20:00, cả cuối tuần</li></ul></div>
+  </div>
+  <div class="wrap ft-copy"><span>© 2026 An Cư Land</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
+
+<div class="callbar"><a href="tel:0912345678">Gọi ngay</a><a class="p" href="#dat-lich">Đặt lịch xem</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="du-lieu.js?v=f36634cf"></script>
+<script>
+const U=(id,w=640)=>`https://images.unsplash.com/photo-${id}?w=${w}&h=${Math.round(w*.75)}&fit=crop&q=70`;
+let tt;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3000)}
+// giá: mua tính bằng triệu đồng, thuê tính bằng triệu/tháng
+const H=window.NHA;
+const AREAS=['Thủ Đức','Quận 7','Gò Vấp','Bình Thạnh','Quận 3','Bình Dương'];
+const PRICES={ban:[['0-99999999','Mọi mức giá'],['0-3000','Dưới 3 tỷ'],['3000-6000','3 – 6 tỷ'],['6000-10000','6 – 10 tỷ'],['10000-99999999','Trên 10 tỷ']],thue:[['0-99999','Mọi mức giá'],['0-10','Dưới 10 triệu'],['10-20','10 – 20 triệu'],['20-50','20 – 50 triệu'],['50-99999','Trên 50 triệu']]};
+const money=(p,m)=>m==='thue'?`${p} triệu<small>/tháng</small>`:p>=1000?`${(p/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})} tỷ`:`${p} triệu`;
+const F={m:'ban',area:'',type:'',price:'',bed:0,sort:'new'};
+const fArea=document.getElementById('fArea'),fPrice=document.getElementById('fPrice');
+fArea.innerHTML='<option value="">Tất cả khu vực</option>'+AREAS.map(a=>`<option>${a}</option>`).join('');
+function fillPrice(){fPrice.innerHTML=PRICES[F.m].map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}
+fillPrice();
+document.querySelectorAll('.ftabs button').forEach(b=>b.onclick=()=>{F.m=b.dataset.m;document.querySelectorAll('.ftabs button').forEach(x=>x.setAttribute('aria-selected',x===b));fillPrice();F.price='';draw()});
+const read=()=>{F.area=fArea.value;F.type=fType.value;F.price=fPrice.value;F.bed=+fBed.value};
+['fArea','fType','fPrice','fBed'].forEach(id=>document.getElementById(id).onchange=()=>{read();draw()});
+document.getElementById('fGo').onclick=()=>{read();draw();document.getElementById('nha-dat').scrollIntoView()};
+document.getElementById('sort').onchange=e=>{F.sort=e.target.value;draw()};
+let saved=JSON.parse(localStorage.getItem('acSaved')||'[]');
+function draw(){
+  const [lo,hi]=(F.price||'0-99999999').split('-').map(Number);
+  let list=H.filter(h=>h.m===F.m&&(!F.area||h.a===F.area)&&(!F.type||h.t===F.type)&&h.p>=lo&&h.p<hi&&(F.bed===0||h.b>=F.bed));
+  list.sort((x,y)=>F.sort==='lo'?x.p-y.p:F.sort==='hi'?y.p-x.p:F.sort==='m2'?y.s-x.s:x.d-y.d);
+  document.getElementById('count').textContent=`${list.length} căn ${F.m==='ban'?'đang bán':'cho thuê'}${F.area?' tại '+F.area:''}`;
+  document.getElementById('list').innerHTML=list.length?list.map(h=>`<article class="home">
+   <div class="im"><a href="trang.html?p=nha-${h.id}" tabindex="-1"><img loading="lazy" src="${U(h.img)}" alt="${h.n}"></a><div class="tg"><span class="${h.m==='thue'?'rent':''}">${h.m==='thue'?'Cho thuê':'Đang bán'}</span><span>${h.tag}</span></div><span class="pr">${money(h.p,h.m)}</span></div>
+   <div class="bd"><h3><a href="trang.html?p=nha-${h.id}">${h.n}</a></h3><p class="loc">${h.t} · ${h.w}, ${h.a}</p>
+   <div class="specs"><span>📐 ${h.s} m²</span>${h.b?`<span>🛏 ${h.b} PN</span><span>🛁 ${h.ba} WC</span>`:'<span>Đất trống, xây tự do</span>'}</div>
+   <div class="acts"><button class="${saved.includes(h.id)?'saved':''}" onclick="save(${h.id},this)" aria-pressed="${saved.includes(h.id)}">${saved.includes(h.id)?'♥ Đã lưu':'♡ Lưu'}</button><button class="p" onclick="book(${h.id})">Đặt lịch xem</button></div></div></article>`).join(''):'<div class="none">Chưa có căn phù hợp. Mời bạn mở rộng khu vực hoặc mức giá, hoặc để lại nhu cầu ở mục Đặt lịch xem để chuyên viên tìm giúp.</div>';
+}
+draw();
+function save(id,b){const i=saved.indexOf(id);i<0?saved.push(id):saved.splice(i,1);localStorage.setItem('acSaved',JSON.stringify(saved));const on=i<0;b.classList.toggle('saved',on);b.setAttribute('aria-pressed',on);b.textContent=on?'♥ Đã lưu':'♡ Lưu';toast(on?'Đã lưu căn này':'Đã bỏ lưu')}
+
+// khu vực
+const AIMG={'Thủ Đức':'1600596542815-ffad4c1539a9','Quận 7':'1486406146926-c627a92ad1ab','Gò Vấp':'1600585154340-be6161a56a0c','Bình Dương':'1570129477492-45c003edd2be','Bình Thạnh':'1545324418-cc1a3fa10c00'};
+document.getElementById('areas').innerHTML=['Thủ Đức','Quận 7','Gò Vấp','Bình Dương','Bình Thạnh'].map(a=>{const n=H.filter(h=>h.a===a).length;
+  return `<button class="area" data-a="${a}"><img loading="lazy" src="${U(AIMG[a],900)}" alt=""><div><h3>${a}</h3><small>${n} căn đang có</small></div></button>`}).join('');
+document.getElementById('areas').onclick=e=>{const b=e.target.closest('.area');if(!b)return;fArea.value=b.dataset.a;F.area=b.dataset.a;const has=H.some(h=>h.a===F.area&&h.m===F.m);if(!has){F.m=F.m==='ban'?'thue':'ban';document.querySelectorAll('.ftabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.m===F.m));fillPrice()}F.price='';draw();document.getElementById('nha-dat').scrollIntoView()};
+
+// tính khoản vay: trả góp đều (annuity)
+const fmtM=n=>n>=1000?(n/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ':Math.round(n).toLocaleString('vi-VN')+' triệu';
+function loan(){
+  const price=Math.max(0,+lPrice.value||0),pct=+lPct.value,yr=+lYr.value,rate=+lRate.value;
+  lPctV.textContent=pct+'%';lYrV.textContent=yr+' năm';lRateV.textContent=String(rate).replace('.',',')+'%/năm';
+  const P=price*pct/100,r=rate/100/12,n=yr*12,M=r?P*r/(1-Math.pow(1+r,-n)):P/n,interest=M*n-P,own=price-P;
+  const ip=Math.round(interest/(P+interest)*100)||0;
+  document.getElementById('loanR').innerHTML=`<p style="opacity:.85">Trả mỗi tháng</p><div class="big">${(M*1e6).toLocaleString('vi-VN',{maximumFractionDigits:0})}đ</div>
+  <ul><li><span>Tiền vay</span><b>${fmtM(P)}</b></li><li><span>Vốn tự có cần chuẩn bị</span><b>${fmtM(own)}</b></li><li><span>Tổng lãi phải trả</span><b>${fmtM(interest)}</b></li><li><span>Thu nhập nên có (trả ≤ 50%)</span><b>từ ${(M*2).toLocaleString('vi-VN',{maximumFractionDigits:0})} triệu/tháng</b></li></ul>
+  <div class="split"><i style="width:${100-ip}%;background:#f4dcb0"></i><i style="width:${ip}%;background:#e07a5f"></i></div>
+  <div class="legend"><span style="color:#f4dcb0">Gốc ${100-ip}%</span><span style="color:#e07a5f">Lãi ${ip}%</span></div>
+  <p class="note">Số liệu tham khảo, lãi suất thực tế tùy ngân hàng và thời gian ưu đãi. An Cư Land hỗ trợ hồ sơ vay miễn phí với 6 ngân hàng đối tác.</p>
+  <a class="btn brass" href="#dat-lich">Nhờ tư vấn vay</a>`;
+}
+['lPrice','lPct','lYr','lRate'].forEach(id=>document.getElementById(id).oninput=loan);
+loan();
+
+// đặt lịch xem
+const bHome=document.getElementById('bHome');
+bHome.innerHTML=H.map(h=>`<option value="${h.id}">${h.n} (${h.a})</option>`).join('')+'<option value="0">Chưa chọn căn, nhờ chuyên viên tìm giúp</option>';
+const DN=['CN','T2','T3','T4','T5','T6','T7'];let day=0;
+const dEl=document.getElementById('days');
+dEl.innerHTML=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i+1);return `<button type="button" data-i="${i}" aria-pressed="${i===0}">${i===0?'Mai':DN[d.getDay()]}<small>${d.getDate()}/${d.getMonth()+1}</small></button>`}).join('');
+dEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;dEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+function book(id){bHome.value=id;document.getElementById('dat-lich').scrollIntoView({block:'start'})}
+document.getElementById('bookF').onsubmit=e=>{e.preventDefault();const d=new Date();d.setDate(d.getDate()+day+1);toast(`Đã đặt lịch xem lúc ${bTime.value} ngày ${d.getDate()}/${d.getMonth()+1}. Chuyên viên gọi xác nhận trong 30 phút.`);e.target.reset();bHome.selectedIndex=0};
+const xem=+new URLSearchParams(location.search).get('xem');if(xem&&H.some(h=>h.id===xem)){bHome.value=xem}
+document.getElementById('consF').onsubmit=e=>{e.preventDefault();toast('Đã nhận thông tin ký gửi. Chuyên viên gọi lại trong 2 giờ.');e.target.reset()};
+</script>
+<script src="../assets/chan-trang.js?v=16cb50ce" defer></script>
+</body>
+</html>
