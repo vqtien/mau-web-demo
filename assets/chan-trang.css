@@ -6,6 +6,7 @@
 .ft a{color:inherit;text-decoration:none}
 .ft a:hover{color:var(--ft-ac,#fff);text-decoration:underline;text-underline-offset:3px}
 .ft-logo{display:inline-flex;align-items:center;gap:10px;color:#fff;font-size:1.35rem;font-weight:700;line-height:1.1}
+.ft .ft-logo{color:#fff}
 .ft-logo:hover{text-decoration:none!important}
 .ft-logo svg{width:42px;height:42px;flex:none}
 .ft-brand p{margin:12px 0 16px;max-width:22em;opacity:.85}

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/kieu-app.css?v=c7a41154">
+<link rel="stylesheet" href="../assets/kieu-app.css?v=8c1fe58d">
 <style>
 :root{--ac:#ff5a1f;--ac2:#ffd9c7;--bg:#f4f3ef;--card:#fff;--ink:#141414;--mut:#77736b;--dark:#141414;--soft:#ecebe5;--fd:'Be Vietnam Pro',sans-serif;--r:20px}
 .ka-logo span{font-weight:900;text-transform:uppercase;letter-spacing:.02em}
@@ -47,7 +47,7 @@
 .chips2 small{display:block;font-weight:500;font-size:.82rem;opacity:.85}
 @media (max-width:899px){.fit{grid-template-columns:1fr}.fit-im{min-height:200px;order:-1}.fit-l{padding:22px}.fit-l h2{font-size:1.6rem}.chips2{grid-template-columns:1fr;gap:10px}.chips2 a{min-height:150px}}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css?v=16cb50ce">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=8d2bfb84">
 </head>
 <body>
 <div class="ka-strip">Đổi size miễn phí <b>15 ngày</b> · Giao 2 giờ nội thành · Trả góp 0%</div>
@@ -143,7 +143,7 @@ window.APP={
  sheetExtra:p=>['sneaker','tay','cao-got'].includes(p.dm)?`<div class="ka-promo" style="margin-top:14px">📏<span>Chưa biết size? <a href="#do-chan" onclick="KA.dong()" style="color:var(--ac);font-weight:700">Đo chân ra size</a> · size gợi ý của bạn: <b id="goi-y">${localStorage.getItem('ka-giay-dep-size')||'chưa đo'}</b></span></div>`:''
 };
 </script>
-<script src="../assets/kieu-app.js?v=c7a41154"></script>
+<script src="../assets/kieu-app.js?v=8c1fe58d"></script>
 <script>
 // đo chân ra size: nhập chiều dài, chân bè thì lên nửa size
 (()=>{const cm=document.getElementById('cm'),be=document.getElementById('be');
@@ -154,6 +154,6 @@ window.APP={
   try{localStorage.setItem('ka-giay-dep-size',String(s%1?Math.ceil(s):n))}catch(e){}};
  cm.addEventListener('input',run);be.addEventListener('change',run);run();})();
 </script>
-<script src="../assets/chan-trang.js?v=16cb50ce" defer></script>
+<script src="../assets/chan-trang.js?v=8d2bfb84" defer></script>
 </body>
 </html>

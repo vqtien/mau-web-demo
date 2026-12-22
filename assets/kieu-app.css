@@ -221,7 +221,7 @@ button{cursor:pointer;border:0;background:none}
 .ka-toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* chân trang */
-footer{background:var(--card);margin-top:56px;padding:40px 0 30px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
+footer{background:var(--dark);margin-top:56px;padding:44px 0 34px;color:rgba(255,255,255,.74);font-size:.9rem}
 
 /* máy tính: tấm chi tiết là hộp giữa màn hình, chia 2 cột */
 @media (min-width:900px){

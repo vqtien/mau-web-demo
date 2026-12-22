@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/kieu-app.css?v=c7a41154">
+<link rel="stylesheet" href="../assets/kieu-app.css?v=8c1fe58d">
 <style>
 :root{--ac:#1f6f50;--ac2:#f4d8a8;--bg:#f7f1e8;--card:#fffdf8;--ink:#1f1a14;--mut:#7a7064;--dark:#173a2c;--soft:#ece3d4;--fd:'Be Vietnam Pro',sans-serif;--r:24px}
 .ka-logo span{font-weight:900}
@@ -52,7 +52,7 @@
 .meter i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--ac);border-radius:6px}
 @media (max-width:899px){.hi{grid-template-columns:1fr}.bean{grid-template-columns:1fr}.store-pill{display:none}}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css?v=16cb50ce">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=8d2bfb84">
 </head>
 <body>
 <div class="ka-strip">Đặt trước, đến lấy <b>không cần chờ</b> · Mỗi ly 1 điểm · 10 điểm đổi 1 ly</div>
@@ -138,7 +138,7 @@ window.APP={
 };
 function curStore(){try{return localStorage.getItem('ka-ca-phe-app-ch')||'q1'}catch(e){return 'q1'}}
 </script>
-<script src="../assets/kieu-app.js?v=c7a41154"></script>
+<script src="../assets/kieu-app.js?v=8c1fe58d"></script>
 <script>
 // lời chào theo giờ, cửa hàng gần bạn (mở / đóng theo giờ thực), món quen đặt lại 1 chạm
 (()=>{const h=new Date().getHours();
@@ -156,6 +156,6 @@ function curStore(){try{return localStorage.getItem('ka-ca-phe-app-ch')||'q1'}ca
  box.innerHTML=(L.length?L.slice(0,4).map((x,i)=>{const p=KA.sp[x.id];return `<button data-q="${i}"><img src="${KA.IMG(p.anh[0],120,120)}" alt=""><span><b>${p.ten}</b>${x.v?x.v.slice(0,30):''} · Đặt lại</span></button>`}).join(''):['cf-sua','latte-hat-de','croissant'].map(id=>{const p=KA.sp[id];return `<button data-ka-mo="${id}"><img src="${KA.IMG(p.anh[0],120,120)}" alt=""><span><b>${p.ten}</b>${KA.vnd(p.gia)} · Gợi ý</span></button>`}).join(''));
  box.onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const x=L[+b.dataset.q];KA.them(x.id,x.v,1,x.p);KA.gio()};})();
 </script>
-<script src="../assets/chan-trang.js?v=16cb50ce" defer></script>
+<script src="../assets/chan-trang.js?v=8d2bfb84" defer></script>
 </body>
 </html>

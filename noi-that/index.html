@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/kieu-app.css?v=c7a41154">
+<link rel="stylesheet" href="../assets/kieu-app.css?v=8c1fe58d">
 <style>
 :root{--ac:#b4612a;--ac2:#f2d9c0;--bg:#f6f2ec;--card:#fffdf9;--ink:#2a2621;--mut:#7c7368;--dark:#2d2a24;--soft:#ece4d8;--fd:'Fraunces',serif;--r:22px}
 .ka-logo span{font-weight:600}
@@ -52,7 +52,7 @@
 .tg button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);background:var(--soft)}
 @media (max-width:899px){.rooms{grid-template-columns:1fr 1fr;grid-template-rows:200px 150px 150px}.rooms a:first-child{grid-column:1/-1;grid-row:auto}.rooms span{font-size:1.15rem;padding:14px}.plan{grid-template-columns:1fr;padding:20px}.plan h2{font-size:1.55rem}.vals{grid-template-columns:1fr 1fr}.room{min-height:260px}}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css?v=16cb50ce">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=8d2bfb84">
 </head>
 <body>
 <div class="ka-strip">Giao và lắp đặt <b>miễn phí</b> nội thành · Trả góp <b>0%</b> · Bảo hành khung <b>5 năm</b></div>
@@ -154,7 +154,7 @@ window.APP={
   root.addEventListener('click',()=>setTimeout(paint));paint()}
 };
 </script>
-<script src="../assets/kieu-app.js?v=c7a41154"></script>
+<script src="../assets/kieu-app.js?v=8c1fe58d"></script>
 <script>
 // đặt thử vào phòng: vẽ sơ đồ nhìn từ trên xuống, món đồ sát tường dưới, tính lối đi còn lại
 (()=>{const L=APP.sp.filter(p=>p.kt),sel=document.getElementById('it'),sv=document.getElementById('sv'),vd=document.getElementById('vd');
@@ -178,6 +178,6 @@ window.APP={
  ['rw','rd'].forEach(i=>document.getElementById(i).addEventListener('input',run));sel.addEventListener('change',run);
  document.getElementById('vd-mo').onclick=()=>KA.mo(sel.value);run();})();
 </script>
-<script src="../assets/chan-trang.js?v=16cb50ce" defer></script>
+<script src="../assets/chan-trang.js?v=8d2bfb84" defer></script>
 </body>
 </html>

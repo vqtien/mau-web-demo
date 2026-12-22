@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/kieu-app.css?v=c7a41154">
+<link rel="stylesheet" href="../assets/kieu-app.css?v=8c1fe58d">
 <style>
 :root{--ac:#7b4fd6;--ac2:#ffe08a;--bg:#f6f1ff;--card:#fff;--ink:#22183a;--mut:#7d7596;--dark:#2a1c4a;--soft:#eee5ff;--fd:'Baloo 2',sans-serif;--r:26px}
 .ka-logo{font-size:1.5rem}
@@ -42,7 +42,7 @@
 .steps b{display:block;color:var(--ink);font-size:.98rem}
 @media (max-width:899px){.spin{grid-template-columns:1fr;padding:22px;text-align:left}.cup{width:240px}.spin h2{font-size:1.8rem}.steps{grid-template-columns:1fr 1fr}.ka-hd .open{display:none}}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css?v=16cb50ce">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=8d2bfb84">
 </head>
 <body>
 <div class="ka-strip">Giao trong <b>20 – 30 phút</b> · Miễn phí giao từ <b>150K</b> · Tích <b>8 ly tặng 1</b></div>
@@ -133,7 +133,7 @@ window.APP={
  ]
 };
 </script>
-<script src="../assets/kieu-app.js?v=c7a41154"></script>
+<script src="../assets/kieu-app.js?v=8c1fe58d"></script>
 <script>
 // trạng thái mở cửa theo giờ thực (7:00 – 22:30)
 (()=>{const n=new Date(),h=n.getHours()+n.getMinutes()/60,on=h>=7&&h<22.5,el=document.getElementById('open');el.classList.toggle('off',!on);el.lastElementChild.textContent=on?'Đang mở · giao 20 phút':'Đã đóng · nhận đặt trước';})();
@@ -144,6 +144,6 @@ window.APP={
   const iv=setInterval(()=>{const p=L[Math.floor(Math.random()*L.length)];img.src=KA.IMG(p.anh[0],600,600);t.textContent=p.ten;pick=p;if(++k>14){clearInterval(iv);cup.classList.remove('go');t.textContent='✨ '+p.ten+' · '+KA.vnd(p.gia);chon.hidden=false}},110)};
  chon.onclick=()=>pick&&KA.mo(pick.id);})();
 </script>
-<script src="../assets/chan-trang.js?v=16cb50ce" defer></script>
+<script src="../assets/chan-trang.js?v=8d2bfb84" defer></script>
 </body>
 </html>
