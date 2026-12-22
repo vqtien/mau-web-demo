@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoa Nhà Mộc – Hoa tươi, quà tặng giao trong 2 giờ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%232f3d33%22%2F%3E%3Cg%20fill%3D%22%23f7d6df%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2213.5%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2218%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2225%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2225%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2218%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%224%22%20fill%3D%22%23b8325a%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mitsoft.com.vn/mau-web/hoa-tuoi/">
+<!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/hoa-tuoi/"+location.hash)</script>
+<meta name="description" content="Hoa Nhà Mộc: bó hoa, giỏ hoa, kệ khai trương theo dịp. Viết thiệp xem trước, chọn ngày giờ giao, gửi ảnh hoa trước khi giao, nhắc ngày kỷ niệm.">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kieu-app.css?v=c7a41154">
+<style>
+:root{--ac:#b8325a;--ac2:#f7d6df;--bg:#fbf8f3;--card:#fff;--ink:#2b2622;--mut:#7f766c;--dark:#2f3d33;--soft:#f2ece3;--fd:'Lora',serif;--r:24px}
+.ka-sl h2 em{color:var(--ac2)}
+.ka-h h2{font-weight:700}
+/* thiệp */
+.card-pv{margin-top:16px;border-radius:16px;background:#fffaf2;box-shadow:inset 0 0 0 1px #eadfcf;padding:16px 18px;font-family:'Lora',serif;font-style:italic;color:#4a3b2c;min-height:96px;position:relative}
+.card-pv::before{content:"✿";position:absolute;right:14px;top:10px;color:var(--ac);font-style:normal}
+.card-pv small{display:block;font-family:'Be Vietnam Pro';font-style:normal;color:var(--mut);font-size:.72rem;margin-bottom:6px;letter-spacing:.06em}
+.card-pv p{white-space:pre-wrap;line-height:1.5}
+.card-pv i{display:block;text-align:right;margin-top:6px;font-size:.9rem}
+.ka-det textarea{width:100%;margin-top:8px;border-radius:12px;border:1px solid var(--line);padding:10px 12px;min-height:70px;background:var(--bg);resize:vertical;outline:0}
+.ka-det textarea:focus{border-color:var(--ac)}
+.ka-det .cnt{font-size:.75rem;color:var(--mut);text-align:right}
+/* nhắc ngày */
+.remind{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;background:var(--dark);color:#f3efe7;border-radius:var(--r);padding:28px;position:relative;overflow:hidden}
+.remind::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(247,214,223,.25),transparent 70%)}
+.remind h2{font-family:var(--fd);font-size:2rem;line-height:1.15}
+.remind p{opacity:.78;margin:8px 0 16px;font-size:.92rem}
+.rf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rf input,.rf select{height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;padding:0 12px;outline:0;width:100%}
+.rf input::placeholder{color:rgba(255,255,255,.55)}
+.rf select option{color:#2b2622}
+.rf .ka-btn{grid-column:1/-1}
+.rl{list-style:none;display:grid;gap:10px;position:relative;z-index:1}
+.rl li{background:rgba(255,255,255,.08);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center}
+.rl li b.d{font-family:var(--fd);font-size:1.6rem;line-height:1;text-align:center;color:var(--ac2)}
+.rl li b.d small{display:block;font-family:'Be Vietnam Pro';font-size:.68rem;opacity:.7;font-weight:500}
+.rl li span small{display:block;opacity:.7;font-size:.8rem}
+.rl li button{color:var(--ac2);font-weight:700;font-size:.85rem}
+.rl li button.x{color:rgba(255,255,255,.5);font-size:1rem;margin-left:6px}
+.rl p{opacity:.7;font-size:.9rem}
+/* góc hoa */
+.blog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.blog a{background:var(--card);border-radius:20px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.blog a:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.blog img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.blog div{padding:14px 16px 18px}
+.blog small{color:var(--ac);font-weight:700;font-size:.75rem;letter-spacing:.06em}
+.blog h3{font-family:var(--fd);font-size:1.15rem;line-height:1.3;margin:4px 0 6px}
+.blog p{color:var(--mut);font-size:.86rem}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.trust div{background:var(--card);border-radius:18px;padding:16px;font-size:.85rem;color:var(--mut)}
+.trust b{display:block;color:var(--ink);font-size:.95rem;margin-bottom:2px}
+@media (max-width:899px){.remind{grid-template-columns:1fr;padding:22px}.remind h2{font-size:1.6rem}.blog{grid-template-columns:1fr}.trust{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="stylesheet" href="../assets/chan-trang.css?v=16cb50ce">
+</head>
+<body>
+<div class="ka-strip">Giao nội thành trong <b>2 giờ</b> · Gửi ảnh hoa thật trước khi giao · Tặng thiệp viết tay</div>
+<header class="ka-hd" id="hd">
+  <div class="ka-w">
+    <a class="ka-logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="#2f3d33"/><g fill="#f7d6df"><circle cx="20" cy="13.5" r="5"/><circle cx="26" cy="18" r="5"/><circle cx="24" cy="25" r="5"/><circle cx="16" cy="25" r="5"/><circle cx="14" cy="18" r="5"/></g><circle cx="20" cy="20" r="4" fill="#b8325a"/></svg><span>Hoa Nhà Mộc</span></a>
+    <nav class="ka-nav"><a href="#san-pham">Hoa theo dịp</a><a href="#nhac-ngay">Nhắc ngày</a><a href="#goc-hoa">Góc hoa</a></nav>
+    <label class="ka-sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" data-ka-tim placeholder="Tìm hoa hồng, tulip, hướng dương…" aria-label="Tìm hoa"></label>
+    <button class="ka-ic dt" data-dm-go="fav" aria-label="Yêu thích"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4 7.2 4c2 0 3.5 1.1 4.8 2.8C13.3 5.1 14.8 4 16.8 4c3.4 0 5.6 3.3 4.4 6.7C19.5 15.4 12 20 12 20z"/></svg></button>
+    <button class="ka-ic" data-ka-gio aria-label="Giỏ hoa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b data-n="0">0</b></button>
+  </div>
+</header>
+
+<main class="ka-w">
+  <div data-ka="banner"></div>
+  <section class="ka-sec" data-ka="dm" aria-label="Hoa theo dịp"></section>
+  <section class="ka-sec ka-in">
+    <div class="ka-h"><div><h2>Được chọn nhiều hôm nay</h2><p>Hoa nhập sáng sớm từ Đà Lạt, cắm trong ngày.</p></div><button data-dm-go="all">Xem tất cả ›</button></div>
+    <div data-ka="hang" data-ids="bo-hong-pastel,tulip-hong,mau-don,huong-duong,hop-tim,gio-cam"></div>
+  </section>
+  <section class="ka-sec ka-in" data-ka="flash"></section>
+  <section class="ka-sec" id="san-pham" data-ka="luoi" data-tieu="Hoa theo dịp" data-phu="Giá cỡ Nhỏ. Mỗi bó kèm thiệp, bạn viết lời nhắn khi chọn hoa."></section>
+
+  <section class="ka-sec ka-in" id="nhac-ngay">
+    <div class="remind">
+      <div><h2>Không lỡ ngày quan trọng</h2><p>Lưu sinh nhật, ngày cưới, ngày kỷ niệm. Trang tự đếm ngày, tới gần là bạn chọn hoa ngay. (Lưu trên máy của bạn.)</p>
+        <form class="rf" id="rf"><input name="ai" placeholder="Tặng ai? Ví dụ: Mẹ" required><input name="ngay" type="date" required aria-label="Ngày"><select name="dip" aria-label="Dịp"><option value="sinh-nhat">Sinh nhật</option><option value="tinh-yeu">Kỷ niệm, ngày cưới</option><option value="cam-on">Ngày lễ, cảm ơn</option></select><button class="ka-btn" style="grid-column:auto">Lưu ngày</button></form></div>
+      <ul class="rl" id="rl"></ul>
+    </div>
+  </section>
+
+  <section class="ka-sec ka-in" id="goc-hoa">
+    <div class="ka-h"><div><h2>Góc hoa</h2><p>Mẹo chọn hoa, giữ hoa tươi lâu từ thợ cắm của tiệm.</p></div></div>
+    <div class="blog">
+      <a href="trang.html?p=y-nghia-hoa"><img loading="lazy" src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=700&h=440&fit=crop&q=70&auto=format" alt="Bó hoa hồng pastel"><div><small>Ý NGHĨA</small><h3>Mỗi màu hoa hồng nói điều gì?</h3><p>Đỏ, hồng, trắng, vàng… chọn đúng màu cho đúng người.</p></div></a>
+      <a href="trang.html?p=giu-hoa-lau"><img loading="lazy" src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?w=700&h=440&fit=crop&q=70&auto=format" alt="Hoa tulip cắm bình"><div><small>CHĂM HOA</small><h3>5 cách giữ hoa tươi thêm 3 – 5 ngày</h3><p>Cắt chéo cành, thay nước, tránh trái cây chín…</p></div></a>
+      <a href="trang.html?p=hoa-khai-truong"><img loading="lazy" src="https://images.unsplash.com/photo-1589244159943-460088ed5c92?w=700&h=440&fit=crop&q=70&auto=format" alt="Tiệm hoa nhiều màu"><div><small>CHỌN HOA</small><h3>Chọn kệ hoa khai trương hợp phong thủy</h3><p>Màu theo mệnh, cỡ kệ theo mặt bằng, lời chúc gọn.</p></div></a>
+    </div>
+  </section>
+
+  <section class="ka-sec ka-in"><div class="trust">
+    <div><b>Gửi ảnh trước khi giao</b>Bạn xem bó hoa thật qua Zalo rồi mới giao.</div>
+    <div><b>Giao đúng giờ</b>Chọn khung 2 tiếng, trễ hoàn phí giao.</div>
+    <div><b>Giấu tên người gửi</b>Tạo bất ngờ, tiệm không tiết lộ.</div>
+    <div><b>Hoa héo trong 24 giờ</b>Tiệm đổi bó mới miễn phí.</div>
+  </div></section>
+
+  <section class="ka-sec ka-in" id="tai-khoan" data-ka="tk" data-tieu="Thành viên Nhà Mộc" data-phu="Mỗi 10.000đ được 1 điểm. 300 điểm đổi 1 bó hoa nhỏ tặng chính mình."></section>
+</main>
+
+<footer>
+  <div class="ka-w ft" style="--ft-ac:#b8325a">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="#2f3d33"/><g fill="#f7d6df"><circle cx="20" cy="13.5" r="5"/><circle cx="26" cy="18" r="5"/><circle cx="24" cy="25" r="5"/><circle cx="16" cy="25" r="5"/><circle cx="14" cy="18" r="5"/></g><circle cx="20" cy="20" r="4" fill="#b8325a"/></svg><span>Hoa Nhà Mộc</span></a>
+      <p>Hoa tươi, quà tặng cắm trong ngày.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="instagram" aria-label="Instagram"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a></div>
+    </div>
+    <div><h4>Về tiệm</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li><li><a href="trang.html?p=y-nghia-hoa">Góc hoa</a></li></ul></div>
+    <div><h4>Hỗ trợ</h4><ul><li><a href="#" data-cs="van-chuyen">Giao hoa</a></li><li><a href="#" data-cs="doi-tra">Đổi hoa, hoàn tiền</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>57 Hồ Tùng Mậu, Phường Bến Nghé, Q.1, TP.HCM</li><li><a href="tel:0283821557">028 3821 557</a></li><li>7:00 – 21:00 mỗi ngày</li></ul></div>
+  </div>
+  <div class="ka-w ft-copy"><span>© 2026 Hoa Nhà Mộc</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
+
+<script>
+const CO={ten:'Kích cỡ',kieu:'chip',ds:[['Nhỏ'],['Vừa',150000],['Lớn',300000]]};
+const GOI={ten:'Giấy gói',kieu:'mau',ds:[['Kraft nâu','#c9a57b'],['Hồng phấn','#f3c6d1'],['Trắng ngà','#f4efe6'],['Đen sang','#2b2622']]};
+const QUA={ten:'Thêm quà',kieu:'them',ghi:'tùy chọn',ds:[['Socola',90000],['Gấu bông nhỏ',120000],['Nến thơm',150000],['Bánh kem mini',180000]]};
+const TODAY=(d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)(new Date());
+window.APP={
+ khoa:'hoa-tuoi', maDon:'HM', nutThem:'Thêm vào giỏ hoa', tenGio:'Giỏ hoa của bạn',
+ khuyen:'Đặt trước 1 ngày <b>giảm 10%</b> · Miễn phí giao nội thành từ 500K',
+ ship:{mien:500000,phi:30000},
+ the:{nho:'Thẻ thành viên', ten:'Nhà Mộc · Thân thiết', diem:120, moc:300, len:'đổi 1 bó hoa nhỏ', dat:'Đủ điểm đổi bó hoa nhỏ'},
+ camOn:'Tiệm sẽ gửi ảnh bó hoa thật qua Zalo trước khi giao.',
+ dat:{kieu:['Giao tận nơi','Đến tiệm lấy'],
+  lay:`<label>Ngày đến lấy<input name="ngay" type="date" min="${TODAY}" value="${TODAY}" required></label>`,
+  them:`<label>Tên người nhận (nếu tặng)<input name="nn" placeholder="Ví dụ: Chị Hạnh"></label><label>Ngày giao<input name="ngay2" type="date" min="${TODAY}" value="${TODAY}"></label><label>Khung giờ<select name="kg"><option>8:00 – 10:00</option><option>10:00 – 12:00</option><option>14:00 – 16:00</option><option>16:00 – 18:00</option><option>18:00 – 20:00</option></select></label><label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" name="an" style="width:18px;height:18px"> Giấu tên người gửi trên thiệp</label>`},
+ banner:[
+  {nho:'MÙA GIÁNG SINH',tieu:'Một bó hoa,<br><em>ngàn lời thương</em>',phu:'Hồng pastel, mẫu đơn, tulip Hà Lan. Viết thiệp miễn phí, giao đúng giờ hẹn.',nut:['Chọn hoa','#san-pham'],anh:'1563241527-3004b7be0ffd',nen:'#b8325a'},
+  {nho:'HOA KHAI TRƯƠNG',tieu:'Hồng phát,<br><em>đỏ lửa</em>',phu:'Kệ hoa, giỏ hoa theo mệnh. Giao đúng giờ khai trương, có ảnh xác nhận.',nut:['Xem kệ hoa','#san-pham'],anh:'1519378058457-4c29a0a2efac'},
+  {nho:'TẶNG CHÍNH MÌNH',tieu:'Hoa cho<br><em>góc nhà</em>',phu:'Bình hoa nhỏ để bàn làm việc, giá từ 199K.',nut:['Mua ngay','#','tulip-hong'],anh:'1468327768560-75b778cbb551'}
+ ],
+ dm:[{id:'all',ten:'Tất cả',anh:'1487070183336-b863922373d4'},{id:'sinh-nhat',ten:'Sinh nhật',anh:'1563241527-3004b7be0ffd'},{id:'tinh-yeu',ten:'Tình yêu',anh:'1526047932273-341f2a7631f9'},{id:'khai-truong',ten:'Khai trương',anh:'1519378058457-4c29a0a2efac'},{id:'cam-on',ten:'Cảm ơn',anh:'1455659817273-f96807779a8a'},{id:'de-ban',ten:'Hoa để bàn',anh:'1468327768560-75b778cbb551'}],
+ flash:{tieu:'Ưu đãi sáng nay',phu:'Hoa về sớm, giảm đến 25% · cập nhật mỗi 4 giờ',gio:4,ids:['tulip-hong','huong-duong','hong-do-12','binh-hoa-nho']},
+ sp:[
+  {id:'bo-hong-pastel',ten:'Bó hồng pastel "Dịu dàng"',dm:['sinh-nhat','tinh-yeu'],gia:450000,anh:['1563241527-3004b7be0ffd','1582794543139-8ac9cb0f7b11'],sao:4.9,dg:268,ban:1900,nhan:'Bán chạy',ch:[CO,GOI,QUA],mo:'15 hồng pastel Đà Lạt, cát tường trắng, lá bạc. Hợp tặng mẹ, tặng bạn gái, chúc mừng sinh nhật.<ul><li>Cỡ Vừa: 25 bông · Cỡ Lớn: 40 bông</li><li>Hoa có thể đổi màu nhẹ theo mùa, tiệm gửi ảnh trước khi giao</li></ul>'},
+  {id:'mau-don',ten:'Bó mẫu đơn hồng nhập khẩu',dm:['tinh-yeu','sinh-nhat'],gia:1290000,anh:['1582794543139-8ac9cb0f7b11','1563241527-3004b7be0ffd'],sao:5.0,dg:84,ban:420,nhan:'Cao cấp',ch:[CO,GOI,QUA],mo:'Mẫu đơn nhập khẩu, nở to, thơm nhẹ. Đặt trước 2 ngày để tiệm chọn búp đẹp nhất.'},
+  {id:'tulip-hong',ten:'Bình tulip hồng để bàn',dm:['de-ban','cam-on'],gia:199000,goc:259000,anh:['1468327768560-75b778cbb551','1561181286-d3fee7d55364'],sao:4.8,dg:156,ban:1300,ch:[{ten:'Kích cỡ',kieu:'chip',ds:[['5 cành'],['10 cành',170000]]},QUA],mo:'Tulip Hà Lan cắm bình thủy tinh, kèm gói dưỡng hoa. Để bàn làm việc, bàn ăn đều xinh.'},
+  {id:'huong-duong',ten:'Bó hướng dương "Nắng sớm"',dm:['cam-on','sinh-nhat'],gia:299000,goc:380000,anh:['1455659817273-f96807779a8a','1490750967868-88aa4486c946'],sao:4.8,dg:190,ban:1600,ch:[CO,GOI,QUA],mo:'Hướng dương tươi rực rỡ, ý nghĩa may mắn, thành công. Hợp tặng tốt nghiệp, cảm ơn thầy cô.'},
+  {id:'hong-do-12',ten:'Bó 12 hồng đỏ Ecuador',dm:'tinh-yeu',gia:520000,goc:650000,anh:['1526047932273-341f2a7631f9','1508610048659-a06b669e3321'],sao:4.9,dg:310,ban:2400,ch:[{ten:'Số bông',kieu:'chip',ds:[['12 bông'],['24 bông',480000],['99 bông',2600000]]},GOI,QUA],mo:'Hồng đỏ Ecuador bông to, cành dài. Lời yêu thương không cần nói nhiều.'},
+  {id:'hop-tim',ten:'Hộp hoa trái tim nhiều màu',dm:['tinh-yeu','sinh-nhat'],gia:690000,anh:['1526047932273-341f2a7631f9','1508610048659-a06b669e3321'],sao:4.8,dg:96,ban:540,ch:[CO,QUA],mo:'Hộp giấy cứng cắm hoa hồng, cẩm chướng, baby. Có ngăn nhỏ đựng quà.'},
+  {id:'cau-vong',ten:'Bó hồng cầu vồng',dm:['sinh-nhat'],gia:590000,anh:['1508610048659-a06b669e3321'],sao:4.7,dg:58,ban:260,ch:[CO,GOI,QUA],mo:'Hồng nhuộm 7 màu, nổi bật và vui tươi. Hợp tặng bạn bè, sinh nhật tuổi teen.'},
+  {id:'gio-cam',ten:'Giỏ hoa đỏ cam "Hồng phát"',dm:['khai-truong','cam-on'],gia:850000,anh:['1519378058457-4c29a0a2efac','1457089328109-e5d9bd499191'],sao:4.9,dg:72,ban:380,ch:[CO,QUA],mo:'Giỏ mây cắm hồng đỏ, đồng tiền, lan vàng. Chúc khai trương, mừng lên chức.'},
+  {id:'ke-khai-truong',ten:'Kệ hoa khai trương 2 tầng',dm:'khai-truong',gia:1500000,anh:['1457089328109-e5d9bd499191','1519378058457-4c29a0a2efac'],sao:4.9,dg:64,ban:300,ch:[{ten:'Kích cỡ',kieu:'chip',ds:[['Cao 1,6m'],['Cao 1,8m',500000]]},{ten:'Tông màu',kieu:'chip',ds:[['Đỏ, vàng'],['Hồng, trắng'],['Theo mệnh (tiệm tư vấn)']]}],mo:'Kệ hoa 2 tầng, băng rôn in tên người tặng. Giao và dựng tận nơi, thu kệ sau 3 ngày.'},
+  {id:'binh-hoa-nho',ten:'Bình hoa mix mini để bàn',dm:'de-ban',gia:189000,goc:250000,anh:['1490750967868-88aa4486c946','1487070183336-b863922373d4'],sao:4.7,dg:110,ban:880,ch:[QUA],mo:'Hoa mix theo mùa trong bình gốm nhỏ, để bàn làm việc, kệ sách.'},
+  {id:'hoa-hong-don',ten:'Một cành hồng gói giấy',dm:['tinh-yeu','cam-on'],gia:69000,anh:['1525310072745-f49212b5ac6d'],sao:4.8,dg:220,ban:3100,ch:[GOI],mo:'Một cành hồng gói giấy, kèm thiệp nhỏ. Món quà nhỏ mà tinh tế.'}
+ ],
+ sheetExtra:p=>`<div class="ka-op"><div class="ka-op-h">Lời nhắn trên thiệp <span>miễn phí</span></div>
+  <textarea data-thiep maxlength="160" placeholder="Ví dụ: Chúc mẹ sinh nhật vui, luôn khỏe và cười nhiều nhé!"></textarea><div class="cnt"><span data-thiep-n>0</span>/160</div>
+  <div class="card-pv"><small>XEM TRƯỚC THIỆP</small><p data-thiep-pv>Lời nhắn của bạn sẽ hiện ở đây…</p><i>— Hoa Nhà Mộc gửi trao</i></div></div>`,
+ sheetReady:(p,root)=>{const t=root.querySelector('[data-thiep]');t.addEventListener('input',()=>{root.querySelector('[data-thiep-pv]').textContent=t.value||'Lời nhắn của bạn sẽ hiện ở đây…';root.querySelector('[data-thiep-n]').textContent=t.value.length})},
+ sheetNote:(p,root)=>{const v=root.querySelector('[data-thiep]').value.trim();return v?`Thiệp: “${v.length>40?v.slice(0,40)+'…':v}”`:''}
+};
+</script>
+<script src="../assets/kieu-app.js?v=c7a41154"></script>
+<script>
+// nhắc ngày đặc biệt: lưu trong máy, đếm số ngày tới lần kế tiếp (theo ngày, tháng)
+(()=>{const K='ka-hoa-tuoi-nhac',f=document.getElementById('rf'),ul=document.getElementById('rl');
+ const load=()=>{try{return JSON.parse(localStorage.getItem(K))||null}catch(e){return null}};
+ let L=load()||[{ai:'Mẹ',ngay:'1970-03-08',dip:'sinh-nhat'},{ai:'Kỷ niệm ngày cưới',ngay:'2019-02-14',dip:'tinh-yeu'}];
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}};
+ const next=d=>{const t=new Date();t.setHours(0,0,0,0);const [,m,dd]=d.split('-').map(Number);let n=new Date(t.getFullYear(),m-1,dd);if(n<t)n=new Date(t.getFullYear()+1,m-1,dd);return [Math.round((n-t)/864e5),n]};
+ const ten={'sinh-nhat':'Sinh nhật','tinh-yeu':'Kỷ niệm','cam-on':'Ngày lễ'};
+ const paint=()=>{const R=L.map((x,i)=>[...next(x.ngay),x,i]).sort((a,b)=>a[0]-b[0]);
+  ul.innerHTML=R.length?R.map(([d,n,x,i])=>`<li><b class="d">${d}<small>ngày nữa</small></b><span><b>${x.ai.replace(/</g,'&lt;')}</b><small>${ten[x.dip]} · ${n.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})}${d<=7?' · sắp tới rồi!':''}</small></span><span><button data-dm-go="${x.dip}">Chọn hoa</button><button class="x" data-x="${i}" aria-label="Xóa">✕</button></span></li>`).join(''):'<p>Chưa có ngày nào. Mời bạn thêm ngày đầu tiên.</p>'};
+ f.onsubmit=e=>{e.preventDefault();if(!f.ai.value.trim()||!f.ngay.value)return KA.toast('Mời bạn nhập tên và ngày');L.push({ai:f.ai.value.trim().slice(0,40),ngay:f.ngay.value,dip:f.dip.value});save();paint();f.reset();KA.toast('Đã lưu ngày, trang sẽ đếm ngược giúp bạn')};
+ ul.onclick=e=>{const x=e.target.closest('[data-x]');if(x){L.splice(+x.dataset.x,1);save();paint()}};
+ paint();})();
+</script>
+<script src="../assets/chan-trang.js?v=16cb50ce" defer></script>
+</body>
+</html>

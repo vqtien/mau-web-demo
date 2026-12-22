@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lúm Tea – Trà sữa, trà trái cây, đặt món giao nhanh</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2213%22%20fill%3D%22%237b4fd6%22%2F%3E%3Cpath%20d%3D%22M12%2013h16l-2.2%2017.5a2%202%200%200%201-2%201.7h-7.6a2%202%200%200%201-2-1.7z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M11%2013h18%22%20stroke%3D%22%23ffe08a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%206l-2%209%22%20stroke%3D%22%23ffe08a%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2226%22%20r%3D%221.8%22%20fill%3D%22%232a1c4a%22%2F%3E%3Ccircle%20cx%3D%2221.5%22%20cy%3D%2227.5%22%20r%3D%221.8%22%20fill%3D%22%232a1c4a%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2223.5%22%20r%3D%221.8%22%20fill%3D%22%232a1c4a%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mitsoft.com.vn/mau-web/tra-sua/">
+<!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/tra-sua/"+location.hash)</script>
+<meta name="description" content="Lúm Tea: trà sữa, trà trái cây, đá xay. Chọn size, mức đường, đá, topping ngay trên điện thoại. Giao 20 phút hoặc đặt trước đến lấy, tích 8 ly tặng 1.">
+<meta name="theme-color" content="#f6f1ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kieu-app.css?v=c7a41154">
+<style>
+:root{--ac:#7b4fd6;--ac2:#ffe08a;--bg:#f6f1ff;--card:#fff;--ink:#22183a;--mut:#7d7596;--dark:#2a1c4a;--soft:#eee5ff;--fd:'Baloo 2',sans-serif;--r:26px}
+.ka-logo{font-size:1.5rem}
+.ka-sl h2{font-weight:800}
+.ka-sl h2 em{font-style:normal;color:var(--ac2)}
+.open{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;background:var(--card);border-radius:999px;padding:6px 12px;box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+.open i{width:8px;height:8px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 4px rgba(47,191,113,.2)}
+.open.off i{background:#e5484d;box-shadow:0 0 0 4px rgba(229,72,77,.2)}
+.ka-p .im{aspect-ratio:1/1}
+/* hôm nay uống gì */
+.spin{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center;background:linear-gradient(135deg,#ffe08a,#ffc6e0 55%,#cdb8ff);border-radius:var(--r);padding:28px;overflow:hidden}
+.spin h2{font-family:var(--fd);font-size:2.2rem;line-height:1.05;color:var(--dark)}
+.spin p{color:#4a3d66;margin:8px 0 16px}
+.mood{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.mood button{height:38px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.65);font-weight:600;font-size:.86rem}
+.mood button[aria-pressed=true]{background:var(--dark);color:#fff}
+.cup{justify-self:center;width:min(300px,100%);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 30px 60px -30px rgba(60,20,120,.6);display:grid;place-items:center;position:relative;overflow:hidden}
+.cup img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.cup.go img{animation:wob .18s infinite alternate}
+@keyframes wob{to{transform:scale(1.06) rotate(4deg)}}
+.cup b{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:7px 14px;border-radius:999px;font-size:.86rem;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+/* các bước đặt */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps div{background:var(--card);border-radius:20px;padding:18px;counter-increment:s;font-size:.88rem;color:var(--mut)}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--soft);color:var(--ac);font-family:var(--fd);font-weight:800;font-size:1.2rem;margin-bottom:10px}
+.steps b{display:block;color:var(--ink);font-size:.98rem}
+@media (max-width:899px){.spin{grid-template-columns:1fr;padding:22px;text-align:left}.cup{width:240px}.spin h2{font-size:1.8rem}.steps{grid-template-columns:1fr 1fr}.ka-hd .open{display:none}}
+</style>
+<link rel="stylesheet" href="../assets/chan-trang.css?v=16cb50ce">
+</head>
+<body>
+<div class="ka-strip">Giao trong <b>20 – 30 phút</b> · Miễn phí giao từ <b>150K</b> · Tích <b>8 ly tặng 1</b></div>
+<header class="ka-hd" id="hd">
+  <div class="ka-w">
+    <a class="ka-logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#7b4fd6"/><path d="M12 13h16l-2.2 17.5a2 2 0 0 1-2 1.7h-7.6a2 2 0 0 1-2-1.7z" fill="#fff"/><path d="M11 13h18" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/><path d="M22 6l-2 9" stroke="#ffe08a" stroke-width="2.6" stroke-linecap="round"/><circle cx="17" cy="26" r="1.8" fill="#2a1c4a"/><circle cx="21.5" cy="27.5" r="1.8" fill="#2a1c4a"/><circle cx="23" cy="23.5" r="1.8" fill="#2a1c4a"/></svg><span>Lúm Tea</span></a>
+    <span class="open" id="open"><i></i><span>Đang mở cửa</span></span>
+    <nav class="ka-nav"><a href="#menu">Thực đơn</a><a href="#uong-gi">Hôm nay uống gì?</a><a href="#tai-khoan">Tích ly</a></nav>
+    <label class="ka-sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" data-ka-tim placeholder="Tìm trà sữa, trà đào, matcha…" aria-label="Tìm món"></label>
+    <button class="ka-ic" data-ka-gio aria-label="Giỏ món"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b data-n="0">0</b></button>
+  </div>
+</header>
+
+<main class="ka-w">
+  <div data-ka="banner"></div>
+  <section class="ka-sec" data-ka="dm" aria-label="Nhóm món"></section>
+  <section class="ka-sec ka-in" id="ban-chay">
+    <div class="ka-h"><div><h2>Bán chạy nhất tuần</h2><p>Ly nào cũng chỉnh được đường, đá, topping theo ý bạn.</p></div><button data-dm-go="all">Cả thực đơn ›</button></div>
+    <div data-ka="hang" data-ids="ts-khoai-mon,tra-dao,ts-truyen-thong,matcha-latte,oolong-kem-cheese,tra-vai"></div>
+  </section>
+  <section class="ka-sec ka-in" data-ka="flash"></section>
+
+  <section class="ka-sec ka-in" id="uong-gi">
+    <div class="spin">
+      <div><h2>Hôm nay<br>uống gì đây?</h2><p>Chọn tâm trạng, bấm quay. Lúm chọn giúp bạn một ly hợp ý.</p>
+        <div class="mood" role="group" aria-label="Tâm trạng"><button data-mo="all" aria-pressed="true">Gì cũng được</button><button data-mo="ngot">Thèm ngọt</button><button data-mo="mat">Cần giải nhiệt</button><button data-mo="tinh">Cần tỉnh táo</button><button data-mo="nhe">Ít ngọt, nhẹ nhàng</button></div>
+        <button class="ka-btn d" id="quay">🎲 Quay món</button> <button class="ka-btn o" id="chon" hidden>Chọn ly này</button></div>
+      <div class="cup" id="cup"><img src="https://images.unsplash.com/photo-1558857563-b371033873b8?w=600&h=600&fit=crop&q=70&auto=format" alt="Ly trà sữa trân châu"><b id="cup-t">Bấm quay để chọn</b></div>
+    </div>
+  </section>
+
+  <section class="ka-sec" id="menu" data-ka="luoi" data-tieu="Thực đơn" data-phu="Giá size M. Size L thêm 6.000đ."></section>
+
+  <section class="ka-sec ka-in"><div class="ka-h"><div><h2>Đặt món 4 bước</h2></div></div><div class="steps">
+    <div><b>Chọn món</b>Lướt thực đơn hoặc để Lúm chọn giúp.</div>
+    <div><b>Chỉnh theo ý</b>Size, đường, đá, tối đa 3 topping.</div>
+    <div><b>Giao hay đến lấy</b>Đến lấy: chọn giờ, tới nơi là có ly.</div>
+    <div><b>Tích ly</b>Mỗi ly 1 dấu, đủ 8 dấu tặng 1 ly size M.</div>
+  </div></section>
+
+  <section class="ka-sec ka-in" id="tai-khoan" data-ka="tk" data-tieu="Thẻ tích ly" data-phu="Mỗi ly một dấu. Đủ 8 dấu tặng 1 ly bất kỳ size M."></section>
+</main>
+
+<footer>
+  <div class="ka-w ft" style="--ft-ac:#7b4fd6">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#7b4fd6"/><path d="M12 13h16l-2.2 17.5a2 2 0 0 1-2 1.7h-7.6a2 2 0 0 1-2-1.7z" fill="#fff"/><path d="M11 13h18" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/><path d="M22 6l-2 9" stroke="#ffe08a" stroke-width="2.6" stroke-linecap="round"/><circle cx="17" cy="26" r="1.8" fill="#2a1c4a"/><circle cx="21.5" cy="27.5" r="1.8" fill="#2a1c4a"/><circle cx="23" cy="23.5" r="1.8" fill="#2a1c4a"/></svg><span>Lúm Tea</span></a>
+      <p>Trà sữa, trà trái cây pha mới mỗi ly.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="instagram" aria-label="Instagram"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a></div>
+    </div>
+    <div><h4>Về Lúm</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li><li><a href="#" data-cs="hoi-vien">Quy định tích ly</a></li></ul></div>
+    <div><h4>Hỗ trợ</h4><ul><li><a href="#" data-cs="van-chuyen">Giao hàng</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Cửa hàng</h4><ul><li>25 Trần Quang Khải, Tân Định, Q.1, TP.HCM</li><li><a href="tel:0283910256">028 3910 256</a></li><li>7:00 – 22:30 mỗi ngày</li></ul></div>
+  </div>
+  <div class="ka-w ft-copy"><span>© 2026 Lúm Tea</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
+
+<script>
+const LY=(top=true)=>[{ten:'Size',kieu:'chip',ds:[['M'],['L',6000]]},{ten:'Đường',kieu:'chip',mac:1,ds:[['100%'],['70%'],['50%'],['30%'],['0%']]},{ten:'Đá',kieu:'chip',ds:[['Bình thường'],['Ít đá'],['Không đá']]},...(top?[{ten:'Topping',kieu:'them',toi:3,ghi:'chọn tối đa 3',ds:[['Trân châu đen',6000],['Trân châu trắng',8000],['Thạch phô mai',8000],['Pudding trứng',8000],['Kem cheese',10000],['Thạch đào',6000]]}]:[])];
+window.APP={
+ khoa:'tra-sua', maDon:'LUM', nutThem:'Thêm vào đơn', tenGio:'Đơn của bạn', nutLai:'Đặt lại',
+ khuyen:'Thứ Ba vui vẻ: mua 2 ly size L <b>giảm 20%</b> · Miễn phí giao từ 150K',
+ ship:{mien:150000,phi:15000},
+ the:{nho:'Thẻ tích ly', ten:'Lúm Friends', diem:60, moc:200, moi:5000, len:'đổi 1 topping', dat:'Đủ điểm đổi topping', tem:8, ly:3, temGhi:'8 ly tặng 1'},
+ camOn:'Lúm đang pha, ly sẽ sẵn sàng trong khoảng 10 phút.',
+ dat:{kieu:['Giao tận nơi','Đến lấy'],lay:'<label>Đến lấy lúc<select name="gio"><option>Càng sớm càng tốt (~10 phút)</option><option>Sau 20 phút</option><option>Sau 30 phút</option><option>Sau 45 phút</option></select></label>',them:'<label>Ghi chú cho quầy<input name="gc" placeholder="Ví dụ: ly số 2 ít ngọt hơn"></label>'},
+ banner:[
+  {nho:'MÓN MỚI THÁNG 12',tieu:'Khoai môn<br><em>kem cheese</em>',phu:'Khoai môn nghiền thật, kem cheese mặn béo, trân châu dẻo.',nut:['Thử ngay','#','ts-khoai-mon'],anh:'1558857563-b371033873b8'},
+  {nho:'GIẢI NHIỆT',tieu:'Trà trái cây<br><em>tươi mát</em>',phu:'Đào, vải, dâu tằm, chanh dây. Ít ngọt, nhiều trái.',nut:['Xem trà trái cây','#menu'],anh:'1595981267035-7b04ca84a82d'},
+  {nho:'ĐẶT TRƯỚC, KHỎI CHỜ',tieu:'Đến là <em>có ly</em>',phu:'Chọn giờ đến lấy, Lúm pha sẵn khi bạn vừa tới.',nut:['Đặt món','#menu'],anh:'1525803377221-4f6ccdaa5133'}
+ ],
+ dm:[{id:'all',ten:'Tất cả',anh:'1558857563-b371033873b8'},{id:'ts',ten:'Trà sữa',anh:'1525803377221-4f6ccdaa5133'},{id:'tc',ten:'Trà trái cây',anh:'1556679343-c7306c1976bc'},{id:'dx',ten:'Đá xay',anh:'1572490122747-3968b75cc699'},{id:'cf',ten:'Cà phê',anh:'1461023058943-07fcbe16d735'},{id:'tn',ten:'Trà nóng',anh:'1558160074-4d7d8bdf4256'}],
+ flash:{tieu:'Giờ vàng',phu:'Giảm đến 30% · đổi món mỗi 2 giờ',gio:2,ids:['tra-dau-tam','choco-da-xay','tra-chanh-day','bac-xiu']},
+ sp:[
+  {id:'ts-khoai-mon',ten:'Trà sữa khoai môn kem cheese',dm:'ts',gia:45000,anh:['1558857563-b371033873b8','1525803377221-4f6ccdaa5133'],sao:4.9,dg:812,ban:12400,nhan:'Mới',tu:'ngot',ch:LY(),mo:'Khoai môn hấp nghiền tay, sữa tươi thanh trùng, phủ kem cheese mặn. Gợi ý: 50% đường, thêm trân châu trắng.'},
+  {id:'ts-truyen-thong',ten:'Trà sữa trân châu đường đen',dm:'ts',gia:39000,anh:['1525803377221-4f6ccdaa5133','1558857563-b371033873b8'],sao:4.8,dg:1530,ban:21000,tu:'ngot',ch:LY(),mo:'Trà đen ủ lạnh, sữa tươi, trân châu nấu đường đen mỗi 2 giờ để luôn dẻo.'},
+  {id:'oolong-kem-cheese',ten:'Oolong kem cheese',dm:'ts',gia:42000,anh:['1541696490-8744a5dc0228','1558160074-4d7d8bdf4256'],sao:4.8,dg:420,ban:6100,tu:'nhe',ch:LY(),mo:'Trà ô long rang, hậu vị thơm, lớp kem cheese béo mặn nhẹ. Hợp người thích ít ngọt.'},
+  {id:'matcha-latte',ten:'Matcha latte sữa tươi',dm:'ts',gia:45000,anh:['1558160074-4d7d8bdf4256','1541696490-8744a5dc0228'],sao:4.7,dg:355,ban:4800,tu:'tinh nhe',ch:LY(),mo:'Matcha Uji đánh tay, sữa tươi lạnh. Vị trà rõ, ít đắng.'},
+  {id:'tra-dao',ten:'Trà đào cam sả',dm:'tc',gia:39000,anh:['1556679343-c7306c1976bc','1595981267035-7b04ca84a82d'],sao:4.9,dg:990,ban:15300,tu:'mat',ch:LY(),mo:'Trà đen, đào miếng ngâm, cam vàng, sả cây. Thơm, chua nhẹ, giải nhiệt.'},
+  {id:'tra-vai',ten:'Trà vải hoa hồng',dm:'tc',gia:42000,anh:['1595981267035-7b04ca84a82d','1556679343-c7306c1976bc'],sao:4.8,dg:286,ban:3900,tu:'mat nhe',ch:LY(),mo:'Trà xanh nhài, vải thiều bóc vỏ, siro hoa hồng. Ngọt thanh.'},
+  {id:'tra-dau-tam',ten:'Trà dâu tằm Đà Lạt',dm:'tc',gia:31000,goc:42000,anh:['1544145945-f90425340c7e','1595981267035-7b04ca84a82d'],sao:4.7,dg:164,ban:2600,tu:'mat',ch:LY(),mo:'Dâu tằm Đà Lạt ngâm đường phèn, trà xanh, chút chanh. Chua ngọt, màu đẹp.'},
+  {id:'tra-chanh-day',ten:'Trà chanh dây hạt é',dm:'tc',gia:27000,goc:36000,anh:['1544145945-f90425340c7e'],sao:4.6,dg:120,ban:1900,tu:'mat',ch:LY(),mo:'Chanh dây tươi, hạt é, trà xanh. Chua dịu, mát lạnh.'},
+  {id:'choco-da-xay',ten:'Chocolate đá xay kem tươi',dm:'dx',gia:39000,goc:52000,anh:['1627998792088-f8016b438988','1572490122747-3968b75cc699'],sao:4.8,dg:240,ban:3300,tu:'ngot',ch:LY(false),mo:'Cacao nguyên chất xay cùng đá, phủ kem tươi và vụn bánh.'},
+  {id:'cookie-da-xay',ten:'Cookie kem đá xay',dm:'dx',gia:49000,anh:['1572490122747-3968b75cc699','1627998792088-f8016b438988'],sao:4.7,dg:180,ban:2100,tu:'ngot',ch:LY(false),mo:'Bánh quy socola xay cùng sữa, kem tươi phía trên. Món tráng miệng mát lạnh.'},
+  {id:'bac-xiu',ten:'Bạc xỉu đá',dm:'cf',gia:25000,goc:32000,anh:['1517701604599-bb29b565090c','1461023058943-07fcbe16d735'],sao:4.8,dg:410,ban:5200,tu:'tinh ngot',ch:LY(false),mo:'Cà phê phin Robusta, nhiều sữa đặc và sữa tươi. Béo, ít đắng.'},
+  {id:'cf-sua-da',ten:'Cà phê sữa đá',dm:'cf',gia:29000,anh:['1461023058943-07fcbe16d735','1517701604599-bb29b565090c'],sao:4.8,dg:520,ban:6800,tu:'tinh',ch:LY(false),mo:'Robusta Đắk Lắk pha phin, sữa đặc. Đậm, tỉnh cả buổi sáng.'},
+  {id:'tra-nong-oolong',ten:'Trà ô long nóng ấm',dm:'tn',gia:35000,anh:['1541696490-8744a5dc0228','1558160074-4d7d8bdf4256'],sao:4.7,dg:90,ban:900,tu:'nhe',ch:[{ten:'Size',kieu:'chip',ds:[['Ly'],['Ấm nhỏ (2 người)',30000]]},{ten:'Đường',kieu:'chip',mac:4,ds:[['100%'],['70%'],['50%'],['30%'],['0%']]}],mo:'Ô long cao sơn pha nóng, uống kèm bánh quy bơ. Hợp trời se lạnh.'}
+ ]
+};
+</script>
+<script src="../assets/kieu-app.js?v=c7a41154"></script>
+<script>
+// trạng thái mở cửa theo giờ thực (7:00 – 22:30)
+(()=>{const n=new Date(),h=n.getHours()+n.getMinutes()/60,on=h>=7&&h<22.5,el=document.getElementById('open');el.classList.toggle('off',!on);el.lastElementChild.textContent=on?'Đang mở · giao 20 phút':'Đã đóng · nhận đặt trước';})();
+// hôm nay uống gì: chọn tâm trạng, quay ngẫu nhiên
+(()=>{let mood='all',pick=null;const cup=document.getElementById('cup'),img=cup.querySelector('img'),t=document.getElementById('cup-t'),chon=document.getElementById('chon');
+ document.querySelector('.mood').onclick=e=>{const b=e.target.closest('button');if(!b)return;mood=b.dataset.mo;document.querySelectorAll('.mood button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+ document.getElementById('quay').onclick=()=>{const L=APP.sp.filter(p=>mood==='all'||(p.tu||'').includes(mood));let k=0;cup.classList.add('go');chon.hidden=true;
+  const iv=setInterval(()=>{const p=L[Math.floor(Math.random()*L.length)];img.src=KA.IMG(p.anh[0],600,600);t.textContent=p.ten;pick=p;if(++k>14){clearInterval(iv);cup.classList.remove('go');t.textContent='✨ '+p.ten+' · '+KA.vnd(p.gia);chon.hidden=false}},110)};
+ chon.onclick=()=>pick&&KA.mo(pick.id);})();
+</script>
+<script src="../assets/chan-trang.js?v=16cb50ce" defer></script>
+</body>
+</html>

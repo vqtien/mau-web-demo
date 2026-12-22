@@ -1,6 +1,6 @@
 # Mẫu website demo – MITSOFT
 
-Bộ 20 mẫu website tĩnh (HTML/CSS/JS thuần, không cần build) để show khách hàng. Chạy thẳng trên GitHub Pages, tương thích điện thoại.
+Bộ 28 mẫu website tĩnh (24 ngành; thời trang, mỹ phẩm, cà phê, nhà hàng có 2 kiểu giao diện) (HTML/CSS/JS thuần, không cần build) để show khách hàng. Chạy thẳng trên GitHub Pages, tương thích điện thoại.
 
 | Thư mục | Ngành | Tính năng nổi bật |
 |---|---|---|
@@ -24,6 +24,16 @@ Bộ 20 mẫu website tĩnh (HTML/CSS/JS thuần, không cần build) để show
 | `me-va-be/` | Mẹ và bé | Lọc theo tuổi bé, chọn size tã theo cân nặng + số bịch mỗi tháng, danh sách đồ đi sinh lưu localStorage |
 | `cong-ty/` | Web giới thiệu công ty (vận tải) | Tuyến chạy mỗi ngày, tính cước ghép xe / nguyên xe, năng lực; dịch vụ, dự án, tin tức có trang chi tiết; tuyển dụng, form báo giá |
 | `bat-dong-san/` | Bất động sản | Lọc mua / thuê, khu vực, giá, phòng ngủ, sắp xếp; khu vực nổi bật; tính khoản vay; đặt lịch xem nhà; ký gửi |
+| `thoi-trang-app/` | Thời trang kiểu ứng dụng | Banner tự đổi, flash sale, chọn màu / size trên tấm trượt lên, bảng size, phối nguyên set giảm 10%, thẻ thành viên, thanh tab dưới |
+| `ca-phe-app/` | Cà phê kiểu ứng dụng | Chọn 1 trong 3 cửa hàng (mở / đóng theo giờ), đến lấy hoặc giao, nóng / đá, sữa, độ ngọt, món quen đặt lại 1 chạm, thẻ tích ly |
+| `my-pham-tap-chi/` | Mỹ phẩm kiểu tạp chí | Bìa chuyên đề, tự xếp quy trình sáng / tối theo loại da, từ điển thành phần, kệ biên tập, bài viết chi tiết, túi hàng |
+| `nha-hang-sang-trong/` | Nhà hàng tối sang trọng | Thực đơn nếm thử 7 món + kèm vang theo số khách, gọi món đổi ảnh lớn, chọn khu ngồi, giờ trống, đặt bàn ra mã |
+| `tra-sua/` | Trà sữa, đồ uống | Size, đường, đá, tối đa 3 topping, quay chọn món, giờ mở cửa thật, đến lấy chọn giờ, thẻ 8 ly tặng 1 |
+| `giay-dep/` | Giày dép, túi xách | Đo chân ra size EU (nhớ size), chọn màu đổi ảnh, size hết hàng, flash sale, mua theo nhu cầu, thử tại cửa hàng |
+| `hoa-tuoi/` | Hoa tươi, quà tặng | Cỡ, giấy gói, quà kèm, viết thiệp xem trước, ngày + khung giờ giao, giấu tên người gửi, nhắc ngày kỷ niệm, bài Góc hoa |
+| `noi-that/` | Nội thất, gia dụng | Mua theo phòng, đổi chất liệu / màu vải, đặt thử vào phòng (sơ đồ, lối đi), trả góp 0% |
+
+Các mẫu `*-app`, `tra-sua`, `giay-dep`, `hoa-tuoi`, `noi-that` dùng chung bộ khung kiểu ứng dụng `assets/kieu-app.css` + `assets/kieu-app.js`: mỗi trang chỉ khai báo `window.APP` (màu, danh mục, sản phẩm, tùy chọn, thẻ thành viên) và gắn chỗ `data-ka="banner|dm|flash|hang|luoi|tk"`; phần riêng của ngành viết thêm trong trang qua các móc `sheetExtra / sheetReady / sheetCheck / sheetNote / gioReady`. Trên máy tính, tấm sản phẩm hiện giữa màn hình và giỏ hàng trượt bên phải; trên điện thoại là tấm trượt từ dưới lên và có thanh tab dưới.
 
 `index.html` ở gốc là trang tổng hợp, xem trước từng mẫu trong khung điện thoại.
 

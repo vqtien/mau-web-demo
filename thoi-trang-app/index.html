@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mơ Closet – Thời trang nữ dạo phố, mua sắm như dùng ứng dụng</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%23e8508a%22%2F%3E%3Cpath%20d%3D%22M11%2028V14l9%209%209-9v14%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2210%22%20r%3D%223%22%20fill%3D%22%23ffd3e4%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mitsoft.com.vn/mau-web/thoi-trang-app/">
+<!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/thoi-trang-app/"+location.hash)</script>
+<meta name="description" content="Mơ Closet: thời trang nữ dạo phố, đồ mới mỗi tuần. Flash sale mỗi 3 giờ, chọn màu, chọn size ngay trên điện thoại, phối nguyên set giảm 10%.">
+<meta name="theme-color" content="#fbf5f8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kieu-app.css?v=c7a41154">
+<style>
+:root{--ac:#e8508a;--ac2:#ffd3e4;--bg:#fbf5f8;--card:#fff;--ink:#1d1620;--mut:#857784;--dark:#1d1620;--soft:#f8e7ef;--fd:'Be Vietnam Pro',sans-serif}
+.ka-logo b{color:var(--ac)}
+.ka-sl h2 em{font-style:normal;color:var(--ac2)}
+/* phối nguyên set */
+.look{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:stretch}
+.look-im{position:relative;border-radius:var(--r);overflow:hidden;min-height:520px;background:var(--soft)}
+.look-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.dot::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.8);animation:ping 2s infinite}
+@keyframes ping{70%,100%{transform:scale(1.5);opacity:0}}
+.look-l{background:var(--card);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px}
+.look-l small.k{color:var(--ac);font-weight:700;letter-spacing:.08em;font-size:.75rem}
+.look-l h2{font-size:1.8rem;line-height:1.15;letter-spacing:-.02em}
+.li{display:grid;grid-template-columns:auto 64px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.li:has(input:checked){box-shadow:inset 0 0 0 2px var(--ac);background:color-mix(in srgb,var(--ac) 5%,#fff)}
+.li input{width:20px;height:20px;accent-color:var(--ac)}
+.li img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.li i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.75rem;font-weight:800;grid-row:1;grid-column:1/2;display:none}
+.li b{font-size:.92rem}.li small{display:block;color:var(--mut);font-size:.8rem}
+.look-t{margin-top:auto;display:flex;justify-content:space-between;align-items:end;padding-top:12px;border-top:1px dashed var(--line)}
+.look-t s{color:var(--mut);font-size:.88rem}.look-t b{font-size:1.6rem}
+/* cam kết */
+.pros{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pros div{background:var(--card);border-radius:18px;padding:18px;display:flex;gap:12px;align-items:center;font-size:.86rem;color:var(--mut)}
+.pros b{display:block;color:var(--ink);font-size:.95rem}
+.pros svg{width:30px;height:30px;color:var(--ac);flex:none}
+@media (max-width:899px){.look{grid-template-columns:1fr}.look-im{min-height:440px}.pros{grid-template-columns:1fr 1fr}.pros div{flex-direction:column;align-items:flex-start;gap:6px}}
+</style>
+<link rel="stylesheet" href="../assets/chan-trang.css?v=16cb50ce">
+</head>
+<body>
+<div class="ka-strip">Miễn phí giao từ <b>499K</b> · Đổi size trong 7 ngày · Thành viên mới giảm <b>15%</b></div>
+<header class="ka-hd" id="hd">
+  <div class="ka-w">
+    <a class="ka-logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#e8508a"/><path d="M11 28V14l9 9 9-9v14" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="10" r="3" fill="#ffd3e4"/></svg><span>Mơ <b>Closet</b></span></a>
+    <nav class="ka-nav"><a href="#moi-ve">Mới về</a><a href="#flash">Flash sale</a><a href="#phoi-do">Phối đồ</a><a href="#san-pham">Sản phẩm</a></nav>
+    <label class="ka-sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" data-ka-tim placeholder="Tìm đầm, áo, chân váy…" aria-label="Tìm sản phẩm"></label>
+    <button class="ka-ic dt" data-dm-go="fav" aria-label="Yêu thích"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4 7.2 4c2 0 3.5 1.1 4.8 2.8C13.3 5.1 14.8 4 16.8 4c3.4 0 5.6 3.3 4.4 6.7C19.5 15.4 12 20 12 20z"/></svg></button>
+    <button class="ka-ic" data-ka-gio aria-label="Giỏ hàng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b data-n="0">0</b></button>
+  </div>
+</header>
+
+<main class="ka-w">
+  <div data-ka="banner"></div>
+  <section class="ka-sec" data-ka="dm" aria-label="Danh mục"></section>
+  <section class="ka-sec ka-in" id="moi-ve">
+    <div class="ka-h"><div><h2>Mới về tuần này</h2><p>Lên kệ thứ Hai, thứ Năm. Số lượng mỗi mẫu có hạn.</p></div><button data-dm-go="all">Xem tất cả ›</button></div>
+    <div data-ka="hang" data-ids="dam-hoa,ao-croptop,blazer-be,chan-vay-xep,ao-thun-xanh,tui-xach-cam"></div>
+  </section>
+  <section class="ka-sec ka-in" id="flash" data-ka="flash"></section>
+
+  <section class="ka-sec ka-in" id="phoi-do">
+    <div class="look">
+      <div class="look-im"><img loading="lazy" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1100&q=72&auto=format" alt="Người mẫu phối áo khoác dạ, quần ống rộng, túi xách">
+        <button class="dot" style="left:52%;top:34%" data-ka-mo="ao-khoac-da" aria-label="Xem áo khoác dạ">1</button>
+        <button class="dot" style="left:46%;top:72%" data-ka-mo="quan-ong-rong" aria-label="Xem quần ống rộng">2</button>
+        <button class="dot" style="left:28%;top:54%" data-ka-mo="tui-xach-cam" aria-label="Xem túi xách">3</button></div>
+      <div class="look-l"><small class="k">PHỐI NGUYÊN SET</small><h2>Đi làm sang, đi chơi vẫn xinh</h2>
+        <p style="color:var(--mut);font-size:.92rem">Chạm số trên ảnh để xem từng món. Lấy cả set được giảm thêm 10%, bỏ chọn món đã có sẵn trong tủ.</p>
+        <div id="set"></div>
+        <div class="look-t"><div><small style="color:var(--mut)">Giá cả set</small><br><s id="set-g"></s> <b id="set-t"></b></div><button class="ka-btn" id="set-add">Thêm cả set</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ka-sec" id="san-pham" data-ka="luoi" data-tieu="Dành cho bạn" data-phu="Lọc theo nhóm, thả tim để lưu mẫu thích."></section>
+
+  <section class="ka-sec ka-in"><div class="pros">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span><b>Giao 2 giờ</b>nội thành TP.HCM</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span><b>Đổi size 7 ngày</b>miễn phí lần đầu</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><span><b>Kiểm hàng</b>rồi mới trả tiền</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span><b>Vải chọn kỹ</b>ảnh thật từng mẫu</span></div>
+  </div></section>
+
+  <section class="ka-sec ka-in" id="tai-khoan" data-ka="tk" data-tieu="Mơ Club" data-phu="Mỗi 10.000đ được 1 điểm. Đủ 500 điểm đổi voucher 100K."></section>
+</main>
+
+<footer>
+  <div class="ka-w ft" style="--ft-ac:#e8508a">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#e8508a"/><path d="M11 28V14l9 9 9-9v14" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="10" r="3" fill="#ffd3e4"/></svg><span>Mơ Closet</span></a>
+      <p>Thời trang nữ dạo phố, mua sắm như dùng ứng dụng.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="instagram" aria-label="Instagram"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a></div>
+    </div>
+    <div><h4>Về chúng tôi</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li><li><a href="#tai-khoan">Mơ Club</a></li></ul></div>
+    <div><h4>Hỗ trợ</h4><ul><li><a href="#" data-cs="doi-tra">Đổi trả, đổi size</a></li><li><a href="#" data-cs="van-chuyen">Giao hàng</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>68 Nguyễn Trãi, Phường Bến Thành, Q.1, TP.HCM</li><li><a href="tel:0283822668">028 3822 668</a></li><li>9:00 – 22:00 mỗi ngày</li></ul></div>
+  </div>
+  <div class="ka-w ft-copy"><span>© 2026 Mơ Closet</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
+
+<script>
+const SIZE=[['S','M','L','XL'].map(x=>[x]),'<table class="ka-tbl"><tr><th>Size</th><th>Cao (cm)</th><th>Nặng (kg)</th><th>Vòng eo</th></tr><tr><td>S</td><td>150–158</td><td>42–48</td><td>64–68</td></tr><tr><td>M</td><td>155–163</td><td>48–54</td><td>68–72</td></tr><tr><td>L</td><td>160–168</td><td>54–60</td><td>72–76</td></tr><tr><td>XL</td><td>163–172</td><td>60–67</td><td>76–80</td></tr></table>'];
+const sz=(het)=>({ten:'Size',kieu:'chip',mac:1,ds:SIZE[0].map(x=>het&&het.includes(x[0])?[x[0],0,'het']:x),bang:SIZE[1]});
+const mau=(...ds)=>({ten:'Màu',kieu:'mau',ds});
+window.APP={
+ khoa:'thoi-trang-app', maDon:'MO',
+ khuyen:'Giảm thêm <b>15%</b> cho đơn đầu tiên khi đăng ký Mơ Club · Miễn phí giao từ 499K',
+ ship:{mien:499000,phi:25000},
+ the:{nho:'Thẻ thành viên', ten:'Mơ Club · Hồng', diem:320, moc:500, len:'đổi voucher 100K', dat:'Đủ điểm đổi voucher 100K'},
+ camOn:'Mơ Closet sẽ gọi xác nhận size, màu trong 15 phút.',
+ banner:[
+  {nho:'BỘ SƯU TẬP MÙA LỄ',tieu:'Xinh đi tiệc,<br><em>êm đi làm</em>',phu:'Đầm hoa, áo khoác, túi xách mới về. Giảm đến 40% cho 300 đơn đầu.',nut:['Xem bộ sưu tập','#moi-ve'],anh:'1572804013309-59a88b7e92f1',nen:'#e8508a'},
+  {nho:'STREET STYLE',tieu:'Dạo phố<br><em>cuối tuần</em>',phu:'Áo croptop, quần ống rộng, túi xách nhỏ xinh.',nut:['Mua ngay','#','quan-ong-rong'],anh:'1483985988355-763728e1935b'},
+  {nho:'FLASH SALE MỖI 3 GIỜ',tieu:'Giảm đến <em>70%</em>',phu:'Mỗi khung giờ một nhóm mẫu, số lượng có hạn.',nut:['Săn deal','#flash'],anh:'1469334031218-e382a71b716b'}
+ ],
+ dm:[{id:'all',ten:'Tất cả',anh:'1490481651871-ab68de25d43d'},{id:'dam',ten:'Đầm',anh:'1572804013309-59a88b7e92f1'},{id:'ao',ten:'Áo',anh:'1618354691373-d851c5c3a990'},{id:'quan',ten:'Quần, váy',anh:'1541099649105-f69ad21f3246'},{id:'khoac',ten:'Áo khoác',anh:'1591047139829-d91aecb6caea'},{id:'tui',ten:'Túi xách',anh:'1584917865442-de89df76afd3'},{id:'giay',ten:'Giày',anh:'1543163521-1bf539c55dd2'}],
+ flash:{tieu:'Flash Sale',phu:'Giảm đến 70% · đổi mẫu mỗi 3 giờ',gio:3,ids:['dam-maxi-do','ao-len-mong','quan-jean','ao-thun-den','giay-cao-got']},
+ sp:[
+  {id:'dam-hoa',ten:'Đầm hoa nhí cổ vuông tay phồng',dm:'dam',gia:389000,goc:459000,anh:['1572804013309-59a88b7e92f1','1485968579580-b6d095142e6e','1529139574466-a303027c1d8b'],sao:4.9,dg:318,ban:1540,nhan:'Mới',ch:[mau(['Đỏ hoa','#c0392b',0],['Kem hoa','#f1e4cf',1],['Xanh hoa','#7aa3c7',2]),sz(['XL'])],mo:'Vải voan lụa 2 lớp, không lộ, mặc mát. Cổ vuông tôn xương quai xanh, tay phồng che bắp tay. Dài qua gối, đi làm hay đi chơi đều hợp.<ul><li>Giặt tay hoặc túi giặt, nước lạnh</li><li>Người mẫu cao 1m63, 50kg mặc size M</li></ul>'},
+  {id:'ao-croptop',ten:'Áo croptop cổ vuông thun gân',dm:'ao',gia:159000,goc:199000,anh:['1469334031218-e382a71b716b','1618354691373-d851c5c3a990'],sao:4.7,dg:126,ban:2300,ch:[mau(['Đen','#1b1b1b'],['Trắng','#f4f4f4'],['Hồng','#f3b8cc']),sz()],mo:'Thun gân co giãn 4 chiều, ôm vừa, không bai. Phối quần ống rộng hoặc chân váy đều xinh.'},
+  {id:'blazer-be',ten:'Áo khoác bomber hồng đất',dm:'khoac',gia:429000,goc:559000,anh:['1591047139829-d91aecb6caea'],sao:4.8,dg:204,ban:860,nhan:'Hot',ch:[mau(['Hồng đất','#c98b72'],['Đen','#1b1b1b']),sz()],mo:'Vải dù lì 2 lớp có lót, chắn gió nhẹ. Bo tay, bo gấu, dáng rộng dễ phối đồ dạo phố.'},
+  {id:'chan-vay-xep',ten:'Đầm suông đỏ đô tay dài',dm:'dam',gia:349000,anh:['1585487000160-6ebcfceb0d03'],sao:4.8,dg:97,ban:740,ch:[mau(['Đỏ đô','#7d1e2c'],['Đen','#1b1b1b']),sz(['S'])],mo:'Vải đũi mềm, dáng suông dài qua gối, tay dài xắn được. Mặc đi làm, đi cà phê đều hợp.'},
+  {id:'ao-thun-xanh',ten:'Áo thun trơn cổ tròn xanh nhạt',dm:'ao',gia:129000,anh:['1564584217132-2271feaeb3c5'],sao:4.7,dg:61,ban:930,ch:[mau(['Xanh nhạt','#a9c3dc'],['Trắng','#f4f4f4']),sz()],mo:'Cotton co giãn nhẹ, form vừa. Mặc trong áo khoác hoặc đóng thùng với quần ống rộng.'},
+  {id:'ao-len-mong',ten:'Áo len móc dáng poncho',dm:'ao',gia:199000,goc:329000,anh:['1434389677669-e08b4cac3105'],sao:4.6,dg:88,ban:1200,ch:[mau(['Kem','#efe6d6'],['Xám','#a9a9a9']),{ten:'Size',kieu:'chip',ds:[['Freesize']]}],mo:'Len móc tay, tua rua gấu áo, khoác ngoài áo hai dây hoặc croptop. Freesize từ 42 đến 60kg.'},
+  {id:'tui-xach-cam',ten:'Túi xách tay da mềm khóa vàng',dm:'tui',gia:459000,goc:590000,anh:['1584917865442-de89df76afd3','1590874103328-eac38a683ce7'],sao:4.9,dg:150,ban:640,ch:[mau(['Đỏ cam','#c5452f',0],['Cam đất','#c87a3c',1])],mo:'Da PU mềm, chống trầy. Ngăn chính vừa ví dài, điện thoại 6.7 inch, son phấn. Kèm dây đeo chéo.'},
+  {id:'ao-khoac-da',ten:'Áo khoác dạ dáng dài thắt eo',dm:'khoac',gia:890000,goc:1090000,anh:['1539109136881-3be0616acf4b','1551488831-00ddcb6c6bd3'],sao:4.9,dg:72,ban:310,nhan:'Hot',ch:[mau(['Xanh nhạt','#9fb8cf'],['Be','#d8c3a5']),sz(['XL'])],mo:'Dạ pha len 2 lớp, ấm mà không nặng. Kèm đai thắt eo, mặc mở hay đóng đều đẹp.'},
+  {id:'quan-ong-rong',ten:'Quần ống rộng lưng cao',dm:'quan',gia:319000,anh:['1594633312681-425c7b97ccd1','1541099649105-f69ad21f3246'],sao:4.7,dg:233,ban:1980,ch:[mau(['Hồng phấn','#e7b6b0'],['Đen','#1b1b1b'],['Be','#d8c3a5']),sz()],mo:'Vải tuyết mưa rủ, không nhăn. Lưng cao kéo dài chân, ống rộng che khuyết điểm.'},
+  {id:'dam-maxi-do',ten:'Đầm maxi hoa trắng xẻ tà',dm:'dam',gia:299000,goc:799000,anh:['1496747611176-843222e1e57c'],sao:4.8,dg:64,ban:420,ch:[mau(['Trắng hoa','#f3efe8']),sz(['S'])],mo:'Đầm maxi dáng suông, vải lụa mịn. Hợp đi tiệc, chụp ảnh, du lịch biển.'},
+  {id:'quan-jean',ten:'Quần jean ống suông rách gối',dm:'quan',gia:249000,goc:420000,anh:['1541099649105-f69ad21f3246'],sao:4.6,dg:310,ban:3100,ch:[mau(['Xanh đậm','#3b5a7a'],['Xanh nhạt','#8aa7c2']),sz()],mo:'Jean cotton co giãn nhẹ, wash màu tự nhiên. Ống suông dễ phối giày thể thao hay sandal.'},
+  {id:'ao-thun-den',ten:'Áo thun cotton in chữ basic',dm:'ao',gia:99000,goc:249000,anh:['1618354691373-d851c5c3a990','1434389677669-e08b4cac3105'],sao:4.7,dg:540,ban:5200,ch:[mau(['Đen','#1b1b1b'],['Trắng','#f4f4f4']),sz()],mo:'Cotton 100%, dày vừa, thấm hút tốt. Form rộng unisex.'},
+  {id:'giay-cao-got',ten:'Giày cao gót mũi nhọn 7cm',dm:'giay',gia:359000,goc:520000,anh:['1543163521-1bf539c55dd2','1515347619252-60a4bf4fff4f'],sao:4.8,dg:142,ban:980,ch:[mau(['Họa tiết','#4f7cc0',0],['Xanh than','#1f2b4a',1]),{ten:'Size',kieu:'chip',mac:2,ds:[['35'],['36'],['37'],['38'],['39','0','het']]}],mo:'Gót 7cm vững, lót êm, đi cả ngày không đau chân. Mũi nhọn thon chân.'}
+ ]
+};
+</script>
+<script src="../assets/kieu-app.js?v=c7a41154"></script>
+<script>
+// phối nguyên set: chọn món, giá set giảm 10%, thêm cả set vào giỏ
+const SET=['ao-khoac-da','quan-ong-rong','tui-xach-cam'];
+const setEl=document.getElementById('set');
+setEl.innerHTML=SET.map((id,k)=>{const p=KA.sp[id];return `<label class="li"><input type="checkbox" checked value="${id}"><img src="${KA.IMG(p.anh[0],160,160)}" alt=""><span><b>${k+1}. ${p.ten}</b><small>${KA.vnd(p.gia)}</small></span><button type="button" class="ka-btn o" style="height:34px;padding:0 12px;font-size:.8rem" data-ka-mo="${id}">Xem</button></label>`}).join('');
+const r1k=n=>Math.round(n/1000)*1000;
+function paintSet(){const ids=[...setEl.querySelectorAll('input:checked')].map(i=>i.value);const g=ids.reduce((a,id)=>a+KA.sp[id].gia,0);
+ document.getElementById('set-g').textContent=ids.length>1?KA.vnd(g):'';document.getElementById('set-t').textContent=KA.vnd(ids.length>1?ids.reduce((a,id)=>a+r1k(KA.sp[id].gia*.9),0):g);
+ document.getElementById('set-add').textContent=ids.length>1?`Thêm ${ids.length} món · giảm 10%`:ids.length?'Thêm vào giỏ':'Chọn ít nhất 1 món'}
+setEl.addEventListener('change',paintSet);paintSet();
+document.getElementById('set-add').onclick=()=>{const ids=[...setEl.querySelectorAll('input:checked')].map(i=>i.value);if(!ids.length)return KA.toast('Mời bạn chọn ít nhất 1 món');
+ ids.forEach(id=>KA.them(id,ids.length>1?'Size M · giá set -10%':'Size M',1,ids.length>1?r1k(KA.sp[id].gia*.9):KA.sp[id].gia));KA.gio()};
+</script>
+<script src="../assets/chan-trang.js?v=16cb50ce" defer></script>
+</body>
+</html>

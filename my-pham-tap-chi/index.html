@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản Da – Tạp chí chăm da và kệ mỹ phẩm chọn lọc</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%23161412%22%2F%3E%3Cpath%20d%3D%22M13%209h8.5a6%206%200%200%201%201.8%2011.7A6.5%206.5%200%200%201%2021.5%2031H13z%22%20fill%3D%22none%22%20stroke%3D%22%23f6f2eb%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M13%2020.5h8%22%20stroke%3D%22%23f6f2eb%22%20stroke-width%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%239c3d2e%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mitsoft.com.vn/mau-web/my-pham-tap-chi/">
+<!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/my-pham-tap-chi/"+location.hash)</script>
+<meta name="description" content="Bản Da: cửa hàng mỹ phẩm theo phong cách tạp chí. Chuyên đề chăm da theo mùa, tự xếp quy trình sáng – tối theo loại da, từ điển thành phần, kệ sản phẩm biên tập chọn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f2eb;--ink:#161412;--mut:#6f675e;--rule:#161412;--ac:#9c3d2e;--soft:#ebe4d8;--sf:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:16px;font-weight:400}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.w{width:min(1240px,92%);margin-inline:auto}
+.sf{font-family:var(--sf)}
+.k{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+/* đầu trang */
+header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:18px}
+.bar nav{display:flex;gap:26px}
+.bar nav a{font-size:.85rem;font-weight:500}.bar nav a:hover{color:var(--ac)}
+.lg{font-family:var(--sf);font-weight:900;font-size:1.5rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.lg svg{width:28px;height:28px}
+.bag{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;border:1px solid var(--rule);padding:7px 14px;border-radius:999px}
+.bag b{background:var(--ink);color:var(--paper);min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;font-size:.7rem}
+.bag.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.12)}}
+/* trang bìa */
+.mast{text-align:center;padding:36px 0 18px;border-bottom:1px solid var(--rule)}
+.mast .row{display:flex;justify-content:space-between;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:6px}
+.mast h1{font-family:var(--sf);font-weight:900;font-size:clamp(4.5rem,17vw,15rem);line-height:.9;letter-spacing:-.045em}
+.mast p{font-family:var(--sf);font-style:italic;font-size:clamp(1rem,2vw,1.3rem);color:var(--mut);margin-top:8px}
+.cover{display:grid;grid-template-columns:1.25fr 1fr;border-bottom:1px solid var(--rule)}
+.cover figure{position:relative;overflow:hidden;min-height:620px;border-right:1px solid var(--rule)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.cover.on img{transform:scale(1)}
+.cover figcaption{position:absolute;left:20px;bottom:16px;color:#fff;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.cover-t{padding:44px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.cover-t .k{color:var(--ac)}
+.cover-t h2{font-family:var(--sf);font-size:clamp(2.8rem,5.4vw,5.2rem);line-height:.98;letter-spacing:-.03em;font-weight:700;margin:14px 0 18px}
+.cover-t h2 i{font-weight:500;color:var(--ac)}
+.cover-t p.dek{font-size:1.08rem;color:var(--mut);max-width:30em}
+.cta{display:inline-flex;align-items:center;gap:10px;font-weight:600;border-bottom:1.5px solid var(--ink);padding-bottom:4px;align-self:flex-start}
+.cta:hover{color:var(--ac);border-color:var(--ac)}
+.toc{border-top:1px solid var(--rule);padding-top:16px}
+.toc ol{list-style:none;counter-reset:t}
+.toc li{counter-increment:t;display:grid;grid-template-columns:44px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid rgba(22,20,18,.15);align-items:baseline}
+.toc li::before{content:counter(t,decimal-leading-zero);font-family:var(--sf);font-style:italic;color:var(--ac);font-size:1.1rem}
+.toc a{font-family:var(--sf);font-size:1.15rem}.toc a:hover{color:var(--ac)}
+.toc small{color:var(--mut);font-size:.78rem}
+/* khối chung */
+section.blk{padding:84px 0;border-bottom:1px solid var(--rule)}
+.hd{display:grid;grid-template-columns:200px 1fr;gap:30px;margin-bottom:40px;align-items:end}
+.hd .k{color:var(--ac);border-top:2px solid var(--ink);padding-top:10px}
+.hd h2{font-family:var(--sf);font-size:clamp(2.4rem,5vw,4.2rem);line-height:1;letter-spacing:-.03em;font-weight:700}
+.hd h2 i{font-weight:500}
+.hd p{color:var(--mut);max-width:40em;margin-top:10px}
+/* quy trình */
+.rt-ctl{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:34px}
+.seg{display:flex;border:1px solid var(--rule);border-radius:999px;padding:3px}
+.seg button{padding:8px 18px;border-radius:999px;font-size:.88rem;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.rt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--rule)}
+.st{padding:24px 22px 26px;border-right:1px solid rgba(22,20,18,.15);position:relative;opacity:0;transform:translateY(14px);animation:up .5s forwards}
+.st:last-child{border-right:0}
+@keyframes up{to{opacity:1;transform:none}}
+.st .n{font-family:var(--sf);font-style:italic;font-size:3.4rem;line-height:1;color:var(--ac)}
+.st h3{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin:10px 0 14px}
+.st img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:12px;background:var(--soft)}
+.st b{font-family:var(--sf);font-size:1.12rem;display:block;line-height:1.25}
+.st p{font-size:.85rem;color:var(--mut);margin:6px 0 10px}
+.st .pr{font-size:.9rem;font-weight:600}
+.rt-sum{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:18px;margin-top:6px}
+.rt-sum span{font-family:var(--sf);font-size:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;background:var(--ink);color:var(--paper);font-weight:600;border-radius:0;transition:background .2s}
+.btn:hover{background:var(--ac)}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+/* từ điển thành phần */
+.gl{display:grid;grid-template-columns:320px 1fr;gap:0;border-top:1px solid var(--rule)}
+.gl ul{list-style:none;border-right:1px solid var(--rule)}
+.gl li button{width:100%;text-align:left;padding:16px 4px;border-bottom:1px solid rgba(22,20,18,.15);font-family:var(--sf);font-size:1.45rem;display:flex;justify-content:space-between;align-items:center;transition:padding .2s,color .2s}
+.gl li button small{font-family:'Be Vietnam Pro';font-size:.72rem;color:var(--mut);letter-spacing:.12em;text-transform:uppercase}
+.gl li button[aria-selected=true]{color:var(--ac);padding-left:14px}
+.gl-d{padding:28px 0 28px 44px}
+.gl-d h3{font-family:var(--sf);font-size:clamp(2.6rem,5vw,4rem);line-height:1;font-weight:700;letter-spacing:-.02em}
+.gl-d .k{color:var(--ac);margin:12px 0 18px;display:block}
+.gl-d p{font-size:1.05rem;max-width:36em}
+.gl-d dl{display:grid;grid-template-columns:140px 1fr;gap:10px 20px;margin:22px 0;border-top:1px solid rgba(22,20,18,.15);padding-top:18px;font-size:.92rem}
+.gl-d dt{font-weight:600}.gl-d dd{color:var(--mut)}
+/* kệ biên tập */
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.it{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px;display:flex;flex-direction:column;gap:6px;position:relative;background:var(--paper);transition:background .25s}
+.it:hover{background:#fff}
+.it img{aspect-ratio:1/1;object-fit:cover;margin-bottom:8px;background:var(--soft)}
+.it .k{color:var(--mut);font-size:.65rem}
+.it h3{font-family:var(--sf);font-size:1.12rem;font-weight:500;line-height:1.25}
+.it .note{font-family:var(--sf);font-style:italic;font-size:.88rem;color:var(--ac)}
+.it .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.it .row b{font-weight:600}
+.it .row button{font-size:.8rem;font-weight:600;border-bottom:1px solid var(--ink)}
+.it .row button:hover{color:var(--ac);border-color:var(--ac)}
+.flt{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:22px;font-size:.88rem}
+.flt button{padding-bottom:3px;border-bottom:1.5px solid transparent;color:var(--mut)}
+.flt button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+/* trích dẫn, bài viết */
+.quote{padding:100px 0;text-align:center;border-bottom:1px solid var(--rule)}
+.quote q{font-family:var(--sf);font-style:italic;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.15;letter-spacing:-.02em;display:block;max-width:20em;margin:0 auto}
+.quote small{display:block;margin-top:22px}
+.arts{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px}
+.arts a{display:flex;flex-direction:column;gap:10px}
+.arts img{aspect-ratio:4/5;object-fit:cover;transition:filter .3s}
+.arts a:first-child img{aspect-ratio:4/4.4}
+.arts a:hover img{filter:brightness(.9)}
+.arts .k{color:var(--ac)}
+.arts h3{font-family:var(--sf);font-size:1.6rem;line-height:1.12;font-weight:700}
+.arts a:first-child h3{font-size:2.2rem}
+.arts p{color:var(--mut);font-size:.92rem}
+.nl{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.nl h2{font-family:var(--sf);font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1;font-weight:700;letter-spacing:-.02em}
+.nl form{display:flex;border-bottom:1.5px solid var(--ink)}
+.nl input{flex:1;border:0;background:none;height:56px;font-size:1.05rem;outline:0}
+.nl small{display:block;color:var(--mut);margin-top:10px;font-size:.82rem}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+/* túi hàng */
+.shade{position:fixed;inset:0;background:rgba(22,20,18,.4);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.shade.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);z-index:81;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;border-left:1px solid var(--rule)}
+.drw.on{transform:none}
+.drw-h{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--rule)}
+.drw-h h3{font-family:var(--sf);font-size:1.6rem}
+.drw-b{flex:1;overflow:auto;padding:6px 22px}
+.drw li{list-style:none;display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid rgba(22,20,18,.15);align-items:center;font-size:.9rem}
+.drw li img{width:64px;height:64px;object-fit:cover}
+.drw li small{display:block;color:var(--mut)}
+.q{display:flex;align-items:center;border:1px solid var(--rule)}
+.q button{width:30px;height:30px}.q span{min-width:22px;text-align:center}
+.drw form{display:grid;gap:10px;padding:16px 22px 22px;border-top:1px solid var(--rule)}
+.drw input{height:46px;border:1px solid rgba(22,20,18,.3);background:#fff;padding:0 12px;outline:0;width:100%}
+.drw input:focus{border-color:var(--ink)}
+.tot{display:flex;justify-content:space-between;font-family:var(--sf);font-size:1.3rem}
+.ok{background:#e8f1e9;color:#1d5131;padding:14px;font-size:.9rem;display:none;margin:16px 22px}
+.ok.on{display:block}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 20px;font-size:.88rem;opacity:0;transition:.3s;z-index:90;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:44px 0 34px;color:var(--mut);font-size:.9rem}
+@media (max-width:900px){
+ .bar nav{display:none}
+ .mast{padding-top:20px}.mast .row span:nth-child(2){display:none}
+ .cover{grid-template-columns:1fr}.cover figure{min-height:440px;border-right:0;border-bottom:1px solid var(--rule)}.cover-t{padding:28px 0}
+ .hd{grid-template-columns:1fr;gap:12px;margin-bottom:26px}
+ section.blk{padding:56px 0}
+ .rt{grid-template-columns:1fr 1fr}.st{border-bottom:1px solid rgba(22,20,18,.15)}.st:nth-child(2n){border-right:0}.st .n{font-size:2.6rem}
+ .gl{grid-template-columns:1fr}.gl ul{border-right:0;display:flex;overflow-x:auto;gap:8px;padding:14px 0;scrollbar-width:none}.gl li button{border:1px solid var(--rule);border-radius:999px;padding:8px 16px;font-size:1rem;white-space:nowrap}.gl li button small{display:none}.gl li button[aria-selected=true]{padding-left:16px;background:var(--ink);color:var(--paper)}.gl-d{padding:18px 0}.gl-d dl{grid-template-columns:1fr}
+ .shelf{grid-template-columns:1fr 1fr}
+ .arts{grid-template-columns:1fr;gap:30px}
+ .nl{grid-template-columns:1fr;gap:20px}
+ .quote{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.st{opacity:1;transform:none}}
+</style>
+<link rel="stylesheet" href="../assets/chan-trang.css?v=16cb50ce">
+</head>
+<body>
+<header>
+  <div class="w bar">
+    <a class="lg" href="#"><svg class="lg-i" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#161412"/><path d="M13 9h8.5a6 6 0 0 1 1.8 11.7A6.5 6.5 0 0 1 21.5 31H13z" fill="none" stroke="#f6f2eb" stroke-width="2.6"/><path d="M13 20.5h8" stroke="#f6f2eb" stroke-width="2.6"/><circle cx="30" cy="30" r="3" fill="#9c3d2e"/></svg>Bản Da</a>
+    <nav><a href="#chuyen-de">Chuyên đề</a><a href="#quy-trinh">Quy trình</a><a href="#thanh-phan">Thành phần</a><a href="#ke">Kệ biên tập</a></nav>
+    <button class="bag" id="bag-b" aria-label="Mở túi hàng">Túi <b id="bag-n">0</b></button>
+  </div>
+</header>
+
+<main>
+  <div class="w mast">
+    <div class="row"><span>Số 12 · Tháng 12/2026</span><span>Tạp chí chăm da &amp; kệ chọn lọc</span><span id="today"></span></div>
+    <h1>Bản Da</h1>
+    <p>Ít sản phẩm hơn, hiểu làn da nhiều hơn.</p>
+  </div>
+
+  <section class="w cover" id="chuyen-de">
+    <figure><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1400&q=72&auto=format" alt="Chân dung làn da tự nhiên" fetchpriority="high"><figcaption>Ảnh bìa · Làn da mùa khô</figcaption></figure>
+    <div class="cover-t">
+      <div><span class="k">Chuyên đề tháng này</span>
+        <h2>Làn da<br><i>mùa khô</i></h2>
+        <p class="dek">Gió lạnh và máy sưởi lấy đi độ ẩm nhanh hơn bạn nghĩ. Bản Da gợi ý quy trình 4 bước, thành phần nên ưu tiên và những thói quen nhỏ giữ da mềm suốt mùa đông.</p></div>
+      <a class="cta" href="trang.html?p=da-mua-kho">Đọc chuyên đề →</a>
+      <div class="toc"><span class="k">Trong số này</span><ol>
+        <li><a href="#quy-trinh">Tự xếp quy trình sáng – tối</a><small>Công cụ</small></li>
+        <li><a href="#thanh-phan">Từ điển thành phần</a><small>6 mục</small></li>
+        <li><a href="trang.html?p=thu-tu-skincare">Thứ tự bôi đúng, khỏi phí tiền</a><small>Đọc 4 phút</small></li>
+        <li><a href="trang.html?p=retinol-nguoi-moi">Retinol cho người mới</a><small>Đọc 5 phút</small></li>
+        <li><a href="#ke">Kệ biên tập tháng 12</a><small>12 sản phẩm</small></li>
+      </ol></div>
+    </div>
+  </section>
+
+  <section class="blk" id="quy-trinh">
+    <div class="w">
+      <div class="hd rv"><span class="k">Công cụ · 01</span><div><h2>Quy trình của <i>riêng bạn</i></h2><p>Chọn thời điểm và loại da, Bản Da xếp các bước theo đúng thứ tự, mỗi bước một sản phẩm biên tập đã dùng thử.</p></div></div>
+      <div class="rt-ctl"><div class="seg" id="buoi" role="group" aria-label="Thời điểm"><button aria-pressed="true" data-v="sang">Buổi sáng</button><button aria-pressed="false" data-v="toi">Buổi tối</button></div>
+        <div class="seg" id="loai" role="group" aria-label="Loại da"><button aria-pressed="false" data-v="dau">Da dầu</button><button aria-pressed="true" data-v="kho">Da khô</button><button aria-pressed="false" data-v="hh">Hỗn hợp</button><button aria-pressed="false" data-v="nc">Nhạy cảm</button></div></div>
+      <div class="rt" id="rt" aria-live="polite"></div>
+      <div class="rt-sum"><span id="rt-t"></span><button class="btn" id="rt-add">Thêm cả quy trình vào túi</button></div>
+    </div>
+  </section>
+
+  <section class="blk" id="thanh-phan">
+    <div class="w">
+      <div class="hd rv"><span class="k">Từ điển · 02</span><div><h2>Đọc nhãn <i>như biên tập viên</i></h2><p>Sáu thành phần hay gặp nhất trên nhãn mỹ phẩm: làm gì, hợp ai, dùng sao cho đúng.</p></div></div>
+      <div class="gl"><ul id="gl-l" role="tablist" aria-label="Thành phần"></ul><div class="gl-d" id="gl-d" role="tabpanel"></div></div>
+    </div>
+  </section>
+
+  <section class="quote"><div class="w rv"><q>Làn da đẹp không đến từ mười bước. Nó đến từ ba bước làm đều mỗi ngày.</q><small class="k">— Ghi chú của biên tập viên</small></div></section>
+
+  <section class="blk" id="ke">
+    <div class="w">
+      <div class="hd rv"><span class="k">Kệ biên tập · 03</span><div><h2>Mười hai món <i>đáng tiền</i></h2><p>Biên tập viên dùng thử ít nhất 4 tuần trước khi lên kệ. Hàng chính hãng, có tem phụ tiếng Việt.</p></div></div>
+      <div class="flt" id="flt"><button aria-pressed="true" data-c="all">Tất cả</button><button aria-pressed="false" data-c="lam-sach">Làm sạch</button><button aria-pressed="false" data-c="duong">Dưỡng, serum</button><button aria-pressed="false" data-c="am">Dưỡng ẩm</button><button aria-pressed="false" data-c="chong-nang">Chống nắng</button><button aria-pressed="false" data-c="trang-diem">Trang điểm</button></div>
+      <div class="shelf" id="shelf"></div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="w">
+      <div class="hd rv"><span class="k">Bài viết · 04</span><div><h2>Đọc thêm</h2></div></div>
+      <div class="arts">
+        <a class="rv" href="trang.html?p=da-mua-kho"><img loading="lazy" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=900&q=70&auto=format" alt="Cận cảnh làn da và lớp trang điểm mắt"><span class="k">Chuyên đề</span><h3>Làn da mùa khô: 4 bước giữ ẩm</h3><p>Vì sao da căng rát khi trời lạnh, và cách xếp lại quy trình cho mùa đông.</p></a>
+        <a class="rv" href="trang.html?p=thu-tu-skincare"><img loading="lazy" src="https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c?w=700&q=70&auto=format" alt="Nhỏ serum lên tay"><span class="k">Cơ bản</span><h3>Thứ tự bôi đúng, khỏi phí tiền</h3><p>Lỏng trước, đặc sau. Và vài ngoại lệ nên biết.</p></a>
+        <a class="rv" href="trang.html?p=retinol-nguoi-moi"><img loading="lazy" src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=700&q=70&auto=format" alt="Chai serum retinol"><span class="k">Thành phần</span><h3>Retinol cho người mới</h3><p>Bắt đầu nồng độ nào, mấy tối một tuần, kết hợp ra sao.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" style="border-bottom:0">
+    <div class="w nl rv"><h2>Thư Bản Da,<br><i style="font-weight:500">mỗi sáng Chủ nhật</i></h2>
+      <div><form id="nl"><input type="email" placeholder="Email của bạn" aria-label="Email" required><button class="btn">Đăng ký</button></form><small>Một lá thư mỗi tuần: một mẹo chăm da, một thành phần, một ưu đãi. Hủy bất cứ lúc nào.</small></div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="w ft" style="--ft-ac:#9c3d2e">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#161412"/><path d="M13 9h8.5a6 6 0 0 1 1.8 11.7A6.5 6.5 0 0 1 21.5 31H13z" fill="none" stroke="#f6f2eb" stroke-width="2.6"/><path d="M13 20.5h8" stroke="#f6f2eb" stroke-width="2.6"/><circle cx="30" cy="30" r="3" fill="#9c3d2e"/></svg><span>Bản Da</span></a>
+      <p>Tạp chí chăm da và kệ mỹ phẩm chọn lọc.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="instagram" aria-label="Instagram"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a></div>
+    </div>
+    <div><h4>Tạp chí</h4><ul><li><a href="trang.html?p=da-mua-kho">Chuyên đề tháng này</a></li><li><a href="trang.html?p=thu-tu-skincare">Thứ tự skincare</a></li><li><a href="trang.html?p=retinol-nguoi-moi">Retinol cho người mới</a></li><li><a href="#" data-cs="gioi-thieu">Về Bản Da</a></li></ul></div>
+    <div><h4>Mua hàng</h4><ul><li><a href="#" data-cs="doi-tra">Đổi trả</a></li><li><a href="#" data-cs="van-chuyen">Giao hàng</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>12 Ngô Thời Nhiệm, Võ Thị Sáu, Q.3, TP.HCM</li><li><a href="tel:0283930012">028 3930 012</a></li><li>10:00 – 21:00 mỗi ngày</li></ul></div>
+  </div>
+  <div class="w ft-copy"><span>© 2026 Bản Da</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drw" id="drw" role="dialog" aria-modal="true" aria-label="Túi hàng">
+  <div class="drw-h"><h3>Túi của bạn</h3><button id="drw-x" aria-label="Đóng" style="font-size:1.4rem">✕</button></div>
+  <ul class="drw-b" id="drw-l"></ul>
+  <div class="ok" id="ok" role="status"></div>
+  <form id="of" novalidate><div class="tot"><span>Tổng</span><span id="tot">0đ</span></div><small style="color:var(--mut)">Miễn phí giao từ 600.000đ, đơn nhỏ hơn phí 25.000đ.</small>
+    <input name="ten" placeholder="Họ tên" autocomplete="name" required><input name="sdt" type="tel" placeholder="Số điện thoại" autocomplete="tel" required><input name="dc" placeholder="Địa chỉ nhận hàng" autocomplete="street-address" required>
+    <button class="btn" style="justify-content:center">Đặt hàng</button></form>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const IMG=(id,w=600,h)=>`https://images.unsplash.com/photo-${id}?w=${w}${h?`&h=${h}&fit=crop`:''}&q=70&auto=format`;
+const vnd=n=>n.toLocaleString('vi-VN')+'đ';
+// kệ sản phẩm: id, tên, nhóm, giá, ảnh, ghi chú biên tập, loại da hợp
+const P=[
+ ['sua-rua-mat-diu','Sữa rửa mặt dạng gel dịu nhẹ','lam-sach',245000,'1556228578-8c89e6adf883','“Sạch mà không căng”','dau hh nc kho'],
+ ['dau-tay-trang','Dầu tẩy trang hoa trà','lam-sach',320000,'1608248543803-ba4f8c70ae0b','“Tan lớp kem chống nắng trong 30 giây”','kho hh nc dau'],
+ ['toner-hoa-cuc','Nước cân bằng hoa cúc','lam-sach',280000,'1571781926291-c477ebfd024b','“Lớp đệm cho các bước sau”','nc kho hh'],
+ ['serum-vitc','Serum vitamin C 15%','duong',490000,'1620916297397-a4a5402a3c6c','“Sáng da sau 6 tuần dùng đều”','dau hh kho'],
+ ['serum-niacinamide','Serum niacinamide 10%','duong',360000,'1612817288484-6f916006741a','“Lỗ chân lông gọn, dầu bớt bóng”','dau hh'],
+ ['serum-ha','Serum HA cấp nước','duong',390000,'1515377905703-c4788e51af15','“Da uống nước, căng mọng”','kho nc hh dau'],
+ ['retinol-02','Retinol 0,2% cho người mới','duong',520000,'1598440947619-2c35fc9aa908','“Nhẹ nhàng, ít bong tróc”','dau hh kho'],
+ ['kem-ceramide','Kem dưỡng ceramide phục hồi','am',450000,'1620916566398-39f1143ab7be','“Hàng rào da vững lại sau 2 tuần”','kho nc hh'],
+ ['gel-duong','Gel dưỡng ẩm mỏng nhẹ','am',310000,'1570172619644-dfd03ed5d881','“Thấm nhanh, không bết”','dau hh'],
+ ['chong-nang-50','Kem chống nắng SPF50+ PA++++','chong-nang',380000,'1522335789203-aabd1fc54bc9','“Không vệt trắng, không cay mắt”','dau hh kho nc'],
+ ['son-li','Son lì sắc gạch','trang-diem',290000,'1512496015851-a90fb38ba796','“Màu tôn da ngăm”',''],
+ ['phan-ma-hong','Má hồng dạng kem','trang-diem',260000,'1596462502278-27bfdc403348','“Tự nhiên như vừa đi bộ về”','']
+];
+const byId=Object.fromEntries(P.map(p=>[p[0],p]));
+// quy trình theo buổi + loại da: [tên bước, mã sản phẩm, vì sao]
+const R={
+ sang:{dau:[['Làm sạch','sua-rua-mat-diu','Rửa nhẹ buổi sáng, gom dầu thừa qua đêm.'],['Serum','serum-niacinamide','Kiềm dầu, se lỗ chân lông.'],['Dưỡng ẩm','gel-duong','Gel mỏng, không bít tắc.'],['Chống nắng','chong-nang-50','Bước không thể bỏ, kể cả ngày râm.']],
+  kho:[['Làm sạch','toner-hoa-cuc','Da khô có thể chỉ cần nước cân bằng buổi sáng.'],['Serum','serum-ha','Cấp nước trước khi khóa ẩm.'],['Dưỡng ẩm','kem-ceramide','Khóa ẩm, giữ hàng rào da.'],['Chống nắng','chong-nang-50','Chọn loại có dưỡng, không làm khô.']],
+  hh:[['Làm sạch','sua-rua-mat-diu','Gel dịu, không làm khô hai bên má.'],['Serum','serum-vitc','Chống oxy hóa, sáng đều màu da.'],['Dưỡng ẩm','gel-duong','Vùng chữ T thoa ít, má thoa nhiều hơn.'],['Chống nắng','chong-nang-50','Thoa đủ 2 ngón tay cho mặt và cổ.']],
+  nc:[['Làm sạch','toner-hoa-cuc','Hạn chế chà xát, thấm nhẹ bằng bông.'],['Serum','serum-ha','HA lành tính, hợp da nhạy cảm.'],['Dưỡng ẩm','kem-ceramide','Phục hồi, giảm đỏ rát.'],['Chống nắng','chong-nang-50','Thử trước ở vùng quai hàm.']]},
+ toi:{dau:[['Tẩy trang','dau-tay-trang','Dầu tẩy trang rồi rửa lại cho sạch.'],['Làm sạch','sua-rua-mat-diu','Bước rửa thứ hai.'],['Đặc trị','retinol-02','2 – 3 tối mỗi tuần, tăng dần.'],['Dưỡng ẩm','gel-duong','Khóa ẩm nhẹ, không bí da.']],
+  kho:[['Tẩy trang','dau-tay-trang','Dầu tẩy trang không làm khô da.'],['Cân bằng','toner-hoa-cuc','Vỗ nhẹ khi da còn ẩm.'],['Serum','serum-ha','Cấp nước sâu qua đêm.'],['Dưỡng ẩm','kem-ceramide','Thoa dày hơn buổi sáng.']],
+  hh:[['Tẩy trang','dau-tay-trang','Massage 30 giây rồi nhũ hóa với nước.'],['Làm sạch','sua-rua-mat-diu','Rửa lại cho sạch bã.'],['Đặc trị','retinol-02','Xen kẽ với serum niacinamide.'],['Dưỡng ẩm','kem-ceramide','Thoa vùng má, chữ T ít hơn.']],
+  nc:[['Tẩy trang','dau-tay-trang','Thao tác nhẹ, không chà mạnh.'],['Cân bằng','toner-hoa-cuc','Làm dịu sau tẩy trang.'],['Phục hồi','serum-ha','Tạm chưa dùng retinol khi da đang kích ứng.'],['Dưỡng ẩm','kem-ceramide','Ceramide giúp da khỏe dần.']]}};
+const G=[
+ ['Niacinamide','Vitamin B3','Giúp kiềm dầu, se khít lỗ chân lông, làm đều màu da và củng cố hàng rào bảo vệ.','Da dầu, hỗn hợp, da có vết thâm sau mụn.','Nồng độ 5 – 10% là đủ. Dùng sáng và tối, kết hợp được với hầu hết thành phần.','serum-niacinamide'],
+ ['Retinol','Vitamin A','Thúc đẩy tái tạo tế bào, mờ nếp nhăn nhỏ, giảm mụn ẩn, làm da mịn hơn.','Da từ 25 tuổi, da mụn, da lão hóa sớm.','Chỉ dùng buổi tối, bắt đầu 0,1 – 0,3%, 2 – 3 tối mỗi tuần. Bắt buộc chống nắng ban ngày. Tránh khi mang thai.','retinol-02'],
+ ['Vitamin C','Ascorbic acid','Chống oxy hóa, làm sáng da, mờ thâm, hỗ trợ tăng sinh collagen.','Da xỉn màu, có thâm nám.','Dùng buổi sáng trước kem chống nắng. Bảo quản nơi mát, tránh ánh sáng, đổi màu cam đậm thì ngưng dùng.','serum-vitc'],
+ ['Hyaluronic acid','HA','Hút và giữ nước gấp nhiều lần trọng lượng, giúp da căng mọng.','Mọi loại da, nhất là da khô, thiếu nước.','Thoa khi da còn ẩm, sau đó khóa bằng kem dưỡng để nước không bay hơi.','serum-ha'],
+ ['BHA','Salicylic acid','Tan trong dầu, làm sạch sâu lỗ chân lông, giảm mụn đầu đen.','Da dầu, da mụn.','0,5 – 2%, dùng 2 – 3 lần mỗi tuần. Không dùng cùng tối với retinol khi mới bắt đầu.','sua-rua-mat-diu'],
+ ['Ceramide','Lipid tự nhiên','Thành phần có sẵn trong da, giúp vá lại hàng rào bảo vệ, giữ ẩm, giảm kích ứng.','Da khô, da nhạy cảm, da đang phục hồi.','Dùng hằng ngày được, hợp với mọi thành phần khác.','kem-ceramide']];
+
+// túi hàng (lưu trong máy)
+const K='ka-my-pham-tap-chi-gio';let bag=[];try{bag=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(bag))}catch(e){}};
+const $=s=>document.querySelector(s);
+let tT;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2000)};
+function add(id,n=1,silent){const x=bag.find(b=>b.id===id);x?x.q+=n:bag.push({id,q:n});save();paint();if(!silent)toast('Đã thêm '+byId[id][1]);const b=$('#bag-b');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function paint(){const n=bag.reduce((a,x)=>a+x.q,0),sub=bag.reduce((a,x)=>a+byId[x.id][3]*x.q,0),fee=sub&&sub<600000?25000:0;
+ $('#bag-n').textContent=n;$('#tot').textContent=vnd(sub+fee)+(fee?' (gồm phí giao)':'');
+ $('#drw-l').innerHTML=bag.length?bag.map((x,i)=>{const p=byId[x.id];return `<li><img src="${IMG(p[4],140,140)}" alt=""><div>${p[1]}<small>${vnd(p[3])}</small></div><div class="q"><button data-i="${i}" data-d="-1" aria-label="Bớt">−</button><span>${x.q}</span><button data-i="${i}" data-d="1" aria-label="Thêm">+</button></div></li>`}).join(''):'<li style="display:block;color:var(--mut);padding:30px 0">Túi đang trống. Mời bạn xem Kệ biên tập.</li>'}
+const open=v=>{$('#shade').classList.toggle('on',v);$('#drw').classList.toggle('on',v)};
+$('#bag-b').onclick=()=>open(true);$('#shade').onclick=$('#drw-x').onclick=()=>open(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+$('#drw-l').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=bag[+b.dataset.i];x.q+=+b.dataset.d;if(x.q<1)bag.splice(+b.dataset.i,1);save();paint()};
+$('#of').onsubmit=e=>{e.preventDefault();const f=e.target;if(!bag.length)return toast('Túi đang trống');const m=[...f.querySelectorAll('[required]')].find(i=>!i.value.trim());if(m){m.focus();return toast('Mời bạn điền '+m.placeholder.toLowerCase())}
+ if(!/^0\d{9}$/.test(f.sdt.value.replace(/\D/g,''))){f.sdt.focus();return toast('Số điện thoại gồm 10 số, bắt đầu bằng 0')}
+ const ma='BD'+String(Date.now()).slice(-5);$('#ok').innerHTML=`<b>Đặt hàng thành công!</b> Mã đơn <b>${ma}</b> · ${$('#tot').textContent}. Bản Da sẽ gọi xác nhận trong ít phút. <small>(Bản mẫu, đơn chưa gửi đi đâu.)</small>`;$('#ok').classList.add('on');bag=[];save();paint();f.reset()};
+
+// kệ biên tập
+let cat='all';
+function shelf(){$('#shelf').innerHTML=P.filter(p=>cat==='all'||p[2]===cat).map(p=>`<article class="it"><img loading="lazy" src="${IMG(p[4],500,500)}" alt="${p[1]}"><span class="k">${({'lam-sach':'Làm sạch',duong:'Serum, đặc trị',am:'Dưỡng ẩm','chong-nang':'Chống nắng','trang-diem':'Trang điểm'})[p[2]]}</span><h3>${p[1]}</h3><span class="note">${p[5]}</span><div class="row"><b>${vnd(p[3])}</b><button data-add="${p[0]}">Thêm vào túi</button></div></article>`).join('')}
+$('#flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));shelf()};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a)add(a.dataset.add)});
+
+// quy trình
+let buoi='sang',loai='kho';
+function routine(){const L=R[buoi][loai];$('#rt').innerHTML=L.map(([t,id,why],i)=>{const p=byId[id];return `<div class="st" style="animation-delay:${i*.08}s"><span class="n">${i+1}</span><h3>${t}</h3><img loading="lazy" src="${IMG(p[4],400,500)}" alt="${p[1]}"><b>${p[1]}</b><p>${why}</p><span class="pr">${vnd(p[3])}</span></div>`}).join('');
+ const tot=L.reduce((a,[, id])=>a+byId[id][3],0);$('#rt-t').textContent=`${L.length} bước · ${vnd(tot)} · giảm 10% khi lấy cả quy trình`}
+[['#buoi',v=>buoi=v],['#loai',v=>loai=v]].forEach(([s,f])=>$(s).onclick=e=>{const b=e.target.closest('button');if(!b)return;f(b.dataset.v);$(s).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));routine()});
+$('#rt-add').onclick=()=>{const ids=[...new Set(R[buoi][loai].map(x=>x[1]))];ids.forEach(id=>add(id,1,true));toast(`Đã thêm ${ids.length} sản phẩm của quy trình vào túi`);open(true)};
+
+// từ điển thành phần
+function gl(i){const [n,a,d,hop,luu,id]=G[i];
+ $('#gl-l').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+ $('#gl-d').innerHTML=`<h3>${n}</h3><span class="k">${a}</span><p>${d}</p><dl><dt>Hợp với</dt><dd>${hop}</dd><dt>Cách dùng</dt><dd>${luu}</dd><dt>Có trong</dt><dd>${byId[id][1]} · ${vnd(byId[id][3])}</dd></dl><button class="btn o" data-add="${id}">Thêm ${byId[id][1].toLowerCase()} vào túi</button>`}
+$('#gl-l').innerHTML=G.map(([n,a],i)=>`<li><button role="tab" data-g="${i}">${n}<small>${a}</small></button></li>`).join('');
+$('#gl-l').onclick=e=>{const b=e.target.closest('[data-g]');if(b)gl(+b.dataset.g)};
+
+$('#nl').onsubmit=e=>{e.preventDefault();const i=e.target.querySelector('input');if(!/^\S+@\S+\.\S+$/.test(i.value))return toast('Mời bạn nhập email hợp lệ');toast('Cảm ơn bạn! Thư đầu tiên sẽ đến vào Chủ nhật này.');e.target.reset()};
+$('#today').textContent=new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'2-digit'});
+shelf();routine();gl(0);paint();
+// hiện dần khi cuộn, ảnh bìa thu nhỏ dần
+requestAnimationFrame(()=>document.querySelector('.cover').classList.add('on'));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('.rv').forEach(x=>io.observe(x))}else document.querySelectorAll('.rv').forEach(x=>x.classList.add('on'));
+</script>
+<script src="../assets/chan-trang.js?v=16cb50ce" defer></script>
+</body>
+</html>

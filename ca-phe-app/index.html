@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Góc Sáng Coffee – Đặt trước, đến lấy không cần chờ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%23173a2c%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2213%22%20r%3D%225.5%22%20fill%3D%22%23f4d8a8%22%2F%3E%3Cpath%20d%3D%22M10%2020h18v4a8%208%200%200%201-8%208h-2a8%208%200%200%201-8-8z%22%20fill%3D%22%23fffdf8%22%2F%3E%3Cpath%20d%3D%22M28%2022h1.5a3%203%200%200%201%200%206H27%22%20fill%3D%22none%22%20stroke%3D%22%23fffdf8%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mitsoft.com.vn/mau-web/ca-phe-app/">
+<!-- Bản chính ở mitsoft.com.vn: mở từ GitHub Pages thì chuyển sang -->
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mitsoft.com.vn/mau-web/ca-phe-app/"+location.hash)</script>
+<meta name="description" content="Góc Sáng Coffee: đặt cà phê trước trên điện thoại, chọn cửa hàng gần nhất, đến lấy không cần chờ. Món quen đặt lại 1 chạm, tích điểm đổi ly miễn phí.">
+<meta name="theme-color" content="#f7f1e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kieu-app.css?v=c7a41154">
+<style>
+:root{--ac:#1f6f50;--ac2:#f4d8a8;--bg:#f7f1e8;--card:#fffdf8;--ink:#1f1a14;--mut:#7a7064;--dark:#173a2c;--soft:#ece3d4;--fd:'Be Vietnam Pro',sans-serif;--r:24px}
+.ka-logo span{font-weight:900}
+.ka-sl h2{font-weight:900}
+.ka-sl h2 em{font-style:normal;color:var(--ac2)}
+.ka-p .im{aspect-ratio:1/1}
+.store-pill{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:.84rem;font-weight:600;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.store-pill svg{width:18px;height:18px;color:var(--ac);flex:none}
+/* lời chào + món quen */
+.hi{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:18px}
+.hi-c{background:var(--dark);color:#f7f1e8;border-radius:var(--r);padding:24px;position:relative;overflow:hidden}
+.hi-c::after{content:"";position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(244,216,168,.35),transparent 70%)}
+.hi-c small{opacity:.7}
+.hi-c h2{font-size:1.7rem;line-height:1.2;margin:4px 0 14px}
+.fav-l{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;position:relative;z-index:1}
+.fav-l::-webkit-scrollbar{display:none}
+.fav-l button{flex:none;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.1);border-radius:16px;padding:8px 14px 8px 8px;color:#fff;text-align:left;font-size:.82rem}
+.fav-l img{width:46px;height:46px;border-radius:12px;object-fit:cover}
+.fav-l b{display:block;font-size:.88rem}
+.hi-s{background:var(--card);border-radius:var(--r);padding:20px}
+.hi-s h3{font-size:1.05rem;margin-bottom:10px}
+.st-l{list-style:none;display:grid;gap:8px}
+.st-l button{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;padding:12px 14px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.st-l button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ac);background:color-mix(in srgb,var(--ac) 6%,var(--card))}
+.st-l b{font-size:.92rem}.st-l small{color:var(--mut);font-size:.8rem;grid-column:1}
+.st-l em{font-style:normal;font-size:.75rem;font-weight:700;grid-row:1/3;grid-column:2;align-self:center;padding:4px 10px;border-radius:999px;background:#e3f3ea;color:#1f6f50}
+.st-l em.off{background:#fbe9e7;color:#a33a2a}
+/* hạt cà phê */
+.bean{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bean div{background:var(--card);border-radius:20px;padding:18px}
+.bean h3{font-size:1.05rem}
+.bean small{color:var(--ac);font-weight:700;font-size:.75rem;letter-spacing:.06em}
+.bean p{color:var(--mut);font-size:.86rem;margin:6px 0 10px}
+.meter{display:grid;grid-template-columns:70px 1fr;gap:4px 10px;font-size:.78rem;color:var(--mut);align-items:center}
+.meter i{height:6px;border-radius:6px;background:var(--soft);position:relative;overflow:hidden}
+.meter i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--ac);border-radius:6px}
+@media (max-width:899px){.hi{grid-template-columns:1fr}.bean{grid-template-columns:1fr}.store-pill{display:none}}
+</style>
+<link rel="stylesheet" href="../assets/chan-trang.css?v=16cb50ce">
+</head>
+<body>
+<div class="ka-strip">Đặt trước, đến lấy <b>không cần chờ</b> · Mỗi ly 1 điểm · 10 điểm đổi 1 ly</div>
+<header class="ka-hd" id="hd">
+  <div class="ka-w">
+    <a class="ka-logo" href="#"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#173a2c"/><circle cx="20" cy="13" r="5.5" fill="#f4d8a8"/><path d="M10 20h18v4a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z" fill="#fffdf8"/><path d="M28 22h1.5a3 3 0 0 1 0 6H27" fill="none" stroke="#fffdf8" stroke-width="2.2"/></svg><span>Góc Sáng</span></a>
+    <nav class="ka-nav"><a href="#menu">Thực đơn</a><a href="#cua-hang">Cửa hàng</a><a href="#hat">Hạt rang</a></nav>
+    <label class="ka-sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" data-ka-tim placeholder="Tìm latte, cold brew, croissant…" aria-label="Tìm món"></label>
+    <a class="store-pill" href="#cua-hang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="st-n">Chọn cửa hàng</span></a>
+    <button class="ka-ic" data-ka-gio aria-label="Đơn của bạn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b data-n="0">0</b></button>
+  </div>
+</header>
+
+<main class="ka-w">
+  <section class="hi" id="cua-hang">
+    <div class="hi-c"><small id="hi-t">Chào bạn</small><h2 id="hi-h">Hôm nay bắt đầu bằng ly gì?</h2><div class="fav-l" id="quen"></div></div>
+    <div class="hi-s"><h3>Đến lấy ở đâu?</h3><ul class="st-l" id="st-l"></ul></div>
+  </section>
+  <div data-ka="banner"></div>
+  <section class="ka-sec" data-ka="dm" aria-label="Nhóm món"></section>
+  <section class="ka-sec ka-in" data-ka="flash"></section>
+  <section class="ka-sec" id="menu" data-ka="luoi" data-tieu="Thực đơn" data-phu="Giá ly nhỏ. Chọn nóng hay đá, loại sữa, độ ngọt trong từng món."></section>
+
+  <section class="ka-sec ka-in" id="hat">
+    <div class="ka-h"><div><h2>Hạt rang tại xưởng</h2><p>Rang mỗi thứ Hai, dùng trong 3 tuần. Có bán hạt và bột 250g.</p></div></div>
+    <div class="bean">
+      <div><small>NHÀ PHA · ROBUSTA</small><h3>Buôn Ma Thuột rang đậm</h3><p>Đậm, sô-cô-la đắng, hậu ngọt. Dùng cho cà phê sữa, bạc xỉu.</p><div class="meter"><span>Độ đậm</span><i style="--w:90%"></i><span>Độ chua</span><i style="--w:15%"></i><span>Hương thơm</span><i style="--w:60%"></i></div></div>
+      <div><small>NHÀ PHA · ARABICA</small><h3>Cầu Đất rang vừa</h3><p>Chua trái cây nhẹ, thơm hoa. Dùng cho latte, americano, pour over.</p><div class="meter"><span>Độ đậm</span><i style="--w:55%"></i><span>Độ chua</span><i style="--w:60%"></i><span>Hương thơm</span><i style="--w:85%"></i></div></div>
+      <div><small>PHA TRỘN</small><h3>Góc Sáng Blend 70/30</h3><p>70% Robusta, 30% Arabica. Cân bằng, hợp pha phin và máy.</p><div class="meter"><span>Độ đậm</span><i style="--w:75%"></i><span>Độ chua</span><i style="--w:35%"></i><span>Hương thơm</span><i style="--w:70%"></i></div></div>
+    </div>
+  </section>
+  <section class="ka-sec ka-in" id="tai-khoan" data-ka="tk" data-tieu="Tích điểm Góc Sáng" data-phu="Mỗi ly 1 dấu, đủ 10 dấu đổi 1 ly bất kỳ. Đơn bạn đặt hiện ở đây để đặt lại 1 chạm."></section>
+</main>
+
+<footer>
+  <div class="ka-w ft" style="--ft-ac:#1f6f50">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#173a2c"/><circle cx="20" cy="13" r="5.5" fill="#f4d8a8"/><path d="M10 20h18v4a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z" fill="#fffdf8"/><path d="M28 22h1.5a3 3 0 0 1 0 6H27" fill="none" stroke="#fffdf8" stroke-width="2.2"/></svg><span>Góc Sáng Coffee</span></a>
+      <p>Cà phê rang tại xưởng, đặt trước đến lấy.</p>
+      <div class="ft-mxh"><a href="#" data-mxh="facebook" aria-label="Facebook"></a><a href="#" data-mxh="instagram" aria-label="Instagram"></a><a href="#" data-mxh="tiktok" aria-label="TikTok"></a><a href="#" data-mxh="zalo" aria-label="Zalo"></a></div>
+    </div>
+    <div><h4>Về Góc Sáng</h4><ul><li><a href="#" data-cs="gioi-thieu">Giới thiệu</a></li><li><a href="#" data-cs="tuyen-dung">Tuyển dụng</a></li><li><a href="#" data-cs="hoi-vien">Quy định tích điểm</a></li></ul></div>
+    <div><h4>Hỗ trợ</h4><ul><li><a href="#" data-cs="van-chuyen">Giao hàng</a></li><li><a href="#" data-cs="thanh-toan">Thanh toán</a></li><li><a href="#" data-cs="bao-mat">Chính sách bảo mật</a></li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li>3 cửa hàng tại Q.1, Q.3, Bình Thạnh</li><li><a href="tel:0283899101">028 3899 101</a></li><li>6:30 – 22:00 mỗi ngày</li></ul></div>
+  </div>
+  <div class="ka-w ft-copy"><span>© 2026 Góc Sáng Coffee</span><span>Website mẫu do <a href="https://mitsoft.com.vn/thiet-ke-web" target="_blank" rel="noopener">MITSOFT</a> thiết kế · nội dung minh họa</span></div>
+</footer>
+
+<script>
+const STORES=[['q1','Góc Sáng Lê Thánh Tôn','15 Lê Thánh Tôn, Q.1',6.5,22,'1,2 km'],['q3','Góc Sáng Võ Văn Tần','88 Võ Văn Tần, Q.3',6.5,22,'2,4 km'],['bt','Góc Sáng Thảo Điền','5 Xuân Thủy, Thảo Điền',7,23,'5,8 km']];
+const CF=(sua=true)=>[{ten:'Cỡ ly',kieu:'chip',ds:[['Nhỏ'],['Vừa',5000],['Lớn',10000]]},{ten:'Nhiệt độ',kieu:'chip',mac:1,ds:[['Nóng'],['Đá']]},...(sua?[{ten:'Sữa',kieu:'chip',ds:[['Sữa đặc'],['Sữa tươi'],['Yến mạch',10000]]}]:[]),{ten:'Độ ngọt',kieu:'chip',mac:1,ds:[['Ít'],['Vừa'],['Nhiều']]},{ten:'Thêm',kieu:'them',ghi:'tùy chọn',ds:[['Thêm 1 shot',10000],['Kem muối',8000]]}];
+window.APP={
+ khoa:'ca-phe-app', maDon:'GS', nutThem:'Thêm vào đơn', tenGio:'Đơn của bạn', nutLai:'Đặt lại',
+ tab:[['home','Trang chủ','top'],['grid','Thực đơn','dm'],['bag','Đơn','gio'],['heart','Yêu thích','fav'],['user','Tích điểm','tk']],
+ khuyen:'Đặt trước trước 8:00 sáng <b>giảm 10%</b> · Mang ly cá nhân giảm thêm 3.000đ',
+ ship:{mien:120000,phi:15000},
+ the:{nho:'Thẻ tích điểm', ten:'Góc Sáng Member', diem:40, moc:100, moi:5000, len:'đổi 1 bánh croissant', dat:'Đủ điểm đổi bánh', tem:10, ly:6, temGhi:'10 ly tặng 1'},
+ camOn:'Quầy đang pha, tới nơi đọc mã đơn là có ly.',
+ dat:{kieu:['Đến lấy','Giao tận nơi'],layI:0,them:'<label>Ghi chú cho barista<input name="gc" placeholder="Ví dụ: ly nóng cho thật nóng"></label>'},
+ banner:[
+  {nho:'MÓN MỚI',tieu:'Latte <em>kem muối</em><br>hạt dẻ',phu:'Espresso Cầu Đất, sữa tươi, kem muối hạt dẻ rang. Chỉ có trong mùa đông.',nut:['Thử ngay','#','latte-hat-de'],anh:'1541167760496-1628856ab772',nen:'#173a2c'},
+  {nho:'ĐẶT TRƯỚC 8:00',tieu:'Giảm <em>10%</em><br>ly buổi sáng',phu:'Đặt trên điện thoại, tới quầy đọc mã là lấy.',nut:['Đặt món','#menu'],anh:'1495474472287-4d71bcdd2085'},
+  {nho:'HẠT RANG TẠI XƯỞNG',tieu:'Mang <em>Góc Sáng</em><br>về nhà',phu:'Hạt và bột 250g, rang mỗi thứ Hai.',nut:['Xem hạt rang','#hat'],anh:'1511920170033-f8396924c348'}
+ ],
+ dm:[{id:'all',ten:'Tất cả',anh:'1509042239860-f550ce710b93'},{id:'viet',ten:'Cà phê Việt',anh:'1461023058943-07fcbe16d735'},{id:'may',ten:'Cà phê máy',anh:'1572442388796-11668a67e53d'},{id:'lanh',ten:'Cold brew',anh:'1559496417-e7f25cb247f3'},{id:'banh',ten:'Bánh',anh:'1555507036-ab1f4038808a'},{id:'hat',ten:'Hạt rang',anh:'1511920170033-f8396924c348'}],
+ flash:{tieu:'Combo sáng',phu:'Kèm bánh giảm đến 25% · đến 10:00',gio:4,ids:['combo-croissant','bac-xiu','americano','banh-mi-bo']},
+ sp:[
+  {id:'cf-sua',ten:'Cà phê sữa đá phin',dm:'viet',gia:29000,anh:['1461023058943-07fcbe16d735','1517701604599-bb29b565090c'],sao:4.9,dg:1210,ban:18000,nhan:'Bán chạy',ch:CF(false).filter(c=>c.ten!=='Độ ngọt').concat([{ten:'Độ ngọt',kieu:'chip',mac:1,ds:[['Ít sữa'],['Vừa'],['Nhiều sữa']]}]),mo:'Robusta Buôn Ma Thuột rang đậm, pha phin 5 phút, sữa đặc. Đậm, thơm, tỉnh cả buổi.'},
+  {id:'bac-xiu',ten:'Bạc xỉu',dm:'viet',gia:25000,goc:32000,anh:['1517701604599-bb29b565090c'],sao:4.8,dg:640,ban:9200,ch:CF(false),mo:'Ít cà phê, nhiều sữa. Béo, ngọt dịu, hợp người mới uống cà phê.'},
+  {id:'cf-muoi',ten:'Cà phê muối Huế',dm:'viet',gia:35000,anh:['1509042239860-f550ce710b93'],sao:4.8,dg:380,ban:5100,ch:CF(false),mo:'Cà phê phin, kem muối đánh bông. Mặn nhẹ, béo, đậm vị.'},
+  {id:'latte-hat-de',ten:'Latte kem muối hạt dẻ',dm:'may',gia:49000,anh:['1541167760496-1628856ab772','1572442388796-11668a67e53d'],sao:4.9,dg:210,ban:2400,nhan:'Mới',ch:CF(),mo:'Espresso Arabica Cầu Đất, sữa tươi đánh mịn, kem muối hạt dẻ rang. Món mùa đông.'},
+  {id:'cappuccino',ten:'Cappuccino',dm:'may',gia:45000,anh:['1572442388796-11668a67e53d','1541167760496-1628856ab772'],sao:4.8,dg:330,ban:3900,ch:CF(),mo:'Espresso, sữa nóng, lớp bọt dày. Vẽ latte art mỗi ly.'},
+  {id:'americano',ten:'Americano',dm:'may',gia:32000,goc:39000,anh:['1514432324607-a09d9b4aefdd','1497935586351-b67a49e012bf'],sao:4.7,dg:280,ban:3300,ch:CF(false),mo:'2 shot espresso pha loãng nước nóng hoặc đá. Thanh, nhẹ, ít calo.'},
+  {id:'espresso',ten:'Espresso đôi',dm:'may',gia:30000,anh:['1497935586351-b67a49e012bf','1514432324607-a09d9b4aefdd'],sao:4.8,dg:150,ban:1400,ch:[{ten:'Hạt',kieu:'chip',ds:[['Blend 70/30'],['Arabica Cầu Đất',8000]]}],mo:'Chiết xuất 36ml trong 28 giây. Lớp crema dày, hậu ngọt.'},
+  {id:'cold-brew',ten:'Cold brew cam vàng',dm:'lanh',gia:45000,anh:['1559496417-e7f25cb247f3'],sao:4.8,dg:190,ban:2100,ch:CF(false),mo:'Ủ lạnh 18 giờ, thêm lát cam vàng và chút mật ong. Mượt, ít đắng.'},
+  {id:'cold-brew-sua',ten:'Cold brew sữa yến mạch',dm:'lanh',gia:49000,anh:['1559496417-e7f25cb247f3','1461023058943-07fcbe16d735'],sao:4.7,dg:110,ban:1300,ch:CF(false),mo:'Cold brew, sữa yến mạch không đường. Hợp người ăn chay, kiêng sữa bò.'},
+  {id:'combo-croissant',ten:'Combo latte + croissant bơ',dm:'banh',gia:59000,goc:79000,anh:['1555507036-ab1f4038808a','1541167760496-1628856ab772'],sao:4.9,dg:260,ban:3100,ch:[{ten:'Đồ uống',kieu:'chip',ds:[['Latte'],['Cappuccino'],['Cà phê sữa']]},{ten:'Nhiệt độ',kieu:'chip',mac:1,ds:[['Nóng'],['Đá']]}],mo:'Một ly vừa và một bánh croissant bơ Pháp nướng mỗi sáng.'},
+  {id:'croissant',ten:'Croissant bơ Pháp',dm:'banh',gia:35000,anh:['1555507036-ab1f4038808a'],sao:4.8,dg:300,ban:4200,ch:[{ten:'Hâm nóng',kieu:'chip',ds:[['Có'],['Không']]}],mo:'Bơ lạt Pháp, cán 27 lớp, nướng lúc 6:00 mỗi sáng.'},
+  {id:'banh-mi-bo',ten:'Bánh mì nguyên cám bơ tỏi',dm:'banh',gia:25000,goc:32000,anh:['1509440159596-0249088772ff'],sao:4.7,dg:90,ban:900,mo:'Bánh mì nguyên cám, bơ tỏi thơm, nướng giòn.'},
+  {id:'hat-blend',ten:'Hạt rang Góc Sáng Blend 250g',dm:'hat',gia:120000,anh:['1511920170033-f8396924c348'],sao:4.9,dg:140,ban:1100,ch:[{ten:'Dạng',kieu:'chip',ds:[['Hạt nguyên'],['Xay pha phin'],['Xay pha máy']]},{ten:'Hạt',kieu:'chip',ds:[['Blend 70/30'],['Robusta BMT',-10000],['Arabica Cầu Đất',40000]]}],mo:'Rang mỗi thứ Hai, đóng túi van một chiều giữ mùi. Dùng ngon nhất trong 3 tuần.'}
+ ],
+ gioReady:(ct,mode)=>{if(mode===0){const f=ct.querySelector('form');const s=STORES.find(x=>x[0]===curStore())||STORES[0];f.querySelector('label').insertAdjacentHTML('beforebegin',`<div class="ka-promo" style="margin:0">📍<span>Lấy tại <b>${s[1]}</b> · ${s[2]} · <a href="#cua-hang" onclick="KA.dong()" style="color:var(--ac);font-weight:700">Đổi</a></span></div><label>Đến lấy lúc<select name="gio"><option>Càng sớm càng tốt (~7 phút)</option><option>Sau 15 phút</option><option>Sau 30 phút</option></select></label>`)}}
+};
+function curStore(){try{return localStorage.getItem('ka-ca-phe-app-ch')||'q1'}catch(e){return 'q1'}}
+</script>
+<script src="../assets/kieu-app.js?v=c7a41154"></script>
+<script>
+// lời chào theo giờ, cửa hàng gần bạn (mở / đóng theo giờ thực), món quen đặt lại 1 chạm
+(()=>{const h=new Date().getHours();
+ document.getElementById('hi-t').textContent=h<11?'Chào buổi sáng ☀':h<14?'Chào buổi trưa':h<18?'Chào buổi chiều':'Chào buổi tối';
+ document.getElementById('hi-h').textContent=h<11?'Một ly cho ngày mới thật tỉnh?':h<18?'Nghỉ tay một chút với ly mát lạnh?':'Ly nhẹ nhàng cho buổi tối?';
+ const ul=document.getElementById('st-l'),now=new Date().getHours()+new Date().getMinutes()/60;
+ const paint=()=>{const c=curStore();ul.innerHTML=STORES.map(([id,n,a,o,cl,km])=>{const on=now>=o&&now<cl;return `<li><button data-st="${id}" aria-pressed="${id===c}"><b>${n}</b><small>${a} · cách ${km}</small><em class="${on?'':'off'}">${on?'Đang mở':'Đã đóng'}</em></button></li>`}).join('');
+  document.getElementById('st-n').textContent=(STORES.find(x=>x[0]===c)||STORES[0])[1]};
+ ul.onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;try{localStorage.setItem('ka-ca-phe-app-ch',b.dataset.st)}catch(x){}paint();KA.toast('Đã chọn '+b.querySelector('b').textContent)};
+ paint();
+ // món quen: lấy từ đơn đã đặt, chưa có thì gợi ý món bán chạy
+ let don=[];try{don=JSON.parse(localStorage.getItem('ka-ca-phe-app-don'))||[]}catch(e){}
+ const seen=new Set(),L=[];don.forEach(d=>d.ds.forEach(x=>{if(!seen.has(x.id+x.v)&&KA.sp[x.id]){seen.add(x.id+x.v);L.push(x)}}));
+ const box=document.getElementById('quen');
+ box.innerHTML=(L.length?L.slice(0,4).map((x,i)=>{const p=KA.sp[x.id];return `<button data-q="${i}"><img src="${KA.IMG(p.anh[0],120,120)}" alt=""><span><b>${p.ten}</b>${x.v?x.v.slice(0,30):''} · Đặt lại</span></button>`}).join(''):['cf-sua','latte-hat-de','croissant'].map(id=>{const p=KA.sp[id];return `<button data-ka-mo="${id}"><img src="${KA.IMG(p.anh[0],120,120)}" alt=""><span><b>${p.ten}</b>${KA.vnd(p.gia)} · Gợi ý</span></button>`}).join(''));
+ box.onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const x=L[+b.dataset.q];KA.them(x.id,x.v,1,x.p);KA.gio()};})();
+</script>
+<script src="../assets/chan-trang.js?v=16cb50ce" defer></script>
+</body>
+</html>
