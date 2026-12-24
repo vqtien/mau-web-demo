@@ -133,8 +133,79 @@ footer{background:#0c0c0c;color:var(--mute);padding:52px 0 40px;font-size:.95rem
 @media (max-width:560px){.styles{grid-template-columns:1fr}.barbers{grid-template-columns:1fr 1fr}.times{grid-template-columns:repeat(4,1fr)}.row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pole{animation:none}.st img{transition:none}}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.logo .lg{width:38px;height:38px;flex:none}
+/* nhắn nhanh để đặt */
+.chat{background:var(--ink-2);border:1px solid var(--line);padding:16px;margin-bottom:6px}
+.chat-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chat-h b{font-family:'Oswald';font-weight:500;text-transform:uppercase;letter-spacing:.03em}
+.chat-h small{color:var(--mute);font-size:.8rem}
+.msgs{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-height:260px;overflow-y:auto}
+.m{max-width:88%;padding:9px 12px;font-size:.92rem;line-height:1.45;border-radius:14px}
+.m.shop{background:var(--ink-3);align-self:flex-start;border-bottom-left-radius:4px;color:#d9cfbb}
+.m.me{background:var(--red);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.m i{color:var(--brass);font-style:normal}
+.ex{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ex button{font:inherit;font-size:.8rem;background:transparent;border:1px dashed var(--line);color:var(--mute);padding:5px 10px;border-radius:99px;cursor:pointer}
+.ex button:hover{border-color:var(--brass);color:var(--cream)}
+.say{display:flex;gap:8px}
+.say input{flex:1;min-width:0}
+.say .btn{padding:.7em 1.1em;flex:none}
+/* 2 cách chọn giờ */
+.mode{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;border:1.5px solid var(--line)}
+.mode button{font:inherit;font-size:.9rem;font-weight:600;background:transparent;border:0;color:var(--mute);padding:10px 6px;cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+/* bảng giờ trống theo thợ */
+.grid{display:grid;grid-template-columns:52px repeat(3,minmax(0,1fr));gap:5px;max-height:430px;overflow-y:auto;padding-right:2px}
+.grid .gh{position:sticky;top:0;z-index:1;background:var(--ink);text-align:center;font-weight:600;font-size:.88rem;padding:4px 0 8px}
+.grid .gh img{width:40px;height:40px;border-radius:50%;object-fit:cover;margin:0 auto 4px}
+.grid .gh small{display:block;color:var(--mute);font-weight:400;font-size:.7rem}
+.grid .gt{font-size:.82rem;color:var(--mute);display:flex;align-items:center}
+.grid button,.grid .gb{font:inherit;font-size:.8rem;padding:8px 2px;text-align:center;border:1.5px solid var(--line)}
+.grid button{background:rgba(184,138,68,.08);border-color:rgba(184,138,68,.45);color:var(--cream);cursor:pointer;font-weight:600}
+.grid button:hover{background:rgba(184,138,68,.2)}
+.grid button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.grid .gb{color:#6d665b;background:var(--ink-2);border-style:dashed}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.78rem;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px;border:1.5px solid rgba(184,138,68,.6);background:rgba(184,138,68,.15)}
+.legend i.b{border:1.5px dashed var(--line);background:var(--ink-2)}
+.legend i.s{background:var(--red);border-color:var(--red)}
+/* màu nhuộm */
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{font:inherit;font-size:.82rem;display:flex;align-items:center;gap:7px;background:var(--ink-2);border:1.5px solid var(--line);color:inherit;padding:6px 10px 6px 6px;cursor:pointer}
+.sw button i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.sw button[aria-pressed=true]{border-color:var(--brass);background:var(--ink-3)}
+/* nhắc cắt lại + lịch của tôi */
+.nhac{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.nhac button{font:inherit;font-size:.85rem;background:var(--ink);border:1.5px solid var(--line);color:inherit;padding:6px 12px;cursor:pointer}
+.nhac button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:var(--ink);font-weight:700}
+.mine-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;margin-top:28px;align-items:start}
+.next{background:linear-gradient(135deg,#2b2825,#151413);border:1px solid var(--brass);padding:24px}
+.next .big{font-family:'Oswald';font-size:3rem;line-height:1;color:var(--brass);margin:8px 0}
+.next .meter{margin-top:14px}
+.visits{list-style:none;display:grid;gap:12px}
+.vis{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--ink-2);padding:14px;border-left:3px solid var(--line)}
+.vis.up{border-left-color:var(--red)}
+.vis img,.vis .av{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.vis .av{display:grid;place-items:center;background:var(--ink-3);font-family:Oswald;font-size:1.3rem}
+.vis b{font-family:'Oswald';font-weight:500;font-size:1.05rem}
+.vis small{display:block;color:var(--mute);font-size:.84rem}
+.vis .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;margin-left:6px;background:var(--red);color:#fff;vertical-align:2px}
+.vis .chip{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-size:.8rem;color:#d9cfbb}
+.vis .chip i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.vis .btn{padding:.55em .9em;font-size:.85rem}
+.demo-note{color:var(--mute);font-size:.82rem;margin-top:10px}
+.m .btn{display:flex;margin-top:8px;padding:.5em .9em;font-size:.85rem}
+dialog#dlg{margin:auto;background:var(--ink);color:var(--cream);border:1px solid var(--brass);padding:26px;width:min(460px,94vw);max-height:92vh;overflow-y:auto}
+dialog#dlg::backdrop{background:rgba(0,0,0,.72)}
+dialog#dlg h3{font-size:1.5rem;margin-bottom:12px;padding-right:30px}
+.dlg-x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--mute);font-size:1.8rem;line-height:1;cursor:pointer}
+.dsum{background:var(--ink-2);border-left:3px solid var(--red);padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.92rem}
+.dsum span{color:var(--mute)}
+.dsum b{font-weight:600}
+.dsum .tot{font-family:'Oswald';font-size:1.25rem;color:var(--brass)}
+@media (max-width:900px){.mine-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.vis{grid-template-columns:44px minmax(0,1fr)}.vis img,.vis .av{width:44px;height:44px}.vis .btn{grid-column:1/-1}.grid{grid-template-columns:44px repeat(3,minmax(0,1fr))}}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css?v=8d2bfb84">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=fccf9f16">
 </head>
 <body>
 <header>
@@ -143,6 +214,7 @@ footer{background:#0c0c0c;color:var(--mute);padding:52px 0 40px;font-size:.95rem
     <ul class="menu">
       <li><a href="#kieu-toc">Kiểu tóc</a></li>
       <li><a href="#dat-lich">Bảng giá</a></li>
+      <li><a href="#lich-cua-toi">Lịch của tôi</a></li>
       <li><a href="#thanh-vien">Thành viên</a></li>
       <li><a class="btn btn-red" href="#dat-lich">Đặt lịch</a></li>
     </ul>
@@ -177,22 +249,54 @@ footer{background:#0c0c0c;color:var(--mute);padding:52px 0 40px;font-size:.95rem
       <ul class="svc" id="svc"></ul>
       <div class="sum"><span>Tổng <span id="sMin" style="color:var(--mute)"></span></span><b id="sTotal">0đ</b></div>
     </div>
-    <form class="box" id="bookForm">
+    <div class="box" id="bookBox">
       <h3>Đặt lịch</h3>
-      <p id="pickStyle" style="color:var(--mute);font-size:.92rem">Kiểu tóc: chưa chọn (thợ tư vấn tại tiệm)</p>
-      <span class="lbl">Chọn thợ</span>
-      <div class="barbers" id="barbers"></div>
+      <div class="chat">
+        <div class="chat-h"><b>Nhắn nhanh để đặt</b><small>Gõ như nhắn tin, trang tự điền giúp bạn</small></div>
+        <div class="msgs" id="msgs" aria-live="polite"><p class="m shop">Chào bạn, bạn muốn làm gì, lúc mấy giờ, với thợ nào? Ví dụ: <i>15:00 chiều nay cắt + nhuộm với chị Linh</i></p></div>
+        <div class="ex" id="ex"><button type="button">Mai 9h cắt tóc, cạo mặt</button><button type="button">7h tối nay fade với Vy</button><button type="button">Thứ 7 3h chiều nhuộm xám khói</button></div>
+        <div class="say"><input id="say" placeholder="Nhắn giờ, dịch vụ, thợ…" aria-label="Nhắn nhanh để đặt lịch" autocomplete="off"><button type="button" class="btn btn-red" id="sayGo">Điền giúp</button></div>
+      </div>
+      <p id="pickStyle" style="color:var(--mute);font-size:.92rem;margin-top:14px">Kiểu tóc: chưa chọn (thợ tư vấn tại tiệm)</p>
+      <div class="mode" id="mode"><button type="button" aria-pressed="true" data-m="tho">Chọn thợ trước</button><button type="button" aria-pressed="false" data-m="bang">Xem bảng giờ trống</button></div>
+      <div id="byBarber"><span class="lbl">Chọn thợ</span>
+      <div class="barbers" id="barbers"></div></div>
       <span class="lbl">Ngày</span>
       <div class="days" id="days"></div>
-      <span class="lbl">Giờ còn trống</span>
-      <div class="times" id="times"></div>
-      <div class="row" style="margin-top:16px">
-        <input id="bName" required placeholder="Tên của bạn" aria-label="Tên">
-        <input id="bPhone" type="tel" required placeholder="Số điện thoại" aria-label="Số điện thoại" pattern="[0-9 ]{9,12}">
-      </div>
-      <button class="btn btn-red" style="width:100%;margin-top:14px" type="submit">Giữ chỗ</button>
-      <div class="ok" id="bookOk" role="status"></div>
-    </form>
+      <div id="byTime"><span class="lbl">Giờ còn trống</span>
+      <div class="times" id="times"></div></div>
+      <div id="byGrid" hidden><span class="lbl">Giờ nào trống, thợ nào rảnh: bấm ô <b style="color:var(--brass)">Trống</b> để chọn</span>
+      <div class="grid" id="grid"></div>
+      <div class="legend"><span><i></i>Còn trống</span><span><i class="b"></i>Đã có khách</span><span><i class="s"></i>Bạn chọn</span></div></div>
+      <div id="colorRow" hidden><span class="lbl">Màu nhuộm (tiệm chuẩn bị thuốc trước)</span><div class="sw" id="colors"></div></div>
+      <button class="btn btn-red" style="width:100%;margin-top:18px" type="button" id="openBook">Đặt lịch giờ đã chọn</button>
+      <p class="demo-note" id="pickHint">Bấm một giờ còn trống là form đặt lịch hiện ra ngay.</p>
+    </div>
+  </div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <form id="bookForm">
+    <button type="button" class="dlg-x" id="dlgX" aria-label="Đóng">×</button>
+    <h3 id="dlgT">Xác nhận đặt lịch</h3>
+    <div class="dsum" id="dSum"></div>
+    <div id="dFields">
+      <span class="lbl">Tên của bạn</span><input id="bName" required placeholder="Ví dụ: Minh" autocomplete="name">
+      <span class="lbl">Số điện thoại</span><input id="bPhone" type="tel" required placeholder="0912 345 678" pattern="[0-9 ]{9,12}" autocomplete="tel">
+      <span class="lbl">Ghi chú cho thợ (không bắt buộc)</span><input id="bNote" placeholder="Ví dụ: tóc dày, muốn tỉa mỏng">
+      <button class="btn btn-red" style="width:100%;margin-top:16px" type="submit">Giữ chỗ</button>
+      <button class="btn" style="width:100%;margin-top:8px;border-color:var(--line)" type="button" id="dlgBack">Chọn giờ khác</button>
+    </div>
+    <div class="ok" id="bookOk" role="status"></div>
+  </form>
+</dialog>
+
+<section id="lich-cua-toi">
+  <div class="wrap">
+    <h2>Lần trước bạn làm gì?</h2>
+    <p class="lede">Nhập số điện thoại để xem các lần đã làm, màu nhuộm đã dùng và ngày nên cắt lại. Bấm <b>Đặt lại như lần này</b> là form tự điền sẵn, chỉ cần chọn giờ.</p>
+    <div class="look" style="max-width:520px"><input id="hPhone" type="tel" placeholder="Số điện thoại đã đặt lịch" aria-label="Số điện thoại xem lịch"><button class="btn btn-red" type="button" id="hGo">Xem lịch</button></div>
+    <div id="hOut"></div>
   </div>
 </section>
 
@@ -254,9 +358,7 @@ const ST=[
 let style='';
 const sBox=document.getElementById('styles');
 sBox.innerHTML=ST.map(([n,d,id],i)=>`<button type="button" class="st" aria-pressed="false" data-i="${i}"><img loading="lazy" src="https://images.unsplash.com/photo-${id}?w=600&h=500&fit=crop&q=72" alt="${n}"><div><h3>${n}</h3><p>${d}</p></div></button>`).join('');
-sBox.onclick=e=>{const b=e.target.closest('.st');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
- sBox.querySelectorAll('.st').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));style=on?ST[b.dataset.i][0]:'';
- document.getElementById('pickStyle').textContent='Kiểu tóc: '+(style||'chưa chọn (thợ tư vấn tại tiệm)')};
+sBox.onclick=e=>{const b=e.target.closest('.st');if(!b)return;setStyle(b.getAttribute('aria-pressed')!=='true'?+b.dataset.i:-1)};
 
 const SV=[['Cắt tóc nam','Gồm gội massage, sấy tạo kiểu',30,100000,true],['Cạo mặt khăn nóng','Dao cạo, tinh dầu, đắp khăn',20,60000],['Tỉa râu tạo dáng','Viền gọn, dưỡng râu',15,50000],['Uốn Hàn Quốc','Thuốc uốn nhẹ, giữ nếp 2 – 3 tháng',90,450000],['Nhuộm thời trang','Màu nâu khói, xám khói…',75,350000],['Lấy ráy tai','Dụng cụ riêng từng khách',15,40000]];
 const svc=document.getElementById('svc');
@@ -269,22 +371,180 @@ svc.onchange=sum;sum();
 const BB=[['Bảo','Thợ cả, cạo mặt','1472099645785-5658abf4ff4e'],['Linh','Uốn, nhuộm','1438761681033-6461ffad8d80'],['Vy','Fade, undercut','1580489944761-15a19d654956'],['Bất kỳ','Thợ rảnh sớm nhất','']];
 const bbx=document.getElementById('barbers');
 bbx.innerHTML=BB.map(([n,s,id],i)=>`<button type="button" class="bb" aria-pressed="${i===3}" data-i="${i}">${id?`<img src="https://images.unsplash.com/photo-${id}?w=160&h=160&fit=crop&q=70" alt="">`:'<div style="width:58px;height:58px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;background:var(--ink-3);font-family:Oswald;font-size:1.4rem">?</div>'}${n}<small>${s}</small></button>`).join('');
-let bi=3,day=0,time='';
+let bi=3,day=0,time='',mode='tho',color='';
 const daysEl=document.getElementById('days'),timesEl=document.getElementById('times');
 const DW=['CN','T2','T3','T4','T5','T6','T7'];
 daysEl.innerHTML=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return `<button type="button" aria-pressed="${i===0}" data-i="${i}">${i===0?'Hôm nay':DW[d.getDay()]}<small>${d.getDate()}/${d.getMonth()+1}</small></button>`}).join('');
 const TS=['9:00','9:45','10:30','11:15','13:30','14:15','15:00','15:45','16:30','17:15','18:00','18:45','19:30','20:15','21:00'].slice(0,14);
-const drawT=()=>{time='';const now=new Date(),h=now.getHours()+now.getMinutes()/60;
- timesEl.innerHTML=TS.map((t,i)=>{const [a,b]=t.split(':').map(Number),past=day===0&&a+b/60<=h+.25,full=bi===3?(i*5+day)%7===0:(i*3+bi*5+day*2)%4===0;
-  return `<button type="button" aria-pressed="false" ${past||full?'disabled':''}>${t}</button>`}).join('')};
+// giờ đã qua / đã có khách: sinh cố định theo thợ + ngày để bảng nhìn như lịch thật
+const past=(t,d=day)=>{if(d)return false;const now=new Date(),[a,b]=t.split(':').map(Number);return a+b/60<=now.getHours()+now.getMinutes()/60+.25};
+const busy=(b,i,d=day)=>b===3?(i*5+d)%7===0:(i*3+b*5+d*2)%4===0;
+const free=(b,i,d=day)=>!past(TS[i],d)&&(b===3?[0,1,2].some(x=>!busy(x,i,d)):!busy(b,i,d));
+const drawT=()=>{if(time&&!free(bi,TS.indexOf(time)))time='';
+ timesEl.innerHTML=TS.map((t,i)=>`<button type="button" aria-pressed="${t===time}" ${free(bi,i)?'':'disabled'}>${t}</button>`).join('');drawG()};
+const gridEl=document.getElementById('grid');
+const drawG=()=>{gridEl.innerHTML='<div class="gh"></div>'+BB.slice(0,3).map(([n,s,id])=>`<div class="gh"><img src="https://images.unsplash.com/photo-${id}?w=120&h=120&fit=crop&q=70" alt="">${n}<small>${s}</small></div>`).join('')+
+ TS.map((t,i)=>`<div class="gt">${t}</div>`+[0,1,2].map(b=>past(t)?'<span class="gb">Đã qua</span>':busy(b,i)?'<span class="gb">Có khách</span>':`<button type="button" data-b="${b}" data-t="${t}" aria-pressed="${bi===b&&time===t}" aria-label="${t} với thợ ${BB[b][0]}">Trống</button>`).join('')).join('')};
+const pressBB=()=>bbx.querySelectorAll('.bb').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===bi));
+const pressDay=()=>daysEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===day));
 drawT();
-bbx.onclick=e=>{const b=e.target.closest('.bb');if(!b)return;bi=+b.dataset.i;bbx.querySelectorAll('.bb').forEach(x=>x.setAttribute('aria-pressed',x===b));drawT()};
-daysEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;daysEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawT()};
-timesEl.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;time=b.textContent;timesEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+bbx.onclick=e=>{const b=e.target.closest('.bb');if(!b)return;bi=+b.dataset.i;pressBB();drawT()};
+daysEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;pressDay();drawT()};
+timesEl.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;time=b.textContent;timesEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawG();openBook()};
+gridEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;bi=+b.dataset.b;time=b.dataset.t;pressBB();drawT();openBook()};
+const setMode=m=>{mode=m;document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));
+ document.getElementById('byBarber').hidden=m==='bang';document.getElementById('byTime').hidden=m==='bang';document.getElementById('byGrid').hidden=m!=='bang';
+ if(m==='bang'&&bi===3&&time){const i=TS.indexOf(time);bi=[0,1,2].find(x=>!busy(x,i))??3;pressBB()}drawT()};
+document.getElementById('mode').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
+
+// màu nhuộm: hiện khi tick Nhuộm thời trang
+const CL=[['Nâu khói','#6b5546'],['Xám khói','#8a8d91'],['Nâu tây','#8b5a2b'],['Đỏ rượu','#6e1f2a'],['Xanh đen','#1f2f4a'],['Bạch kim','#e6e1d3']];
+const colEl=document.getElementById('colors');
+const drawC=()=>{colEl.innerHTML=CL.map(([n,h])=>`<button type="button" aria-pressed="${n===color}" data-c="${n}"><i style="background:${h}"></i>${n}</button>`).join('');
+ document.getElementById('colorRow').hidden=!svc.querySelector('input[value="4"]').checked};
+colEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;color=color===b.dataset.c?'':b.dataset.c;drawC()};
+svc.addEventListener('change',drawC);drawC();
+const setStyle=i=>{sBox.querySelectorAll('.st').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===i));style=i>=0?ST[i][0]:'';
+ document.getElementById('pickStyle').textContent='Kiểu tóc: '+(style||'chưa chọn (thợ tư vấn tại tiệm)')};
+const setSvc=ids=>{svc.querySelectorAll('input').forEach(x=>x.checked=ids.includes(+x.value));sum();drawC()};
+const dmy=d=>`${d.getDate()}/${d.getMonth()+1}`;
+const dayDate=d=>{const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()+d);return x};
+const dayName=d=>d===0?'hôm nay':d===1?'ngày mai':(DW[dayDate(d).getDay()]==='CN'?'Chủ nhật':'Thứ '+(dayDate(d).getDay()+1))+' '+dmy(dayDate(d));
+
+// nhắn nhanh: đọc giờ, ngày, thợ, dịch vụ, kiểu, màu từ câu nhắn
+const msgs=document.getElementById('msgs'),sayEl=document.getElementById('say');
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const say=(t,who)=>{msgs.insertAdjacentHTML('beforeend',`<p class="m ${who}">${t}</p>`);msgs.scrollTop=msgs.scrollHeight};
+const bo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase();
+function hieu(raw){
+ let n=' '+bo(raw)+' ';const r={};
+ const ph=n.replace(/[ .]/g,'').match(/0\d{9}/);if(ph)r.sdt=ph[0];
+ // ngày
+ const dm=n.match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
+ if(dm){n=n.replace(dm[0],' ');const t=new Date();t.setHours(0,0,0,0);const x=new Date(t.getFullYear(),dm[2]-1,+dm[1]);if(x<t)x.setFullYear(x.getFullYear()+1);r.day=Math.round((x-t)/864e5)}
+ else if(/\b(ngay kia|mot)\b/.test(n))r.day=2;
+ else if(/\b(ngay mai|mai)\b/.test(n))r.day=1;
+ else{const w=n.match(/\b(chu nhat|cn|thu\s*(2|3|4|5|6|7|hai|ba|tu|nam|sau|bay)|t([2-7]))\b/);
+  if(w){const k={hai:2,ba:3,tu:4,nam:5,sau:6,bay:7};const v=w[1].startsWith('c')?0:(+(w[2]||w[3])||k[w[2]])-1;r.day=(v-new Date().getDay()+7)%7}
+  else if(/\b(hom nay|nay)\b/.test(n))r.day=0}
+ // giờ
+ n=n.replace(/\b(thu\s*[2-7]|t[2-7])\b/,' ');
+ const tm=n.match(/\b(\d{1,2})\s*(?:h|g|gio|:)\s*(\d{1,2})?(\s*ruoi)?|\b(\d{1,2})(\s+ruoi)?(?=\s+(?:ruoi|sang|trua|chieu|toi)\b|\s+ruoi\b)/);
+ if(tm){let h=+(tm[1]||tm[4]),m=tm[2]?+tm[2]:new RegExp('\\b'+h+'\\s*(h|g|gio)?\\s*ruoi\\b').test(n)?30:0;
+  if(/\b(chieu|toi)\b/.test(n)&&h<12)h+=12;else if(/\btrua\b/.test(n)&&h<11)h+=12;else if(h<8)h+=12;
+  if(h<24&&m<60)r.gio=h*60+m}
+ // thợ
+ if(/\bbao\b/.test(n))r.bi=0;else if(/\blinh\b/.test(n))r.bi=1;else if(/\bvy\b/.test(n))r.bi=2;else if(/bat ky|ai cung|tho nao/.test(n))r.bi=3;
+ // dịch vụ, kiểu, màu
+ const sv=[];if(/\bcat\b/.test(n))sv.push(0);if(/\bcao\b/.test(n))sv.push(1);if(/\brau\b/.test(n))sv.push(2);if(/\buon\b/.test(n))sv.push(3);if(/\bnhuom\b|\bmau\b/.test(n))sv.push(4);if(/ray tai/.test(n))sv.push(5);
+ if(/fade/.test(n))r.kieu=/rau/.test(n)?4:0;else if(/undercut/.test(n))r.kieu=1;else if(/side ?part|re ngoi/.test(n))r.kieu=2;
+ if(r.kieu!==undefined&&!sv.includes(0))sv.unshift(0);
+ const c=CL.findIndex(([x])=>n.includes(' '+bo(x)));if(c>=0){r.mau=CL[c][0];if(!sv.includes(4))sv.push(4)}
+ if(sv.length)r.sv=sv;return r}
+function dienGiup(){
+ const raw=sayEl.value.trim();if(!raw)return;sayEl.value='';say(esc(raw),'me');
+ const r=hieu(raw),bits=[];
+ if(r.day!==undefined){if(r.day>6){say('Lịch mở trước 7 ngày thôi bạn ơi. Bạn chọn ngày gần hơn giúp mình nhé.','shop');return}day=r.day;pressDay()}
+ if(r.bi!==undefined){bi=r.bi;pressBB()}
+ if(r.sv)setSvc(r.sv);if(r.kieu!==undefined)setStyle(r.kieu);if(r.mau){color=r.mau;drawC()}
+ if(r.sdt)document.getElementById('bPhone').value=r.sdt;
+ let note='';time='';
+ if(r.gio!==undefined){const mins=TS.map(t=>{const[a,b]=t.split(':').map(Number);return a*60+b});
+  let i=mins.findIndex(x=>x>=r.gio);const want=i;
+  while(i>=0&&i<TS.length&&!free(bi,i))i++;
+  if(i<0||i>=TS.length)note=`Sau ${Math.floor(r.gio/60)}:${String(r.gio%60).padStart(2,'0')} ${dayName(day)} ${bi===3?'tiệm':'thợ '+BB[bi][0]} đã kín lịch. Bạn chọn ngày khác hoặc thợ khác giúp mình nhé.`;
+  else{time=TS[i];if(bi===3&&mode==='bang'){bi=[0,1,2].find(x=>!busy(x,i));pressBB()}
+   const hm=`${Math.floor(r.gio/60)}:${String(r.gio%60).padStart(2,'0')}`;
+   if(i!==want)note=`${hm} đã có khách, mình chọn giúp giờ trống gần nhất là <i>${time}</i>.`;
+   else if(mins[i]!==r.gio)note=`Tiệm xếp lịch theo khung 45 phút, gần ${hm} nhất còn trống là <i>${time}</i>.`}}
+ drawT();
+ if(r.day!==undefined||time)bits.push(dayName(day)+(time?' lúc '+time:''));
+ if(r.bi!==undefined)bits.push(bi===3?'thợ rảnh sớm nhất':'thợ '+BB[bi][0]);
+ if(r.sv)bits.push(sum().map(x=>x[0]).join(' + '));
+ if(style&&r.kieu!==undefined)bits.push('kiểu '+style);if(r.mau)bits.push('màu '+r.mau);
+ if(!bits.length){say('Mình chưa hiểu lắm. Bạn có thể nhắn giờ, ngày và dịch vụ, ví dụ: <i>mai 9h cắt tóc với anh Bảo</i>.','shop');return}
+ say(`Mình đã điền giúp: <i>${bits.join(' · ')}</i>. ${note}${time?' <button type="button" class="btn btn-red" data-mo>Đặt lịch giờ này</button>':r.gio===undefined?' Bạn muốn mấy giờ? Nhắn thêm hoặc chọn giờ bên dưới nhé.':''}`,'shop')}
+document.getElementById('sayGo').onclick=dienGiup;
+sayEl.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();dienGiup()}};
+document.getElementById('ex').onclick=e=>{const b=e.target.closest('button');if(b){sayEl.value=b.textContent;dienGiup()}};
+// lịch đã đặt lưu trong trình duyệt (bản mẫu)
+const KEY='salon-toc-lich';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+// form đặt lịch hiện ra khi chọn giờ
+const dlg=document.getElementById('dlg');
+function openBook(){const h=document.getElementById('pickHint');
+ if(!time){h.textContent='Mời bạn chọn một giờ còn trống trước nhé.';h.style.color='var(--brass)';(mode==='bang'?gridEl:timesEl).scrollIntoView({behavior:'smooth',block:'center'});return}
+ let tho=bi;if(tho===3){const i=TS.indexOf(time);tho=[0,1,2].find(x=>!busy(x,i))??0}
+ const sv=sum(),tot=sv.reduce((a,x)=>a+x[3],0),mins=sv.reduce((a,x)=>a+x[2],0);
+ document.getElementById('dSum').innerHTML=`<span>Thời gian</span><b>${time} · ${dayName(day)}</b><span>Thợ</span><b>${BB[tho][0]}${bi===3?' (thợ rảnh lúc này)':''}</b><span>Dịch vụ</span><b>${sv.map(x=>x[0]).join(', ')||'Cắt tóc nam'}${mins?' · khoảng '+mins+' phút':''}</b>${style?`<span>Kiểu tóc</span><b>${style}</b>`:''}${sv.some(x=>x===SV[4])&&color?`<span>Màu nhuộm</span><b>${color}</b>`:''}<span>Tạm tính</span><b class="tot">${vnd(tot||SV[0][3])}</b>`;
+ document.getElementById('dFields').hidden=false;const o=document.getElementById('bookOk');o.style.display='none';
+ document.getElementById('dlgT').textContent='Xác nhận đặt lịch';
+ if(!dlg.open)dlg.showModal();const n=document.getElementById('bName');(n.value?document.getElementById('bPhone'):n).focus()}
+document.getElementById('openBook').onclick=openBook;
+document.getElementById('dlgX').onclick=()=>dlg.close();
+document.getElementById('dlgBack').onclick=()=>{dlg.close();(mode==='bang'?gridEl:timesEl).scrollIntoView({behavior:'smooth',block:'center'})};
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('a[href^="#"]'))dlg.close()});
+msgs.addEventListener('click',e=>{if(e.target.closest('[data-mo]'))openBook()});
 document.getElementById('bookForm').onsubmit=e=>{e.preventDefault();const o=document.getElementById('bookOk');o.style.display='block';
- if(!time){o.textContent='Mời bạn chọn một giờ còn trống.';return}
- const d=new Date();d.setDate(d.getDate()+day);const s=sum().map(x=>x[0]).join(', ')||'Cắt tóc nam';
- o.textContent=`Đã giữ chỗ ${time} ngày ${d.getDate()}/${d.getMonth()+1} với thợ ${BB[bi][0]==='Bất kỳ'?'rảnh sớm nhất':BB[bi][0]}: ${s}${style?' · kiểu '+style:''}. Mã: PC${Math.floor(1000+Math.random()*9000)}. (Bản mẫu, chưa gửi đi đâu)`};
+ if(!time){dlg.close();openBook();return}
+ let tho=bi;if(tho===3){const i=TS.indexOf(time);tho=[0,1,2].find(x=>!busy(x,i))??0}
+ const d=dayDate(day),ids=[...svc.querySelectorAll(':checked')].map(x=>+x.value),s=ids.map(i=>SV[i][0]).join(', ')||'Cắt tóc nam';
+ const sdt=document.getElementById('bPhone').value.replace(/\D/g,''),ma='PC'+Math.floor(1000+Math.random()*9000);
+ const rec={ma,ngay:ymd(d),gio:time,tho,dv:ids.length?ids:[0],kieu:style,mau:ids.includes(4)?color:'',sdt,ten:document.getElementById('bName').value.trim(),ghi:document.getElementById('bNote').value.trim()};
+ const all=load();all.push(rec);save(all);
+ document.getElementById('dFields').hidden=true;document.getElementById('dlgT').textContent='Đã giữ chỗ cho bạn';
+ o.innerHTML=`Đã giữ chỗ <b>${time}</b> ${dayName(day)} với thợ ${BB[tho][0]}: ${s}${style?' · kiểu '+style:''}${rec.mau?' · màu '+rec.mau:''}. Mã: <b>${ma}</b>. (Bản mẫu, chưa gửi đi đâu)
+  <div style="margin-top:12px;color:var(--cream)">Nhắc bạn cắt lại sau:</div>
+  <div class="nhac" id="nhac">${[3,4,6].map(w=>`<button type="button" data-w="${w}" aria-pressed="false">${w} tuần</button>`).join('')}</div>
+  <div id="nhacOk" style="margin-top:8px;color:var(--mute);font-size:.88rem"></div>
+  <button type="button" class="btn btn-red" style="width:100%;margin-top:16px" id="dlgDone">Xong</button>`;
+ document.getElementById('dlgDone').onclick=()=>dlg.close();
+ document.getElementById('nhac').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
+  const n=dayDate(day);n.setDate(n.getDate()+7*b.dataset.w);rec.nhac=ymd(n);
+  const a=load();const k=a.findIndex(x=>x.ma===ma);if(k>=0){a[k].nhac=rec.nhac;save(a)}
+  document.querySelectorAll('#nhac button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('nhacOk').innerHTML=`Đã hẹn nhắc ngày <b style="color:var(--brass)">${dmy(n)}</b>. Bạn xem lại ở mục <a href="#lich-cua-toi">Lịch của tôi</a>. Khi làm web thật, tiệm có thể nối thêm tin nhắn Zalo hoặc SMS để nhắc.`};
+ if(sdt)document.getElementById('hPhone').value=sdt};
+
+// lịch của tôi: lịch đặt trên máy này, chưa có thì hiện vài lần làm minh họa theo số điện thoại
+const hOut=document.getElementById('hOut');
+function demoHist(p){let x=[...p].reduce((a,c,i)=>(a*31+ +c*(i+11))%9973,17);const rnd=()=>(x=(x*73+41)%9973)/9973;
+ const out=[],t=dayDate(0);let back=8+Math.floor(rnd()*20);
+ for(let k=0;k<3;k++){const d=new Date(t);d.setDate(d.getDate()-back);const tho=Math.floor(rnd()*3),nh=rnd()<.5;
+  out.push({ma:'PC'+(1000+Math.floor(rnd()*9000)),ngay:ymd(d),gio:TS[Math.floor(rnd()*12)],tho,dv:nh?[0,4]:rnd()<.5?[0,1]:[0],kieu:ST[Math.floor(rnd()*4)][0],mau:nh?CL[Math.floor(rnd()*3)][0]:'',sdt:p});
+  back+=26+Math.floor(rnd()*14)}
+ return out}
+function showHist(){const p=document.getElementById('hPhone').value.replace(/\D/g,'');
+ if(p.length<9){hOut.innerHTML='<p class="demo-note">Mời bạn nhập đủ số điện thoại.</p>';return}
+ let list=load().filter(x=>x.sdt===p);const demo=!list.length;if(demo)list=demoHist(p);
+ list.sort((a,b)=>(b.ngay+b.gio.padStart(5,'0')).localeCompare(a.ngay+a.gio.padStart(5,'0')));
+ const today=dayDate(0),done=list.filter(x=>pd(x.ngay)<today),up=list.filter(x=>pd(x.ngay)>=today);
+ const last=done[0],nr=list.find(x=>x.nhac);
+ let next=nr?pd(nr.nhac):null;if(!next&&last){next=pd(last.ngay);next.setDate(next.getDate()+28)}
+ const from=last?pd(last.ngay):today,left=next?Math.round((next-today)/864e5):null;
+ const pct=next?Math.max(4,Math.min(100,Math.round((today-from)/(next-from)*100))):0;
+ const card=next?`<div class="next"><div style="color:var(--mute);font-size:.9rem">Lần cắt tiếp theo${nr?' (bạn đã hẹn nhắc)':' (gợi ý 4 tuần một lần)'}</div>
+   <div class="big">${left>0?'Còn '+left+' ngày':left===0?'Hôm nay':'Đã đến lúc'}</div>
+   <div style="color:#d9cfbb">Ngày ${dmy(next)}${last?' · lần trước '+dmy(from)+' với thợ '+BB[last.tho][0]:''}</div>
+   <div class="meter"><i style="width:${pct}%"></i></div>
+   ${last&&last.mau?`<p class="demo-note">Màu nhuộm lần trước: <b style="color:var(--cream)">${last.mau}</b>. Đặt lại là tiệm pha đúng màu này.</p>`:''}</div>`:'<div class="next"><div class="big">Chưa có lần cắt</div><p class="demo-note">Lịch bạn vừa đặt sẽ hiện ở đây.</p></div>';
+ const row=(x,isUp)=>{const id=BB[x.tho][2],cl=CL.find(c=>c[0]===x.mau);
+  return `<li class="vis${isUp?' up':''}">${id?`<img src="https://images.unsplash.com/photo-${id}?w=120&h=120&fit=crop&q=70" alt="">`:'<span class="av">?</span>'}
+   <div><b>${dmy(pd(x.ngay))} · ${x.gio}</b>${isUp?'<span class="tag">Sắp tới</span>':''}<small>Thợ ${BB[x.tho][0]} · ${x.dv.map(i=>SV[i][0]).join(' + ')}${x.kieu?' · '+x.kieu:''}</small>
+   ${cl?`<span class="chip"><i style="background:${cl[1]}"></i>Màu ${cl[0]}</span>`:''}</div>
+   <button class="btn" type="button" data-lai="${x.ma}">Đặt lại như lần này</button></li>`};
+ hOut.innerHTML=`<div class="mine-g">${card}<div><ul class="visits">${up.map(x=>row(x,1)).join('')}${done.map(x=>row(x,0)).join('')}</ul>
+  ${demo?'<p class="demo-note">Số này chưa đặt lịch trên máy bạn, đây là vài lần làm minh họa. Bạn có thể đặt thử một lịch ở trên rồi xem lại.</p>':''}</div></div>`;
+ hOut.onclick=e=>{const b=e.target.closest('[data-lai]');if(!b)return;const x=list.find(y=>y.ma===b.dataset.lai);
+  setSvc(x.dv);setStyle(ST.findIndex(s=>s[0]===x.kieu));color=x.mau||'';drawC();bi=x.tho;pressBB();time='';drawT();
+  document.getElementById('bPhone').value=p;if(x.ten)document.getElementById('bName').value=x.ten;
+  say(`Mình đã điền như lần ${dmy(pd(x.ngay))}: <i>thợ ${BB[x.tho][0]} · ${x.dv.map(i=>SV[i][0]).join(' + ')}${x.mau?' · màu '+x.mau:''}</i>. Bạn chọn ngày và giờ trống, form đặt lịch sẽ hiện ra.`,'shop');
+  document.getElementById('dat-lich').scrollIntoView({behavior:'smooth'})}}
+document.getElementById('hGo').onclick=showHist;
+document.getElementById('hPhone').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();showHist()}};
 
 // tra điểm thành viên: điểm sinh từ số điện thoại để mỗi số ra một kết quả cố định
 document.getElementById('mGo').onclick=()=>{const p=document.getElementById('mPhone').value.replace(/\D/g,'');
@@ -301,6 +561,6 @@ const burger=document.querySelector('.burger'),menu=document.querySelector('.men
 burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
 menu.onclick=e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}};
 </script>
-<script src="../assets/chan-trang.js?v=8d2bfb84" defer></script>
+<script src="../assets/chan-trang.js?v=fccf9f16" defer></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/kieu-app.css?v=8c1fe58d">
+<link rel="stylesheet" href="../assets/kieu-app.css?v=402f8daa">
 <style>
 :root{--ac:#b8325a;--ac2:#f7d6df;--bg:#fbf8f3;--card:#fff;--ink:#2b2622;--mut:#7f766c;--dark:#2f3d33;--soft:#f2ece3;--fd:'Lora',serif;--r:24px}
 .ka-sl h2 em{color:var(--ac2)}
@@ -59,7 +59,7 @@
 .trust b{display:block;color:var(--ink);font-size:.95rem;margin-bottom:2px}
 @media (max-width:899px){.remind{grid-template-columns:1fr;padding:22px}.remind h2{font-size:1.6rem}.blog{grid-template-columns:1fr}.trust{grid-template-columns:1fr 1fr}}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css?v=8d2bfb84">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=fccf9f16">
 </head>
 <body>
 <div class="ka-strip">Giao nội thành trong <b>2 giờ</b> · Gửi ảnh hoa thật trước khi giao · Tặng thiệp viết tay</div>
@@ -165,7 +165,7 @@ window.APP={
  sheetNote:(p,root)=>{const v=root.querySelector('[data-thiep]').value.trim();return v?`Thiệp: “${v.length>40?v.slice(0,40)+'…':v}”`:''}
 };
 </script>
-<script src="../assets/kieu-app.js?v=8c1fe58d"></script>
+<script src="../assets/kieu-app.js?v=402f8daa"></script>
 <script>
 // nhắc ngày đặc biệt: lưu trong máy, đếm số ngày tới lần kế tiếp (theo ngày, tháng)
 (()=>{const K='ka-hoa-tuoi-nhac',f=document.getElementById('rf'),ul=document.getElementById('rl');
@@ -180,6 +180,6 @@ window.APP={
  ul.onclick=e=>{const x=e.target.closest('[data-x]');if(x){L.splice(+x.dataset.x,1);save();paint()}};
  paint();})();
 </script>
-<script src="../assets/chan-trang.js?v=8d2bfb84" defer></script>
+<script src="../assets/chan-trang.js?v=fccf9f16" defer></script>
 </body>
 </html>

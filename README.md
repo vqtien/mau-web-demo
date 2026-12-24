@@ -15,7 +15,7 @@ Bộ 28 mẫu website tĩnh (24 ngành; thời trang, mỹ phẩm, cà phê, nh�
 | `tieng-anh/` | Trung tâm tiếng Anh | Kiểm tra trình độ 5 câu gợi ý lớp, lịch khai giảng lọc theo khóa, giữ chỗ, đăng ký học thử |
 | `homestay/` | Homestay | Lịch phòng trống, tính số đêm + phụ thu cuối tuần, lọc phòng theo số khách, giữ phòng |
 | `nha-khoa/` | Nha khoa | Bảng giá theo nhóm, tính trả góp theo tháng, kéo so sánh trước – sau, đặt lịch tư vấn |
-| `salon-toc/` | Salon tóc / Barber | Chọn kiểu tóc, tick dịch vụ cộng tiền, chọn thợ + giờ trống 7 ngày, tra điểm thành viên |
+| `salon-toc/` | Salon tóc / Barber | Nhắn nhanh để đặt (gõ "mai 9h cắt + nhuộm với Linh" là tự điền ngày, giờ trống gần nhất, thợ, dịch vụ, kiểu, màu), chọn thợ trước hoặc bảng giờ trống tất cả thợ, chọn màu nhuộm, nhắc cắt lại sau 3/4/6 tuần, Lịch của tôi (lần trước, màu đã dùng, đặt lại 1 chạm; lưu localStorage `salon-toc-lich`), tra điểm thành viên |
 | `gym/` | Phòng gym / Yoga | Lịch lớp theo tuần lọc theo môn, giữ chỗ, gói tháng/quý/năm, tính BMI |
 | `tiem-banh/` | Tiệm bánh | Đặt bánh kem (mẫu, cỡ, cốt, chữ xem trước trên ảnh), bánh hằng ngày, giỏ hàng, phí giao |
 | `dien-thoai/` | Điện thoại, phụ kiện | 6 danh mục (điện thoại, máy tính bảng, laptop, đồng hồ, tai nghe, phụ kiện), flash sale đếm ngược, mua kèm giảm 10%, giỏ hàng, thu cũ đổi mới, so sánh 3 máy, trả góp, tra bảo hành IMEI, hệ thống cửa hàng |
@@ -25,15 +25,17 @@ Bộ 28 mẫu website tĩnh (24 ngành; thời trang, mỹ phẩm, cà phê, nh�
 | `cong-ty/` | Web giới thiệu công ty (vận tải) | Tuyến chạy mỗi ngày, tính cước ghép xe / nguyên xe, năng lực; dịch vụ, dự án, tin tức có trang chi tiết; tuyển dụng, form báo giá |
 | `bat-dong-san/` | Bất động sản | Lọc mua / thuê, khu vực, giá, phòng ngủ, sắp xếp; khu vực nổi bật; tính khoản vay; đặt lịch xem nhà; ký gửi |
 | `thoi-trang-app/` | Thời trang kiểu ứng dụng | Banner tự đổi, flash sale, chọn màu / size trên tấm trượt lên, bảng size, phối nguyên set giảm 10%, thẻ thành viên, thanh tab dưới |
-| `ca-phe-app/` | Cà phê kiểu ứng dụng | Chọn 1 trong 3 cửa hàng (mở / đóng theo giờ), đến lấy hoặc giao, nóng / đá, sữa, độ ngọt, món quen đặt lại 1 chạm, thẻ tích ly |
+| `ca-phe-app/` | Cà phê kiểu ứng dụng | Chọn 1 trong 3 cửa hàng (mở / đóng theo giờ), đến lấy hoặc giao, nóng / đá, sữa, độ ngọt, món quen đặt lại 1 chạm, thẻ tích ly; gọi món tại bàn (`?ban=03`), tem ly, QR chuyển khoản |
 | `my-pham-tap-chi/` | Mỹ phẩm kiểu tạp chí | Bìa chuyên đề, tự xếp quy trình sáng / tối theo loại da, từ điển thành phần, kệ biên tập, bài viết chi tiết, túi hàng |
 | `nha-hang-sang-trong/` | Nhà hàng tối sang trọng | Thực đơn nếm thử 7 món + kèm vang theo số khách, gọi món đổi ảnh lớn, chọn khu ngồi, giờ trống, đặt bàn ra mã |
-| `tra-sua/` | Trà sữa, đồ uống | Size, đường, đá, tối đa 3 topping, quay chọn món, giờ mở cửa thật, đến lấy chọn giờ, thẻ 8 ly tặng 1 |
+| `tra-sua/` | Trà sữa, đồ uống | Size, đường, đá, tối đa 3 topping, quay chọn món, giờ mở cửa thật, đến lấy chọn giờ, thẻ 8 ly tặng 1; gọi món tại bàn (`?ban=05`), tem dán từng ly, QR chuyển khoản, dải "Hôm nay ở Lúm" (số minh họa) |
 | `giay-dep/` | Giày dép, túi xách | Đo chân ra size EU (nhớ size), chọn màu đổi ảnh, size hết hàng, flash sale, mua theo nhu cầu, thử tại cửa hàng |
 | `hoa-tuoi/` | Hoa tươi, quà tặng | Cỡ, giấy gói, quà kèm, viết thiệp xem trước, ngày + khung giờ giao, giấu tên người gửi, nhắc ngày kỷ niệm, bài Góc hoa |
 | `noi-that/` | Nội thất, gia dụng | Mua theo phòng, đổi chất liệu / màu vải, đặt thử vào phòng (sơ đồ, lối đi), trả góp 0% |
 
-Các mẫu `*-app`, `tra-sua`, `giay-dep`, `hoa-tuoi`, `noi-that` dùng chung bộ khung kiểu ứng dụng `assets/kieu-app.css` + `assets/kieu-app.js`: mỗi trang chỉ khai báo `window.APP` (màu, danh mục, sản phẩm, tùy chọn, thẻ thành viên) và gắn chỗ `data-ka="banner|dm|flash|hang|luoi|tk"`; phần riêng của ngành viết thêm trong trang qua các móc `sheetExtra / sheetReady / sheetCheck / sheetNote / gioReady`. Trên máy tính, tấm sản phẩm hiện giữa màn hình và giỏ hàng trượt bên phải; trên điện thoại là tấm trượt từ dưới lên và có thanh tab dưới.
+Các mẫu `*-app`, `tra-sua`, `giay-dep`, `hoa-tuoi`, `noi-that` dùng chung bộ khung kiểu ứng dụng `assets/kieu-app.css` + `assets/kieu-app.js`: mỗi trang chỉ khai báo `window.APP` (màu, danh mục, sản phẩm, tùy chọn, thẻ thành viên) và gắn chỗ `data-ka="banner|dm|flash|hang|luoi|tk"`; phần riêng của ngành viết thêm trong trang qua các móc `sheetExtra / sheetReady / sheetCheck / sheetNote / gioReady`. Quán đồ uống bật thêm: `taiBan` (link `?ban=05` = gọi món tại bàn, không phí giao, không cần số điện thoại; ô `data-ka="taiban" data-ban="05,12"` dựng khối thử), `temLy` + `temTen` (tem dán từng ly trong giỏ và sau khi đặt), `qrPay: {nh, stk, chu}` (chọn chuyển khoản QR / tiền mặt; mã QR chỉ minh họa, `KA.qr(chữ)`). Trên máy tính, tấm sản phẩm hiện giữa màn hình và giỏ hàng trượt bên phải; trên điện thoại là tấm trượt từ dưới lên và có thanh tab dưới.
+
+Hướng dẫn dùng web: `assets/huong-dan.js` (`window.HD[thư-mục-mẫu]`) ghi các chức năng của từng mẫu, mỗi mục gồm tên, link thử ngay, giới thiệu, các bước, mẹo. `chan-trang.js` tự tải tệp này và thêm hàng "Hướng dẫn dùng web" ở chân trang (trước dòng ©); mỗi nút mở `trang.html?p=hd-<mã>`, do `trang-con.js` dựng thành trang hướng dẫn. Thêm chức năng mới cho mẫu thì mời bạn thêm mục hướng dẫn ở đây rồi chạy `cap-nhat-phien-ban.sh`.
 
 `index.html` ở gốc là trang tổng hợp, xem trước từng mẫu trong khung điện thoại.
 

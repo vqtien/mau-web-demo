@@ -3,7 +3,7 @@
 # (máy chủ cho trình duyệt giữ tệp .js/.css 30 ngày). Chạy lại mỗi khi sửa các tệp này.
 cd "$(dirname "$0")"
 h() { cat "$@" | md5 | cut -c1-8; }
-CT=$(h assets/chan-trang.js assets/chan-trang.css assets/bao-gia.js)
+CT=$(h assets/chan-trang.js assets/chan-trang.css assets/bao-gia.js assets/huong-dan.js)
 TC=$(h assets/trang-con.js assets/trang-con.css)
 KA=$(h assets/kieu-app.js assets/kieu-app.css)
 for f in */*.html; do

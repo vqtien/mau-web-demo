@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/kieu-app.css?v=8c1fe58d">
+<link rel="stylesheet" href="../assets/kieu-app.css?v=402f8daa">
 <style>
 :root{--ac:#e8508a;--ac2:#ffd3e4;--bg:#fbf5f8;--card:#fff;--ink:#1d1620;--mut:#857784;--dark:#1d1620;--soft:#f8e7ef;--fd:'Be Vietnam Pro',sans-serif}
 .ka-logo b{color:var(--ac)}
@@ -43,7 +43,7 @@
 .pros svg{width:30px;height:30px;color:var(--ac);flex:none}
 @media (max-width:899px){.look{grid-template-columns:1fr}.look-im{min-height:440px}.pros{grid-template-columns:1fr 1fr}.pros div{flex-direction:column;align-items:flex-start;gap:6px}}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css?v=8d2bfb84">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=fccf9f16">
 </head>
 <body>
 <div class="ka-strip">Miễn phí giao từ <b>499K</b> · Đổi size trong 7 ngày · Thành viên mới giảm <b>15%</b></div>
@@ -140,7 +140,7 @@ window.APP={
  ]
 };
 </script>
-<script src="../assets/kieu-app.js?v=8c1fe58d"></script>
+<script src="../assets/kieu-app.js?v=402f8daa"></script>
 <script>
 // phối nguyên set: chọn món, giá set giảm 10%, thêm cả set vào giỏ
 const SET=['ao-khoac-da','quan-ong-rong','tui-xach-cam'];
@@ -154,6 +154,6 @@ setEl.addEventListener('change',paintSet);paintSet();
 document.getElementById('set-add').onclick=()=>{const ids=[...setEl.querySelectorAll('input:checked')].map(i=>i.value);if(!ids.length)return KA.toast('Mời bạn chọn ít nhất 1 món');
  ids.forEach(id=>KA.them(id,ids.length>1?'Size M · giá set -10%':'Size M',1,ids.length>1?r1k(KA.sp[id].gia*.9):KA.sp[id].gia));KA.gio()};
 </script>
-<script src="../assets/chan-trang.js?v=8d2bfb84" defer></script>
+<script src="../assets/chan-trang.js?v=fccf9f16" defer></script>
 </body>
 </html>

@@ -9,6 +9,25 @@
     shopee: '<path fill="currentColor" d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 12.3c-.6-.5-1.3-.7-2-.7-1 0-1.7.5-1.7 1.2 0 1.6 3.6.9 3.6 2.7 0 .8-.8 1.4-1.9 1.4-.8 0-1.6-.3-2.2-.8" fill="none" stroke="#111" stroke-width="1.3" stroke-linecap="round"/>'
   };
   const ME = document.currentScript;
+  // hướng dẫn dùng các chức năng của mẫu (assets/huong-dan.js, cùng mã phiên bản): hàng "Hướng dẫn dùng web" ở chân trang
+  // mở thẳng tệp trên máy (file://): trình duyệt chặn trang con đọc trang chủ, nên chính sách, hướng dẫn mở bằng hộp nổi
+  const FILE = location.protocol === 'file:';
+  const MAU_HD = (location.pathname.match(/([^/]+)\/(?:[^/]*\.html)?$/) || [])[1] || '';
+  window.HD_P = window.HD ? Promise.resolve() : new Promise(r => {
+    if (!ME || !ME.src) return r();
+    const u = new URL(ME.src), s = document.createElement('script');
+    s.src = new URL('huong-dan.js' + u.search, u).href;
+    s.onload = s.onerror = r;
+    document.head.appendChild(s);
+  });
+  window.HD_P.then(() => {
+    const L = (window.HD || {})[MAU_HD], cp = document.querySelector('footer .ft-copy');
+    if (!L || !cp || document.querySelector('.ft-hd')) return;
+    const row = document.createElement('div');
+    row.className = cp.className.replace('ft-copy', 'ft-hd');
+    row.innerHTML = `<b>Hướng dẫn dùng web</b><span>${L.map(([k, t]) => `<a href="${FILE ? '#' : 'trang.html?p=hd-' + k}" data-hd="${k}">${t}</a>`).join('')}</span>`;
+    cp.before(row);
+  });
   // thanh công cụ mẫu (ẩn khi mẫu đang nằm trong khung xem trước hoặc khung thiết bị)
   if (window.self === window.top) {
     // thư mục mẫu (tiem-banh, my-pham…) cho nút Báo giá mẫu này; form mở bằng assets/bao-gia.js (cùng mã phiên bản)
@@ -102,23 +121,31 @@
   };
   window.CT_TEXT = T;
   // link Giới thiệu, Tuyển dụng, Chính sách… mở trang riêng (trang.html trong thư mục mẫu); riêng mạng xã hội vẫn mở hộp thông báo
-  document.querySelectorAll('a[data-cs]').forEach(a => { if (a.dataset.cs !== 'mxh') a.setAttribute('href', 'trang.html?p=' + a.dataset.cs); });
+  document.querySelectorAll('a[data-cs]').forEach(a => { if (a.dataset.cs !== 'mxh' && !FILE) a.setAttribute('href', 'trang.html?p=' + a.dataset.cs); });
   let dlg;
-  function show(k) {
-    const [t, list] = T[k] || ['Thông tin', []];
+  function show(k, H) {
+    const [t, list] = H ? [H[1], H[4]] : T[k] || ['Thông tin', []];
     if (!dlg) {
       dlg = document.createElement('dialog');
       dlg.className = 'cs';
       document.body.appendChild(dlg);
-      dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+      dlg.addEventListener('click', e => {
+        const th = e.target.closest('[data-thu]');
+        if (th) { dlg.close(); const l = th.dataset.thu; if (l[0] === '#') { history.replaceState(null, '', l); document.getElementById(l.slice(1))?.scrollIntoView({ behavior: 'smooth' }); } else if (l === './') scrollTo(0, 0); else location.href = l; return; }
+        if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
+      });
     }
     const ac = document.querySelector('.ft')?.style.getPropertyValue('--ft-ac');
     dlg.style.setProperty('--ft-ac', ac || '#e5e5e5');
-    dlg.innerHTML = `<div class="cs-in"><h3>${t}</h3><ul>${list.map(x => `<li>${x}</li>`).join('')}</ul><small>Nội dung minh họa. Khi làm website thật, MITSOFT điền theo thông tin của cửa hàng bạn.</small><button type="button" data-close>Đã hiểu</button></div>`;
+    dlg.innerHTML = H
+      ? `<div class="cs-in"><small style="margin:0 0 4px;font-weight:700;letter-spacing:.08em">HƯỚNG DẪN DÙNG WEB</small><h3>${t}</h3><p style="margin:0 0 10px;color:#555">${H[3]}</p><ol>${list.map(x => `<li>${x}</li>`).join('')}</ol>${H[5] ? `<p style="margin:0 0 14px;font-size:.92rem"><b>Mẹo nhỏ:</b> ${H[5]}</p>` : ''}<button type="button" data-thu="${H[2]}">Thử ngay</button> <button type="button" data-close style="background:#eee">Đóng</button></div>`
+      : `<div class="cs-in"><h3>${t}</h3><ul>${list.map(x => `<li>${x}</li>`).join('')}</ul><small>Nội dung minh họa. Khi làm website thật, MITSOFT điền theo thông tin của cửa hàng bạn.</small><button type="button" data-close>Đã hiểu</button></div>`;
     dlg.showModal();
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-cs]');
-    if (a && (a.dataset.cs === 'mxh' || a.tagName !== 'A')) { e.preventDefault(); show(a.dataset.cs); }
+    if (a && (a.dataset.cs === 'mxh' || a.tagName !== 'A' || FILE)) { e.preventDefault(); show(a.dataset.cs); }
+    const h = FILE && e.target.closest('[data-hd]');
+    if (h) { e.preventDefault(); show('', ((window.HD || {})[MAU_HD] || []).find(x => x[0] === h.dataset.hd)); }
   });
 })();

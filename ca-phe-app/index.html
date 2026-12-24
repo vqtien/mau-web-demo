@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/kieu-app.css?v=8c1fe58d">
+<link rel="stylesheet" href="../assets/kieu-app.css?v=402f8daa">
 <style>
 :root{--ac:#1f6f50;--ac2:#f4d8a8;--bg:#f7f1e8;--card:#fffdf8;--ink:#1f1a14;--mut:#7a7064;--dark:#173a2c;--soft:#ece3d4;--fd:'Be Vietnam Pro',sans-serif;--r:24px}
 .ka-logo span{font-weight:900}
@@ -52,7 +52,7 @@
 .meter i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--ac);border-radius:6px}
 @media (max-width:899px){.hi{grid-template-columns:1fr}.bean{grid-template-columns:1fr}.store-pill{display:none}}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css?v=8d2bfb84">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=fccf9f16">
 </head>
 <body>
 <div class="ka-strip">Đặt trước, đến lấy <b>không cần chờ</b> · Mỗi ly 1 điểm · 10 điểm đổi 1 ly</div>
@@ -84,6 +84,7 @@
       <div><small>PHA TRỘN</small><h3>Góc Sáng Blend 70/30</h3><p>70% Robusta, 30% Arabica. Cân bằng, hợp pha phin và máy.</p><div class="meter"><span>Độ đậm</span><i style="--w:75%"></i><span>Độ chua</span><i style="--w:35%"></i><span>Hương thơm</span><i style="--w:70%"></i></div></div>
     </div>
   </section>
+  <section class="ka-sec ka-in" id="tai-ban" data-ka="taiban" data-ban="03,08" data-tieu="Ngồi lại quán? Quét mã trên bàn để gọi"></section>
   <section class="ka-sec ka-in" id="tai-khoan" data-ka="tk" data-tieu="Tích điểm Góc Sáng" data-phu="Mỗi ly 1 dấu, đủ 10 dấu đổi 1 ly bất kỳ. Đơn bạn đặt hiện ở đây để đặt lại 1 chạm."></section>
 </main>
 
@@ -105,7 +106,7 @@
 const STORES=[['q1','Góc Sáng Lê Thánh Tôn','15 Lê Thánh Tôn, Q.1',6.5,22,'1,2 km'],['q3','Góc Sáng Võ Văn Tần','88 Võ Văn Tần, Q.3',6.5,22,'2,4 km'],['bt','Góc Sáng Thảo Điền','5 Xuân Thủy, Thảo Điền',7,23,'5,8 km']];
 const CF=(sua=true)=>[{ten:'Cỡ ly',kieu:'chip',ds:[['Nhỏ'],['Vừa',5000],['Lớn',10000]]},{ten:'Nhiệt độ',kieu:'chip',mac:1,ds:[['Nóng'],['Đá']]},...(sua?[{ten:'Sữa',kieu:'chip',ds:[['Sữa đặc'],['Sữa tươi'],['Yến mạch',10000]]}]:[]),{ten:'Độ ngọt',kieu:'chip',mac:1,ds:[['Ít'],['Vừa'],['Nhiều']]},{ten:'Thêm',kieu:'them',ghi:'tùy chọn',ds:[['Thêm 1 shot',10000],['Kem muối',8000]]}];
 window.APP={
- khoa:'ca-phe-app', maDon:'GS', nutThem:'Thêm vào đơn', tenGio:'Đơn của bạn', nutLai:'Đặt lại',
+ khoa:'ca-phe-app', maDon:'GS', taiBan:true, temLy:true, temTen:'GÓC SÁNG', qrPay:{nh:'Ngân hàng mẫu',stk:'0000 8899 2026',chu:'GOC SANG COFFEE (MẪU)'}, nutThem:'Thêm vào đơn', tenGio:'Đơn của bạn', nutLai:'Đặt lại',
  tab:[['home','Trang chủ','top'],['grid','Thực đơn','dm'],['bag','Đơn','gio'],['heart','Yêu thích','fav'],['user','Tích điểm','tk']],
  khuyen:'Đặt trước trước 8:00 sáng <b>giảm 10%</b> · Mang ly cá nhân giảm thêm 3.000đ',
  ship:{mien:120000,phi:15000},
@@ -138,7 +139,7 @@ window.APP={
 };
 function curStore(){try{return localStorage.getItem('ka-ca-phe-app-ch')||'q1'}catch(e){return 'q1'}}
 </script>
-<script src="../assets/kieu-app.js?v=8c1fe58d"></script>
+<script src="../assets/kieu-app.js?v=402f8daa"></script>
 <script>
 // lời chào theo giờ, cửa hàng gần bạn (mở / đóng theo giờ thực), món quen đặt lại 1 chạm
 (()=>{const h=new Date().getHours();
@@ -156,6 +157,6 @@ function curStore(){try{return localStorage.getItem('ka-ca-phe-app-ch')||'q1'}ca
  box.innerHTML=(L.length?L.slice(0,4).map((x,i)=>{const p=KA.sp[x.id];return `<button data-q="${i}"><img src="${KA.IMG(p.anh[0],120,120)}" alt=""><span><b>${p.ten}</b>${x.v?x.v.slice(0,30):''} · Đặt lại</span></button>`}).join(''):['cf-sua','latte-hat-de','croissant'].map(id=>{const p=KA.sp[id];return `<button data-ka-mo="${id}"><img src="${KA.IMG(p.anh[0],120,120)}" alt=""><span><b>${p.ten}</b>${KA.vnd(p.gia)} · Gợi ý</span></button>`}).join(''));
  box.onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const x=L[+b.dataset.q];KA.them(x.id,x.v,1,x.p);KA.gio()};})();
 </script>
-<script src="../assets/chan-trang.js?v=8d2bfb84" defer></script>
+<script src="../assets/chan-trang.js?v=fccf9f16" defer></script>
 </body>
 </html>

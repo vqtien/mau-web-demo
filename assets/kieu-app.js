@@ -5,7 +5,9 @@
 //   <div data-ka="hang" data-ids="a,b">  hàng ngang  <div data-ka="tk">     tài khoản, thẻ thành viên
 // Nút có data-ka-gio mở giỏ, data-ka-mo="<mã>" mở tấm chi tiết, ô input[data-ka-tim] tìm nhanh.
 // Lựa chọn của sản phẩm (p.ch): kieu 'mau' ds [[tên, mã màu, số thứ tự ảnh]], 'chip' ds [[tên, giá cộng thêm, 'het' nếu tạm hết]], 'them' chọn nhiều (topping) ds [[tên, giá]].
-// Hàm cho mẫu dùng thêm: KA.mo(id), KA.them(id, lựa chọn, số lượng), KA.toast(chữ), KA.vnd(số).
+// Hàm cho mẫu dùng thêm: KA.mo(id), KA.them(id, lựa chọn, số lượng), KA.toast(chữ), KA.vnd(số), KA.qr(chữ) (mã QR minh họa).
+// Tùy chọn quán đồ uống: APP.taiBan (link ?ban=05 = gọi món tại bàn, ô <div data-ka="taiban"> dựng khối thử),
+//   APP.temLy (xem trước tem dán từng ly, APP.temTen = tên in trên tem), APP.qrPay {nh, stk, chu} (thanh toán chuyển khoản bằng mã QR).
 // Giỏ hàng, yêu thích, đơn đã đặt lưu trong máy (localStorage). Bản mẫu: đơn không gửi đi đâu.
 (function () {
   const A = window.APP; if (!A) return;
@@ -32,6 +34,8 @@
     tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
     box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
     star: '<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 3 1.1-6.2L3 9.7l6.2-.9z" fill="currentColor" stroke="none"/>',
+    seat: '<path d="M6 3v9h12V3"/><path d="M4 12h16v3H4zM6 15v6M18 15v6"/>',
+    qr: '<rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5M20.5 14.5v6h-6M17 18h.5"/>',
     fire: '<path d="M12 22c4 0 7-2.8 7-6.8 0-3.2-2-5.6-3.6-7.3-.3 1.9-1.2 3.1-2.4 3.6.4-3.8-1.4-6.9-4-8.5.2 3.1-1.3 5-2.9 6.9C4.8 11.5 5 13.6 5 15.2 5 19.2 8 22 12 22z" fill="currentColor" stroke="none"/>'
   };
   const ic = (k, a = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${a}>${I[k]}</svg>`;
@@ -148,6 +152,7 @@
     const extra = () => C.reduce((a, c, k) => a + (c.kieu === 'them' ? pick[k].reduce((s, j) => s + (+opt(c)[j][1] || 0), 0) : (c.kieu === 'mau' ? 0 : (+opt(c)[pick[k]][1] || 0))), 0);
     const unit = () => p.gia + extra();
     const vText = () => C.map((c, k) => c.kieu === 'them' ? pick[k].map(j => opt(c)[j][0]).join(', ') : opt(c)[pick[k]][0]).filter(Boolean).join(' · ');
+    const vRows = () => C.map((c, k) => [c.ten, c.kieu === 'them' ? pick[k].map(j => opt(c)[j][0]).join(', ') : opt(c)[pick[k]][0]]).filter(r => r[1]);
     pd.setAttribute('aria-label', p.ten);
     pd.innerHTML = `<button class="ka-sh-x" aria-label="Đóng">✕</button><div class="ka-sh-sc">
       <div class="ka-gal"><div class="ka-gal-tr">${p.anh.map((a, k) => `<img src="${IMG(a, 900, 900)}" alt="${esc(p.ten)} ảnh ${k + 1}" ${k ? 'loading="lazy"' : ''}>`).join('')}</div>
@@ -186,7 +191,7 @@
       if (b.hasAttribute('data-ka-add')) {
         const bad = A.sheetCheck?.(p, pd, pick); if (bad) return toast(bad);
         const note = A.sheetNote?.(p, pd) || '';
-        them(p.id, [vText(), note].filter(Boolean).join(' · '), qty, unit()); close();
+        them(p.id, [vText(), note].filter(Boolean).join(' · '), qty, unit(), [...vRows(), ...(note ? [['Ghi chú', note]] : [])]); close();
       }
     };
     paint(); A.sheetReady?.(p, pd);
@@ -194,11 +199,11 @@
   }
 
   // ---------- giỏ hàng ----------
-  function them(id, v, q = 1, price) {
+  function them(id, v, q = 1, price, nh) {
     const p = byId[id]; if (!p) return;
     price = price ?? p.gia;
     const it = cart.find(x => x.id === id && x.v === v && x.p === price);
-    if (it) it.q += q; else cart.push({ id, v: v || '', q, p: price });
+    if (it) it.q += q; else cart.push({ id, v: v || '', q, p: price, ...(nh ? { nh } : {}) });
     save('-gio', cart); count();
     $$('[data-ka-gio]').forEach(b => { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); });
     toast(`Đã thêm ${p.ten}${q > 1 ? ' × ' + q : ''} vào giỏ`);
@@ -209,28 +214,61 @@
   }
   const D = Object.assign({ kieu: ['Giao tận nơi', 'Đến lấy tại cửa hàng'] }, A.dat || {});
   let mode = 0; // thứ tự trong D.kieu; D.layI: vị trí lựa chọn "đến lấy" (mặc định 1)
+  let pay = 0;  // 0 chuyển khoản QR, 1 tiền mặt (khi có APP.qrPay)
+
+  // ---------- gọi món tại bàn (link ?ban=05) ----------
+  const BAN = A.taiBan ? (new URLSearchParams(location.search).get('ban') || '').replace(/[^\w-]/g, '').slice(0, 6) : '';
+  const banLink = n => { const u = new URL(location.href); u.searchParams.set('ban', n); u.hash = ''; return u.pathname + u.search; };
+  const offLink = () => { const u = new URL(location.href); u.searchParams.delete('ban'); return u.pathname + u.search; };
+
+  // ---------- mã QR minh họa (không quét được, chỉ để xem bố cục) ----------
+  function qr(seed) {
+    let x = [...String(seed)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 7;
+    const r = () => (x = (x * 48271) % 2147483647) / 2147483647, n = 25;
+    const fin = (i, j) => { for (const [a, b] of [[0, 0], [0, n - 7], [n - 7, 0]]) if (i >= a - 1 && i <= a + 7 && j >= b - 1 && j <= b + 7) { const u = i - a, v = j - b; if (u < 0 || v < 0 || u > 6 || v > 6) return 0; return u === 0 || u === 6 || v === 0 || v === 6 || (u > 1 && u < 5 && v > 1 && v < 5) ? 1 : 0; } return -1; };
+    let d = '';
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const f = fin(i, j); if (f === 1 || (f === -1 && r() < .48)) d += `M${j} ${i}h1v1h-1z`; }
+    return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" role="img" aria-label="Mã QR minh họa" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#111"/></svg>`;
+  }
+
+  // ---------- tem dán ly ----------
+  function tems(items, ma) {
+    const cups = []; items.forEach(x => { for (let i = 0; i < x.q; i++) cups.push(x); });
+    const N = cups.length, t = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    return `<div class="ka-tem-l">${cups.map((x, k) => { const p = byId[x.id], rows = x.nh || (x.v ? x.v.split(' · ').map(v => ['', v]) : []);
+      return `<div class="ka-tem"><div class="h"><span>${esc(A.temTen || '')}${ma ? ' · ' + esc(ma) : ''}${BAN ? ' · Bàn ' + esc(BAN) : ''} · ${t}</span><b>LY ${k + 1}/${N}</b></div>
+        <h4>${esc(p ? p.ten : '')}</h4><dl>${rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><i class="bc" aria-hidden="true"></i></div>`; }).join('')}</div>`;
+  }
   function gio() {
     shell();
     const sub = cart.reduce((a, x) => a + x.p * x.q, 0), S = A.ship || { mien: 0, phi: 0 };
-    const lay = D.kieu.length > 1 && mode === (D.layI ?? 1);
-    const fee = lay || !cart.length || (S.mien && sub >= S.mien) ? 0 : S.phi;
+    const lay = !BAN && D.kieu.length > 1 && mode === (D.layI ?? 1);
+    const fee = BAN || lay || !cart.length || (S.mien && sub >= S.mien) ? 0 : S.phi;
+    const Q = A.qrPay, nLy = cart.reduce((a, x) => a + x.q, 0);
     ct.innerHTML = `<button class="ka-sh-x" aria-label="Đóng">✕</button><div class="ka-sh-sc ka-ct"><h3>${esc(A.tenGio || 'Giỏ hàng')}</h3>
       <ul>${cart.length ? cart.map((x, k) => { const p = byId[x.id]; return `<li><img src="${IMG(p.anh[0], 160, 160)}" alt=""><div><b style="font-size:.9rem">${esc(p.ten)}</b><small>${esc(x.v)}</small><b style="font-size:.88rem">${vnd(x.p)}</b></div>
         <div class="ka-qty"><button data-k="${k}" data-d="-1" aria-label="Bớt">−</button><span>${x.q}</span><button data-k="${k}" data-d="1" aria-label="Thêm">+</button></div></li>`; }).join('') : `<li style="display:block;text-align:center;color:var(--mut);padding:36px 0">Giỏ đang trống. Mời bạn chọn món ưng ý nhé.</li>`}</ul>
-      ${cart.length && S.mien && !lay ? `<div class="ka-ship">${sub >= S.mien ? '🎉 Đơn của bạn được miễn phí giao hàng' : `Mua thêm <b>${vnd(S.mien - sub)}</b> để được miễn phí giao`}<div class="ka-bar"><i style="width:${Math.min(100, sub / S.mien * 100)}%"></i></div></div>` : ''}
-      <div class="sum"><div><span>Tạm tính</span><span>${vnd(sub)}</span></div><div><span>Phí giao</span><span>${fee ? vnd(fee) : 'Miễn phí'}</span></div><div class="t"><span>Tổng cộng</span><span>${vnd(sub + fee)}</span></div></div>
-      <form class="ka-fm" novalidate>${D.kieu.length > 1 ? `<div class="ka-seg" role="group">${D.kieu.map((t, k) => `<button type="button" data-m="${k}" aria-pressed="${k === mode}">${esc(t)}</button>`).join('')}</div>` : ''}
+      ${A.temLy && cart.length ? `<details class="ka-tem-d"><summary>Xem trước tem dán ly (${nLy} ly)</summary><p>Mỗi ly có 1 tem ghi đúng món bạn chọn, quầy pha theo tem nên không nhầm ly.</p>${tems(cart, '')}</details>` : ''}
+      ${cart.length && S.mien && !lay && !BAN ? `<div class="ka-ship">${sub >= S.mien ? '🎉 Đơn của bạn được miễn phí giao hàng' : `Mua thêm <b>${vnd(S.mien - sub)}</b> để được miễn phí giao`}<div class="ka-bar"><i style="width:${Math.min(100, sub / S.mien * 100)}%"></i></div></div>` : ''}
+      <div class="sum"><div><span>Tạm tính</span><span>${vnd(sub)}</span></div>${BAN ? '' : `<div><span>Phí giao</span><span>${fee ? vnd(fee) : 'Miễn phí'}</span></div>`}<div class="t"><span>Tổng cộng</span><span>${vnd(sub + fee)}</span></div></div>
+      <form class="ka-fm" novalidate>${BAN ? `<div class="ka-banbox">${ic('seat')}<span>Gọi món tại <b>Bàn ${esc(BAN)}</b>. Món mang ra tận bàn, không tính phí giao.</span></div>
+        <label>Tên để gọi món<input name="ten" autocomplete="name" placeholder="Không bắt buộc, ví dụ: Minh"></label>`
+        : `${D.kieu.length > 1 ? `<div class="ka-seg" role="group">${D.kieu.map((t, k) => `<button type="button" data-m="${k}" aria-pressed="${k === mode}">${esc(t)}</button>`).join('')}</div>` : ''}
         <label>Họ tên<input name="ten" autocomplete="name" placeholder="Tên người nhận" required></label>
         <label>Số điện thoại<input name="sdt" type="tel" autocomplete="tel" placeholder="09xx xxx xxx" required></label>
-        ${lay ? (D.lay || '') : `<label>Địa chỉ nhận<input name="dc" autocomplete="street-address" placeholder="Số nhà, đường, phường" required></label>`}
+        ${lay ? (D.lay || '') : `<label>Địa chỉ nhận<input name="dc" autocomplete="street-address" placeholder="Số nhà, đường, phường" required></label>`}`}
         ${D.them || ''}
-        <button class="ka-btn d" style="height:52px;margin-top:4px">Đặt hàng · ${vnd(sub + fee)}</button></form>
-      <div class="ka-ok" role="status"></div></div>`;
-    A.gioReady?.(ct, mode);
+        ${Q ? `<div class="ka-paylbl">Thanh toán</div><div class="ka-seg" role="group" data-pay-g>${['Chuyển khoản QR', BAN ? 'Tiền mặt tại quầy' : lay ? 'Tiền mặt khi lấy' : 'Tiền mặt khi nhận'].map((t, k) => `<button type="button" data-pay="${k}" aria-pressed="${k === pay}">${k ? '' : ic('qr', 'width="16" height="16" style="vertical-align:-3px;margin-right:4px"')}${t}</button>`).join('')}</div>` : ''}
+        <button class="ka-btn d" style="height:52px;margin-top:4px">${BAN ? 'Gửi món cho quầy' : 'Đặt hàng'} · ${vnd(sub + fee)}</button></form>
+      <div class="ka-ok" role="status"></div><div class="ka-after"></div></div>`;
+    A.gioReady?.(ct, BAN ? -1 : mode);
     ct.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.classList.contains('ka-sh-x') || b.hasAttribute('data-ka-dong')) return close();
       if (b.dataset.m) { mode = +b.dataset.m; return gio(); }
+      if (b.dataset.pay) { pay = +b.dataset.pay; $$('[data-pay]', ct).forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
+      if (b.dataset.copy) { navigator.clipboard?.writeText(b.dataset.copy).then(() => toast('Đã chép ' + b.dataset.copy), () => toast(b.dataset.copy)); return; }
+      if (b.hasAttribute('data-ka-ck')) { const q = b.closest('.ka-qr'); q.outerHTML = `<div class="ka-paid"><i>✓</i><b>Đã ghi nhận chuyển khoản ${esc(b.dataset.tien)}</b><small>Quầy kiểm tra tiền vào rồi bắt đầu pha. Bạn không cần đưa ảnh chụp cho nhân viên. (Bản mẫu)</small></div>`; return; }
       if (b.dataset.k) { const x = cart[+b.dataset.k]; x.q += +b.dataset.d; if (x.q < 1) cart.splice(+b.dataset.k, 1); save('-gio', cart); count(); gio(); }
     };
     $('form', ct).onsubmit = e => {
@@ -239,13 +277,22 @@
       if (!cart.length) return toast('Giỏ đang trống');
       const miss = [...f.querySelectorAll('[required]')].find(i => !i.value.trim());
       if (miss) { miss.focus(); return toast('Mời bạn điền ' + miss.closest('label').firstChild.textContent.trim().toLowerCase()); }
-      if (!/^0\d{9}$/.test(f.sdt.value.replace(/\D/g, ''))) { f.sdt.focus(); return toast('Số điện thoại gồm 10 số, bắt đầu bằng 0'); }
+      if (f.sdt && !/^0\d{9}$/.test(f.sdt.value.replace(/\D/g, ''))) { f.sdt.focus(); return toast('Số điện thoại gồm 10 số, bắt đầu bằng 0'); }
       const ma = (A.maDon || 'DH') + String(Date.now()).slice(-5);
-      const n = cart.reduce((a, x) => a + x.q, 0);
-      don.unshift({ ma, t: Date.now(), n, tong: sub + fee, ds: cart.map(x => ({ ...x })) }); don = don.slice(0, 8); save('-don', don);
+      const n = cart.reduce((a, x) => a + x.q, 0), items = cart.map(x => ({ ...x })), tong = sub + fee;
+      const nd = ma + (BAN ? ' BAN' + BAN : '');
+      don.unshift({ ma, t: Date.now(), n, tong, ds: items, ...(BAN ? { ban: BAN } : {}) }); don = don.slice(0, 8); save('-don', don);
       cart = []; save('-gio', cart); count(); account();
-      f.remove(); $$('.ka-ct ul, .ka-ship, .ka-ct .sum', ct).forEach(x => x.remove());
-      ok.innerHTML = `<b>Đặt hàng thành công!</b><br>Mã đơn <b>${ma}</b> · ${n} sản phẩm · ${vnd(sub + fee)}.<br>${esc(A.camOn || 'Cửa hàng sẽ gọi xác nhận trong ít phút.')} <small>(Bản mẫu, đơn chưa gửi đi đâu.)</small><br><button type="button" class="ka-btn d" data-ka-dong style="margin-top:12px;height:42px">Tiếp tục mua sắm</button>`;
+      f.remove(); $$('.ka-ct ul, .ka-ship, .ka-tem-d, .ka-ct .sum', ct).forEach(x => x.remove());
+      const ck = Q && pay === 0;
+      ok.innerHTML = `<b>${BAN ? 'Quầy đã nhận món!' : 'Đặt hàng thành công!'}</b><br>Mã đơn <b>${ma}</b>${BAN ? ' · Bàn <b>' + esc(BAN) + '</b>' : ''} · ${n} ${A.temLy ? 'ly' : 'sản phẩm'} · ${vnd(tong)}.<br>${BAN ? 'Món sẽ mang ra tận bàn khi pha xong.' : esc(A.camOn || 'Cửa hàng sẽ gọi xác nhận trong ít phút.')} <small>(Bản mẫu, đơn chưa gửi đi đâu.)</small>`;
+      $('.ka-after', ct).innerHTML = `${ck ? `<div class="ka-qr"><h4>Chuyển khoản ${vnd(tong)}</h4>
+          <div class="ka-qr-b"><div class="ka-qr-i">${qr(nd)}<small>Mã minh họa</small></div>
+          <dl><dt>Số tiền</dt><dd><b>${vnd(tong)}</b></dd><dt>Nội dung</dt><dd><b>${esc(nd)}</b> <button type="button" data-copy="${esc(nd)}">Chép</button></dd><dt>Ngân hàng</dt><dd>${esc(Q.nh)}</dd><dt>Số tài khoản</dt><dd>${esc(Q.stk)} <button type="button" data-copy="${esc(Q.stk.replace(/\s/g, ''))}">Chép</button></dd><dt>Chủ tài khoản</dt><dd>${esc(Q.chu)}</dd></dl></div>
+          <p>Mở app ngân hàng và quét mã: số tiền và nội dung có sẵn, khỏi gõ tay, khỏi chuyển nhầm. Bản mẫu: mã chỉ minh họa, chưa quét được. Khi làm web thật, mã tạo theo tài khoản ngân hàng của tiệm.</p>
+          <button type="button" class="ka-btn d" data-ka-ck data-tien="${vnd(tong)}" style="height:46px;width:100%">Tôi đã chuyển khoản</button></div>` : ''}
+        ${A.temLy ? `<div class="ka-tem-w"><h4>Tem dán lên từng ly</h4>${tems(items, ma)}</div>` : ''}
+        <button type="button" class="ka-btn d" data-ka-dong style="margin:4px 22px 22px;height:44px;width:calc(100% - 44px)">${BAN ? 'Gọi thêm món' : 'Tiếp tục mua sắm'}</button>`;
       $('h3', ct).textContent = 'Cảm ơn bạn!';
       ok.classList.add('on');
     };
@@ -317,11 +364,23 @@
   $$('[data-ka="flash"]').forEach(flash);
   $$('[data-ka="hang"]').forEach(el => { el.classList.add('ka-row'); el.innerHTML = el.dataset.ids.split(',').map(id => byId[id.trim()] && card(byId[id.trim()])).join(''); });
   $$('[data-ka="luoi"]').forEach(grid);
+  if (BAN) {
+    const bar = document.createElement('div'); bar.className = 'ka-banbar';
+    bar.innerHTML = `${ic('seat')}<span>Bạn đang gọi món tại <b>Bàn ${esc(BAN)}</b> · món mang ra tận bàn</span><a href="${offLink()}">Đặt giao, đến lấy</a>`;
+    ($('.ka-hd') || document.body.firstElementChild).insertAdjacentElement('afterend', bar);
+  }
+  $$('[data-ka="taiban"]').forEach(el => {
+    const ds = (el.dataset.ban || '05').split(',');
+    el.innerHTML = `<div class="ka-tb"><div class="ka-tb-t"><small>NGỒI TẠI QUÁN</small><h2>${esc(el.dataset.tieu || 'Quét mã trên bàn, gọi món không cần chờ')}</h2>
+      <p>${esc(el.dataset.phu || 'Mỗi bàn có 1 mã QR. Khách quét bằng camera điện thoại là mở đúng thực đơn của bàn đó, chọn món, gửi cho quầy và trả tiền bằng chuyển khoản QR hoặc tiền mặt.')}</p>
+      <div class="ka-tb-b">${ds.map(n => `<a class="ka-btn ${n === BAN ? 'w' : 'd'}" href="${banLink(n)}">${ic('seat', 'width="18" height="18"')} ${n === BAN ? 'Đang ở' : 'Thử ngồi'} Bàn ${esc(n)}</a>`).join('')}</div></div>
+      <div class="ka-tb-q">${qr('ban' + ds[0])}<b>Bàn ${esc(ds[0])}</b><small>Mã dán trên bàn (minh họa)</small></div></div>`;
+  });
   account(); tabbar(); count();
   if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
     $$('.ka-in').forEach(x => io.observe(x));
   } else $$('.ka-in').forEach(x => x.classList.add('on'));
   const q = new URLSearchParams(location.search).get('sp'); if (q) mo(q);
-  window.KA = { mo, them, gio, toast, vnd, IMG, sp: byId, ic, dong: close };
+  window.KA = { mo, them, gio, toast, vnd, IMG, sp: byId, ic, dong: close, qr, ban: BAN };
 })();

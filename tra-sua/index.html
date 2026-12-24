@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/kieu-app.css?v=8c1fe58d">
+<link rel="stylesheet" href="../assets/kieu-app.css?v=402f8daa">
 <style>
 :root{--ac:#7b4fd6;--ac2:#ffe08a;--bg:#f6f1ff;--card:#fff;--ink:#22183a;--mut:#7d7596;--dark:#2a1c4a;--soft:#eee5ff;--fd:'Baloo 2',sans-serif;--r:26px}
 .ka-logo{font-size:1.5rem}
@@ -41,8 +41,32 @@
 .steps div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--soft);color:var(--ac);font-family:var(--fd);font-weight:800;font-size:1.2rem;margin-bottom:10px}
 .steps b{display:block;color:var(--ink);font-size:.98rem}
 @media (max-width:899px){.spin{grid-template-columns:1fr;padding:22px;text-align:left}.cup{width:240px}.spin h2{font-size:1.8rem}.steps{grid-template-columns:1fr 1fr}.ka-hd .open{display:none}}
+/* hôm nay ở Lúm */
+.hn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:18px;border-radius:var(--r);background:var(--dark);color:#fff}
+.hn-s{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.hn-s div{background:rgba(255,255,255,.08);border-radius:16px;padding:14px}
+.hn-s small{display:block;font-size:.76rem;opacity:.72}
+.hn-s b{display:block;font-size:1.8rem;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.hn-s b.up{animation:hnUp .8s}
+@keyframes hnUp{0%{color:var(--ac2);transform:scale(1.08)}100%{color:#fff;transform:none}}
+.hn-s .live{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:.82rem;opacity:.85;background:none;padding:0 2px}
+.hn-s .live i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:hnP 1.6s infinite}
+@keyframes hnP{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.hn h3{font-size:1rem;margin-bottom:10px}
+.hn ol{list-style:none;display:grid;gap:10px;counter-reset:t}
+.hn li{display:grid;grid-template-columns:24px 52px minmax(0,1fr) auto;gap:10px;align-items:center;counter-increment:t;cursor:pointer}
+.hn li::before{content:counter(t);font-weight:800;color:var(--ac2);font-size:1.1rem;text-align:center}
+.hn li img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.hn li b{font-size:.9rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn li .br{height:6px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
+.hn li .br i{display:block;height:100%;border-radius:9px;background:var(--ac2)}
+.hn li small{font-size:.78rem;opacity:.75}
+.hn li button{width:36px;height:36px;border-radius:50%;background:var(--ac2);color:var(--dark);font-size:1.3rem;font-weight:800}
+.hn-g{grid-column:1/-1;font-size:.72rem;opacity:.55}
+@media (max-width:760px){.hn{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.hn-s b.up,.hn-s .live i{animation:none}}
 </style>
-<link rel="stylesheet" href="../assets/chan-trang.css?v=8d2bfb84">
+<link rel="stylesheet" href="../assets/chan-trang.css?v=fccf9f16">
 </head>
 <body>
 <div class="ka-strip">Giao trong <b>20 – 30 phút</b> · Miễn phí giao từ <b>150K</b> · Tích <b>8 ly tặng 1</b></div>
@@ -58,6 +82,7 @@
 
 <main class="ka-w">
   <div data-ka="banner"></div>
+  <section class="ka-sec" id="hom-nay" aria-label="Hôm nay ở Lúm"></section>
   <section class="ka-sec" data-ka="dm" aria-label="Nhóm món"></section>
   <section class="ka-sec ka-in" id="ban-chay">
     <div class="ka-h"><div><h2>Bán chạy nhất tuần</h2><p>Ly nào cũng chỉnh được đường, đá, topping theo ý bạn.</p></div><button data-dm-go="all">Cả thực đơn ›</button></div>
@@ -76,6 +101,7 @@
 
   <section class="ka-sec" id="menu" data-ka="luoi" data-tieu="Thực đơn" data-phu="Giá size M. Size L thêm 6.000đ."></section>
 
+  <section class="ka-sec ka-in" id="tai-ban" data-ka="taiban" data-ban="05,12"></section>
   <section class="ka-sec ka-in"><div class="ka-h"><div><h2>Đặt món 4 bước</h2></div></div><div class="steps">
     <div><b>Chọn món</b>Lướt thực đơn hoặc để Lúm chọn giúp.</div>
     <div><b>Chỉnh theo ý</b>Size, đường, đá, tối đa 3 topping.</div>
@@ -103,7 +129,7 @@
 <script>
 const LY=(top=true)=>[{ten:'Size',kieu:'chip',ds:[['M'],['L',6000]]},{ten:'Đường',kieu:'chip',mac:1,ds:[['100%'],['70%'],['50%'],['30%'],['0%']]},{ten:'Đá',kieu:'chip',ds:[['Bình thường'],['Ít đá'],['Không đá']]},...(top?[{ten:'Topping',kieu:'them',toi:3,ghi:'chọn tối đa 3',ds:[['Trân châu đen',6000],['Trân châu trắng',8000],['Thạch phô mai',8000],['Pudding trứng',8000],['Kem cheese',10000],['Thạch đào',6000]]}]:[])];
 window.APP={
- khoa:'tra-sua', maDon:'LUM', nutThem:'Thêm vào đơn', tenGio:'Đơn của bạn', nutLai:'Đặt lại',
+ khoa:'tra-sua', maDon:'LUM', taiBan:true, temLy:true, temTen:'LÚM TEA', qrPay:{nh:'Ngân hàng mẫu',stk:'0000 2512 2026',chu:'LUM TEA (MẪU)'}, nutThem:'Thêm vào đơn', tenGio:'Đơn của bạn', nutLai:'Đặt lại',
  khuyen:'Thứ Ba vui vẻ: mua 2 ly size L <b>giảm 20%</b> · Miễn phí giao từ 150K',
  ship:{mien:150000,phi:15000},
  the:{nho:'Thẻ tích ly', ten:'Lúm Friends', diem:60, moc:200, moi:5000, len:'đổi 1 topping', dat:'Đủ điểm đổi topping', tem:8, ly:3, temGhi:'8 ly tặng 1'},
@@ -133,10 +159,24 @@ window.APP={
  ]
 };
 </script>
-<script src="../assets/kieu-app.js?v=8c1fe58d"></script>
+<script src="../assets/kieu-app.js?v=402f8daa"></script>
 <script>
 // trạng thái mở cửa theo giờ thực (7:00 – 22:30)
 (()=>{const n=new Date(),h=n.getHours()+n.getMinutes()/60,on=h>=7&&h<22.5,el=document.getElementById('open');el.classList.toggle('off',!on);el.lastElementChild.textContent=on?'Đang mở · giao 20 phút':'Đã đóng · nhận đặt trước';})();
+// hôm nay ở Lúm: số ly, đơn đang pha, top 3 món (số minh họa, tăng dần theo giờ trong ngày)
+(()=>{const el=document.getElementById('hom-nay');if(!el)return;
+ const d=new Date(),seed=d.getDate()*7+d.getMonth()*13,TOP=['tra-dao','ts-khoai-mon','ts-truyen-thong'].map(id=>KA.sp[id]),SH=[.21,.16,.12];
+ const ly=()=>{const n=new Date(),m=(n.getHours()-7)*60+n.getMinutes();return m<=0?0:Math.round(Math.min(m,930)*.52+seed%23)};
+ let cur=ly();
+ const draw=up=>{const n=new Date(),m=(n.getHours()-7)*60+n.getMinutes(),mo=m>0&&m<930;
+  el.innerHTML=`<div class="hn"><div class="hn-s"><span class="live"><i></i>${mo?'Hôm nay ở Lúm · cập nhật liên tục':'Lúm đang đóng cửa · mở lại 7:00'}</span>
+   <div><small>Ly đã bán hôm nay</small><b class="${up?'up':''}">${(cur||486).toLocaleString('vi-VN')}</b>${cur?'':'<small>số của hôm qua</small>'}</div>
+   <div><small>Đơn đang pha</small><b>${mo?3+(n.getMinutes()%5):0}</b></div>
+   <div><small>Chờ trung bình</small><b>${mo?6+(n.getMinutes()%4):'–'}<small style="display:inline;font-size:.8rem"> phút</small></b></div>
+   <div><small>Khách chấm</small><b>4,9★</b></div></div>
+   <div><h3>Bán chạy nhất hôm nay</h3><ol>${TOP.map((p,k)=>{const c=Math.round((cur||486)*SH[k]);return `<li data-ka-mo="${p.id}"><img src="${KA.IMG(p.anh[0],120,120)}" alt=""><div><b>${p.ten}</b><div class="br"><i style="width:${Math.round(SH[k]/SH[0]*100)}%"></i></div><small>${c} ly · ${KA.vnd(p.gia)}</small></div><button type="button" aria-label="Gọi ${p.ten}">+</button></li>`}).join('')}</ol></div>
+   <p class="hn-g">Số minh họa cho bản mẫu. Khi làm web thật, số lấy từ máy bán hàng của quán.</p></div>`};
+ draw();setInterval(()=>{const v=ly();if(v!==cur){cur=v;draw(true)}},20000);})();
 // hôm nay uống gì: chọn tâm trạng, quay ngẫu nhiên
 (()=>{let mood='all',pick=null;const cup=document.getElementById('cup'),img=cup.querySelector('img'),t=document.getElementById('cup-t'),chon=document.getElementById('chon');
  document.querySelector('.mood').onclick=e=>{const b=e.target.closest('button');if(!b)return;mood=b.dataset.mo;document.querySelectorAll('.mood button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
@@ -144,6 +184,6 @@ window.APP={
   const iv=setInterval(()=>{const p=L[Math.floor(Math.random()*L.length)];img.src=KA.IMG(p.anh[0],600,600);t.textContent=p.ten;pick=p;if(++k>14){clearInterval(iv);cup.classList.remove('go');t.textContent='✨ '+p.ten+' · '+KA.vnd(p.gia);chon.hidden=false}},110)};
  chon.onclick=()=>pick&&KA.mo(pick.id);})();
 </script>
-<script src="../assets/chan-trang.js?v=8d2bfb84" defer></script>
+<script src="../assets/chan-trang.js?v=fccf9f16" defer></script>
 </body>
 </html>

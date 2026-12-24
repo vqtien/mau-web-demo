@@ -276,6 +276,9 @@
     // trang chi tiết riêng của mẫu (dịch vụ, tin tức, căn nhà…): window.TRANG trong du-lieu.js
     const P = (window.TRANG || {})[k];
     if (P) return pageDetail(site, k, P);
+    const HL = (window.HD || {})[(location.pathname.match(/([^/]+)\/(?:[^/]*\.html)?$/) || [])[1]];
+    const H = k.startsWith('hd-') && HL && HL.find(x => x[0] === k.slice(3));
+    if (H) return pageGuide(site, k, H, HL);
     if (R[k]) { title = R[k][0]; body = R[k][1](site).join(''); }
     else {
       const [t, list] = T[k] || ['Thông tin', []];
@@ -293,6 +296,20 @@
       ${D ? `<a class="tc-btn" href="danh-muc.html">Xem sản phẩm</a>` : `<a class="tc-btn" href="./">Về trang chủ</a>`}</aside></div>`;
   }
 
+  // trang hướng dẫn một chức năng của mẫu (dữ liệu: assets/huong-dan.js)
+  function pageGuide(site, k, [, ten, link, gt, buoc, meo], HL) {
+    const thu = /^[#?]/.test(link) ? './' + link : link;
+    document.title = `Hướng dẫn: ${ten} – ${site.name}`;
+    main.innerHTML = bc([['Trang chủ', './'], ['Hướng dẫn', ''], [ten, '']]) +
+      `<div class="tc-page"><div class="tc-text"><small class="tc-kick">HƯỚNG DẪN DÙNG WEB</small><h1>${esc(ten)}</h1><p class="tc-lead">${esc(gt)}</p>
+      <h2>Các bước</h2><ol class="tc-steps">${buoc.map(b => `<li>${esc(b)}</li>`).join('')}</ol>
+      ${meo ? `<p class="tc-tip"><b>Mẹo nhỏ:</b> ${esc(meo)}</p>` : ''}
+      <p><a class="tc-btn" href="${esc(thu)}" style="display:inline-flex">Thử ngay trên trang</a></p>
+      <p class="tc-note">Hướng dẫn cho website mẫu. Khi làm website thật, MITSOFT viết hướng dẫn theo đúng các chức năng của cửa hàng bạn.</p></div>
+      <aside class="tc-side"><div class="tc-box"><h3>Hướng dẫn khác</h3><ul class="tc-cats">${HL.map(([x, t]) => `<li><a href="trang.html?p=hd-${x}" ${'hd-' + x === k ? 'aria-current="page"' : ''}>${esc(t)}</a></li>`).join('')}</ul></div>
+      <a class="tc-btn tc-line" href="./">Về trang chủ</a></aside></div>`;
+  }
+
   function pageDetail(site, k, P) {
     const TR = window.TRANG;
     const hero = P.anh ? `<img class="tc-hero" src="https://images.unsplash.com/photo-${P.anh}?w=1300&h=650&fit=crop&q=72" alt="${esc(P.ten)}">` : '';
@@ -307,7 +324,8 @@
 
   // ---------- chạy ----------
   main.innerHTML = '<p class="tc-loading">Đang tải…</p>';
-  borrow().then(site => {
+  borrow().then(async site => {
+    if ((Q.get('p') || '').startsWith('hd-')) await window.HD_P;
     if (D) buildCart();
     if (KIND === 'danh-muc' && D) pageCat(site);
     else if (KIND === 'san-pham' && D) pageProduct(site);
@@ -315,7 +333,9 @@
     paintCount();
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }).catch(err => {
-    main.innerHTML = `<p class="tc-loading">Không tải được trang. Mời bạn mở <a href="./">trang chủ</a>.</p>`;
+    main.innerHTML = location.protocol === 'file:'
+      ? `<p class="tc-loading">Trang con chỉ mở được khi mẫu chạy trên web (ví dụ mitsoft.com.vn/mau-web/), trình duyệt không cho đọc tệp trên máy. Mời bạn mở <a href="index.html">trang chủ</a> của mẫu: hướng dẫn, chính sách ở chân trang sẽ hiện bằng hộp nổi.</p>`
+      : `<p class="tc-loading">Không tải được trang. Mời bạn mở <a href="./">trang chủ</a>.</p>`;
     console.error(err);
   });
 })();
